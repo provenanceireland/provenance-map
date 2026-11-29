@@ -26,18 +26,18 @@ Swapping analytics tool is one function, not thirty call sites.
 | Event | Fires when | Parameters |
 |---|---|---|
 | `connect_page_view` | `/connect/` loads | `farms` |
-| `card_open` | A producer's card opens on the map | producer set, `has_availability` |
+| `card_open` | A producer's card opens on the map | producer set, `has_availability` (whether the card showed a Connect block) |
 | `profile_view` | Any producer profile page loads | producer set, `surface` |
-| `availability_shown` | A Connect list is rendered anywhere | producer set, `surface`, `items`, `fresh` |
-| `connect_click` | **The WhatsApp button is pressed** | producer set, `surface`, `channel` |
+| `availability_shown` | A Connect list is rendered anywhere, the map card included (`surface: map_card`, since 2026-11-29) | producer set, `surface`, `items`, `fresh` |
+| `connect_click` | **The WhatsApp button is pressed**, on `/connect/`, a profile or the map card (`surface: map_card`, since 2026-11-27) | producer set, `surface`, `channel` |
 | `order_click` | **The Order button is pressed** — off to the farm's own shop | producer set, `surface` |
-| `connect_layer_click` | A Connect button that is navigation, not a chat: the map card and the profile hero | producer set, `surface` |
+| `connect_layer_click` | A Connect button that is navigation, not a chat: the profile hero. The map card's old Connect button fired `see_farm_click`, and the card has no navigation Connect button since 2026-11-27 | producer set, `surface` |
 | `profile_click` | The Highlighted Profile button on a card | producer set, `surface` |
-| `see_farm_click` | "See the farm" on `/connect/` | producer set, `surface` |
+| `see_farm_click` | "See the farm" on `/connect/`, and the link to the farm's page in the map card's Connect block ("See their page" or "Full list on their page", `surface: map_card`) | producer set, `surface` |
 | `share` | A producer is shared | producer set, `surface` |
 | `qr_scan` | A page opened from a QR sticker (`?src=qr`) | `producer`, `surface` |
 | `availability_saved` | A producer saves their list in the editor | `producer`, `items`, `published` |
-| `follow` | The weekly email sign-up is opened. Gated to `connect_tier` 1 and above, so Rathphelan Farm only today | producer set, `surface` |
+| `follow` | The community sign-up is opened from Follow, on the profile or the map card (`surface: map_card`, since 2026-11-29). Gated to `connect_tier` 1 and above, so Rathphelan Farm only today | producer set, `surface` |
 | `film_play` | A film frame is pressed on a profile, loading the player | producer set, `surface` |
 | `collection_click` | A doorway to `/collection/` is used | `surface`: `menu`, `fab`, `banner` or `card_button` |
 | `collection_order_click` | An order button on `/collection/` is pressed | `product`: `tallow`, `honey` or `both` |

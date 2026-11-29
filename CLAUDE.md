@@ -136,7 +136,7 @@ How it behaves, all verified: `display: none` rather than opacity, so a hidden p
 **The badge needs only `badge2` now.** The button needed `badge2` **and** `map_link`, which is why Saltrock's was missing while the other two were fine. The mark has no such pairing, so a Founder cannot silently lose it again.
 **Saltrock's Founder button was off because of a null `map_link` (restored 2026-11-14).** The button needs **both** `badge2` and `map_link`: `if (pin.dataset.badge2 && pin.dataset.profile)`, where `dataset.profile` comes from `map_link`. All three Founders had `badge2` set the whole time, so Newbard and Staffords were never affected and were still showing. Saltrock's `map_link` was emptied when it moved to Verified, alongside its gallery, Instagram, website and where-to-buy, but `producers/saltrock-dairy.html` was never deleted and is still maintained. It is back to `producers/saltrock-dairy.html` and all three now render. **`badge2` alone does not give a producer the Founder button**, which is worth knowing before concluding the badge has been removed from a record.
 
-> **Implementation note:** the code ships tiers `discovered`, `verified`, `featured`, `seal-lite`, `seal-complete`. The gold **Highlighted** pin was wired in on 2026-08-24 with Skehana Hill as the first producer on it. The pin carries a very faint orange pulse (added 2026-08-24) plus a soft gold glow. Highlighted's card unlocks (gallery, Instagram, website, where-to-buy, filmed visit) are **not** wired in yet: Skehana Hill's card carries the tier pill, a gold top edge on the card itself (#card.featured-card), their Instagram and website, and an inert Highlighted Profile In Progress pill between the links and the confirmed line. **The profile page exists** (built 2026-09-14) at `provenancemap.ie/skehanahill`, served from `/skehanahill/index.html`; the public slug lives in a `profile_slug` field on the record, never in the `id`. Facts on the page come from `producers.json` (so card and page cannot drift; `where_to_buy` feeds both), visit content from `/<slug>/profile.json` (visit date, hero, film, story, product notes, and the `photos` gallery with captions and crop positions). **The map card never carries the photo gallery.** Decided 2026-09-14: the card keeps its single logo, the tier pill, the practice pill and the links, and its job is to send people to the profile page, which is where the photos live. So a Highlighted record has no `photos` array; the card's thumbnail strip and lightbox stay in the code but nothing feeds them. `profile_live: true` on the record swaps the card's inert "Highlighted Profile In Progress" span for the real link (`#card-featured-link`) and drops the page's own "Profile in progress" pill; **Skehana Hill went live on 2026-09-15.** The visit date is the line the tier stands on: a page does not go live without one. The card's where-to-buy entries are `{ name, url, note, when }`: the name links to `url`, `when` sits on the right (a day, or "Directions" for a maps link), `note` is a muted line under it, and a single entry spans the card. A second Highlighted producer is a copy of the folder with `PRODUCER_ID` and `PAGE_URL` changed and its own `profile.json`. **Provenance Connect, layer one (2026-09-21):** a `whatsapp` number on the record (written as dialled, `087...`; normalised to `353` for `wa.me`) puts a **Connect** button on the map card beside Highlighted Profile and a filled Connect button at the head of the profile page's link row; both opened a WhatsApp chat prefilled with a standard message. Neither is still true: the map card press is navigation now, and the prefill text is below. An empty or missing number shows nothing. **Provenance Collection** membership is `"collection": true` on the record: the pin keeps its Verified green and size and takes a thin parchment-cream ring `#F3EEDD` and a soft cream glow in place of the white ring and green glow (silver `#DCD9D0` until 2026-10-28) and the card carries a plain-text "Provenance Collection" mark beside the tier mark; the tier itself is unchanged. First member: Galtee Honey Farm, 2026-09-19. Saltrock renders on `verified` (green) with its logo as the single card image; its former gallery/IG/website/where-to-buy were removed from its record when it moved to Verified. `photo_url` is the single card image (a logo is preferred, but one representative photo is acceptable on any tier); only the multi-image `photos` gallery is Highlighted-only. Pin size is not affected by farming practice — organic/regenerative shows via the card practice pill only, never by enlarging the pin.
+> **Implementation note:** the code ships tiers `discovered`, `verified`, `featured`, `seal-lite`, `seal-complete`. The gold **Highlighted** pin was wired in on 2026-08-24 with Skehana Hill as the first producer on it. The pin carries a very faint orange pulse (added 2026-08-24) plus a soft gold glow. Highlighted's card unlocks (gallery, Instagram, website, where-to-buy, filmed visit) are **not** wired in yet: Skehana Hill's card carries the tier pill, a gold top edge on the card itself (#card.featured-card), their Instagram and website, and an inert Highlighted Profile In Progress pill between the links and the confirmed line. **The profile page exists** (built 2026-09-14) at `provenancemap.ie/skehanahill`, served from `/skehanahill/index.html`; the public slug lives in a `profile_slug` field on the record, never in the `id`. Facts on the page come from `producers.json` (so card and page cannot drift; `where_to_buy` feeds both), visit content from `/<slug>/profile.json` (visit date, hero, film, story, product notes, and the `photos` gallery with captions and crop positions). **The map card never carries the photo gallery.** Decided 2026-09-14: the card keeps its single logo, the tier pill, the practice pill and the links, and its job is to send people to the profile page, which is where the photos live. So a Highlighted record has no `photos` array; the card's thumbnail strip and lightbox stay in the code but nothing feeds them. `profile_live: true` on the record swaps the card's inert "Highlighted Profile In Progress" span for the real link (`#card-featured-link`) and drops the page's own "Profile in progress" pill; **Skehana Hill went live on 2026-09-15.** The visit date is the line the tier stands on: a page does not go live without one. The card's where-to-buy entries are `{ name, url, note, when }`: the name links to `url`, `when` sits on the right (a day, or "Directions" for a maps link), `note` is a muted line under it, and a single entry spans the card. A second Highlighted producer is a copy of the folder with `PRODUCER_ID` and `PAGE_URL` changed and its own `profile.json`. **Provenance Connect, layer one (2026-09-21):** a `whatsapp` number on the record (written as dialled, `087...`; normalised to `353` for `wa.me`) puts a **Connect** button on the map card beside Highlighted Profile and a filled Connect button at the head of the profile page's link row; both opened a WhatsApp chat prefilled with a standard message. Neither is still true: the card's Connect was navigation from 2026-09-24 and is a whole block with its own message button since 2026-11-27 (see "Connect becomes part of being on the map"), and the prefill text is below. An empty or missing number shows nothing. **Provenance Collection** membership is `"collection": true` on the record: the pin keeps its Verified green and size and takes a thin parchment-cream ring `#F3EEDD` and a soft cream glow in place of the white ring and green glow (silver `#DCD9D0` until 2026-10-28) and the card carries a plain-text "Provenance Collection" mark beside the tier mark; the tier itself is unchanged. First member: Galtee Honey Farm, 2026-09-19. Saltrock renders on `verified` (green) with its logo as the single card image; its former gallery/IG/website/where-to-buy were removed from its record when it moved to Verified. `photo_url` is the single card image (a logo is preferred, but one representative photo is acceptable on any tier); only the multi-image `photos` gallery is Highlighted-only. Pin size is not affected by farming practice — organic/regenerative shows via the card practice pill only, never by enlarging the pin.
 - **Farmers Market:** Terracotta — `#B0623A`, 5.95px dot (4.25px on mobile), no border, terracotta glow. Completely different card layout showing hours and a producer list. Add `class="pin market"` and `data-category="market"` to the pin.
 
 ### What moves on the map (set 2026-10-29, revised 2026-11-03)
@@ -276,7 +276,9 @@ The Connect listing page follows the same rule. Anything new that wants to label
 
 **"Confirmed by <farm>" sits above the Share row, not at the foot of the card (moved 2026-11-19).** It renders for Verified and Highlighted only, and it used to be the card's last line, under Share and under the button block. `#card` is the scroller and its content runs about 769px, so the line landed 660px down the screen while the Back strip stays pinned to the card's bottom edge. **On any viewport under about 755px the line sat beneath the strip or off the card entirely**, and most phones in a browser are shorter than that, so the one line saying who stood over this farm was the one line nobody saw without scrolling for it. Above Share it lands at 566px and clears the strip from about 648px of viewport, which covers every phone the map realistically meets. The Share row, bounded by its own two hairlines, is the last thing on the card instead. **The 96px bottom padding on `.card-body` is not what fixes this and must stay**: it is inside the scrolling content, so it only does its job once you have already scrolled to the bottom.
 
-### Connect becomes part of being on the map (decided 2026-11-27, not yet built)
+**The Connect block goes under the confirmed line, never above it (2026-11-29).** On a farm that is on Connect the card now runs: tags, "Confirmed by", the Connect block, the Share row. The block is 180 to 375px tall, and when it was first built above the line it pushed "Confirmed by" back under the Back strip on all 27 Connect farms, which is exactly what the 2026-11-19 move was for. Below it, the line is where it always was. Checked across all 153 cards at 390x844: no confirmed line below the strip.
+
+### Connect becomes part of being on the map (decided 2026-11-27; the card is built, the rest is not)
 
 **Connect stops being a separate product you go to and becomes what every confirmed farm's card and profile does.** The map is the directory; the documentary is the main thing farms pay for. Settled by the user through six questions:
 
@@ -287,6 +289,20 @@ The Connect listing page follows the same rule. Anything new that wants to label
 - **`/connect/` folds into the map.** Its link opens the map showing only farms you can message, and each farm's profile carries the rest: one place, nothing to keep in step between two pages.
 - **Follow is the visitors' first interactive feature**: leave an email, hear when the farm updates, no login. Only paying farms can be followed, since theirs are the lists that change, which gives a farm a reason to pay.
 - **A farm with a documentary gets a film mark and a Watch the film button on its card.** The pin stays clean, in line with Visited coming off the pin on 2026-11-26.
+
+**Built: Connect on the map card (2026-11-27, reviewed and pushed 2026-11-29).** Only the 27 farms already on `/connect/`, at the user's direction: their numbers were already public there, so the card shows nothing new. **Consent cannot be checked in code**, because `publish_number` lives on the vault note and is not synced to the record, so which farms carry the message button is decided by hand, and widening it past the 27 waits on consent being on record for each farm. `confirmedConnect(p)` in `index.html` is the one test, used by the pin (ripple, key count, Connect filter) and the card alike: `connectState(p)` for a Verified or Highlighted record, never Discovered, never a market. The block, `#card-cx`, built by `cardConnectHTML()`:
+
+- **A free farm's list reads "What they sell"** and carries no date and no stock marks, because a list nobody updates cannot honestly say what is sold out or how many are left. A Tier 1 farm's reads "What they have now", or "Last listed" in grey past `CONNECT_FRESH_DAYS`, always with the date, and its counts (`N available`) show only while the list is fresh.
+- **Up to five lines**, the headline items (not `profile_only`) that can be had. Sold-out lines stay off the card while anything else is left; if everything is sold out they show, marked, under a dated "Last listed". A `qty` of 0 counts as sold out. Lisnahay's card is one box rather than five lines, four of them sold out.
+- **A link to the farm's page on every block**, `/producer/?id=<id>`: "Full list on their page" when the card held anything back, "See their page" when not. It is `see_farm_click`, surface `map_card`.
+- The terms, clamped to three lines, then the `source` line where the list did not come from the farm.
+- **Message the farm** (or Call or Email the farm), filled forest green with the message icon, opening the chat. It is `connect_click`, surface `map_card`. A `website` channel gets no button, because a website is the Highlighted tier's link and is often a shop; the page link is that farm's way through. No farm has one today.
+- **Follow beside it, Tier 1 only** (Rathphelan Farm today), bordered, with the profile's line under it. The address, the tier rule and the line are `PV_FOLLOW_FORM`, `pvFollowUrl()` and `pvFollowNote()` in `connect.js`, shared with the profile so the two cannot drift. It is `follow`, surface `map_card`.
+- No photographs, no intro and no Order on the card.
+
+The block also fires `availability_shown` with surface `map_card`, so `connect_click` over it stays a true rate, and `card_open` carries `has_availability` from the same test. The old `#card-connect` button is still in the markup, always hidden. `Map Screenshot/connect-card-built.png` shows Rathphelan, Lisnahay and Slemish Fungi.
+
+**Still to build**: the farm's own update form and the database behind it, `/connect/` folding into the map, the film mark and Watch the film. **Left as they are, for the user to decide**: the profile still heads every list "Available now" or "Last listed" with a date, while the card says "What they sell" for a free farm, and the WhatsApp prefill still names Provenance Connect now that the map card opens the chat too.
 
 ### The Connect tiers (set 2026-10-29)
 
@@ -322,7 +338,7 @@ The Connect listing page follows the same rule. Anything new that wants to label
 | `connect_tier: 3` | Order here | A basket |
 | `visited: true` | Visited | A film camera |
 
-Tier 3's mark is written but the tier does not exist, and when it does it may well want a button rather than a mark. The marks render on the `/connect/` directory row only: not on the shared profile, and **not on the map card**, which has spent two months having things taken off it.
+Tier 3's mark is written but the tier does not exist, and when it does it may well want a button rather than a mark. The marks render on the `/connect/` directory row only: not on the shared profile, and **not on the map card**, whose Connect block (2026-11-27) carries none of them either.
 
 **"Tier" now means two different things, so say which.** A *map* tier is Discovered, Verified or Highlighted. A *Connect* tier is 1, 2 or 3. They are unrelated ladders: a Discovered farm can be Connect Tier 3, and a Highlighted farm can be on the free Connect listing. **Highlighted is not a Connect tier**: a Highlighted page is a filmed visit the founder made, and Connect is a separate product. Do not conflate them.
 
@@ -430,21 +446,24 @@ buttons, "View their Highlighted profile", in the Highlighted amber. A line and
 not a fourth button: the buttons are what to do here, the filmed page is
 somewhere to go afterwards. It only renders when `profile_live` is true.
 
-**Connect on the map card and on a profile hero is navigation, not a chat.**
-Both are the plain word with no message icon, and neither opens WhatsApp. They
-go to different places on purpose:
+**Connect on a Highlighted profile hero is navigation, not a chat.** It is the
+plain word with no message icon, it does not open WhatsApp, and it goes to
+`/producer/?id=<id>`, that farm's Connect profile. Changed by the user on
+2026-10-29: it used to scroll to `#connect-section` further down the same page
+(settled 2026-10-01); that block is gone, so the button leaves the page. Do
+not change it again without asking. It shows when the farm is **on Connect at
+all**, not when a `whatsapp` number happens to be on the record, so it cannot
+land somewhere that is not there.
 
-| Pressed on | Goes to | Why |
-|---|---|---|
-| The map card | `/producer/?id=<id>` — that farm's See the farm page | From a pin you want *that* producer, not a list of everyone. Their page carries the full list, the terms and the Connect and Order buttons, so nothing is lost by skipping the directory |
-| A Highlighted profile hero | `/producer/?id=<id>` — that farm's Connect profile | Changed by the user on 2026-10-29. It used to scroll to `#connect-section` further down the same page (settled 2026-10-01); that block is gone, so the button leaves the page. Do not change it again without asking |
-
-Either button shows when the farm is **on Connect at all**, not when a
-`whatsapp` number happens to be on the record, so neither can land somewhere
-that is not there. The messaging button with the icon lives on `/connect/` and
-in the availability block of a profile. The card's press is tracked as
-`see_farm_click` — named for where it lands, so it sits alongside the same
-press on `/connect/` rather than inventing a second event for one button.
+**The map card is no longer navigation (2026-11-27).** From 2026-09-24 the
+card carried one Connect button that went to the same `/producer/?id=<id>`
+page and was tracked as `see_farm_click`. It is now the Connect block
+described under "Connect becomes part of being on the map": a **Message the
+farm** button with the icon that opens the chat (`connect_click`, surface
+`map_card`), and a link to the farm's page on every block (`see_farm_click`,
+surface `map_card`, so it still sits alongside the same press on `/connect/`).
+The messaging button with the icon is therefore on three surfaces: the card,
+`/connect/` and the availability block of a profile.
 
 **The prefilled message, changed 2026-11-05.** One text for every farm, in
 `connectWhatsapp` in `connect.js` and nowhere else:
@@ -457,7 +476,10 @@ map because every surface that opens a chat is a Connect surface**: the
 directory and a profile's availability block. The one place it reads slightly
 off is the Connect button in a Highlighted page's Where to buy, which is not a
 Connect surface, and that was accepted rather than threading a surface
-argument through for the sake of one button. It says "your farm" and not the
+argument through for the sake of one button. **Since 2026-11-27 the map card
+opens the chat too.** The text was left as it is, since Connect is becoming
+part of the map rather than a separate place; whether it should name the map
+instead is the user's call, and it is still one string in one place. It says "your farm" and not the
 farm's name on purpose, so there is one string to change rather than a
 template to get wrong. **There is now exactly one copy of it.** Four dead
 `whatsappLink` functions carried the old text, in `producer/index.html` and the
@@ -497,9 +519,13 @@ it with no code change. **Do not widen this back to every Connect farm.**
 **Follow collects an email address, not a push subscription (decided
 2026-10-29).** It is a link to a sign-up form, with `producer` and `farm`
 appended as query parameters so one form serves every farm. The form's address
-is the `FOLLOW_FORM` constant at the top of the script in
-`producer/index.html`; **while it is empty, Follow does not render at all**,
-because a button that collects nothing is worse than no button. It is a plain
+is `PV_FOLLOW_FORM` in `connect.js` (it was `FOLLOW_FORM` in
+`producer/index.html` until 2026-11-29, when the map card gained Follow too),
+`pvFollowUrl()` builds the link and applies the Tier 1 rule, and
+`pvFollowNote()` is the line under the button, so the card and the profile
+make the same promise in the same words. **While the address is empty, Follow
+does not render anywhere**, because a button that collects nothing is worse
+than no button. It is a plain
 link and not a toggle, because the form is submitted somewhere else and never
 reports back, so the page cannot honestly say whether someone is following.
 The line under it sets the expectation before the press instead.
@@ -523,9 +549,10 @@ was handled, a Derry number became a Republic number that does not exist.
 
 **A list that did not come from the farm says so.** The Connect page tells
 people each farm submits its own list weekly. A `source` line on the connect
-block renders under the list and is for exactly the case where that is not
-true yet — Moyletra Moileds was built from their own shop at moilies.com, and
-the line says so. Do not populate a `connect` block from research and leave
+block renders under the list, on the profile and on the map card, and is for
+exactly the case where that is not true yet: Lisnahay Farm Meats' list was
+built from their own shop and Newbard Organic Farm's from their own website,
+and the line says so on both. Do not populate a `connect` block from research and leave
 this empty; the `updated` date would be borrowing credibility from a
 submission that never happened.
 
@@ -552,12 +579,19 @@ shorter list. A Google outage degrades to the record, never to a broken page.
 Form ids live in `connect-source.json` — see `CONNECT-SETUP.md`, which is the
 ten-minute recipe and is **not done yet**.
 
-**`updated` is what the counts stand on.** It is always on screen. Past
-`CONNECT_FRESH_DAYS` (21, one constant in `connect.js`) the heading softens
-from *Available now* to *Last listed* in muted grey. A list is only as
-trustworthy as its date, so the date is never hidden. It used to replace stock
-counts entirely; since `qty` arrived on 2026-10-30 it carries them instead, and
-a farm on counts needs its date kept honest or the counts come off.
+**`updated` is what the counts stand on.** It is always on screen wherever a
+list makes a claim about stock. Past `CONNECT_FRESH_DAYS` (21, one constant in
+`connect.js`) the heading softens from *Available now* to *Last listed* in
+muted grey. A list is only as trustworthy as its date, so the date is never
+hidden. It used to replace stock counts entirely; since `qty` arrived on
+2026-10-30 it carries them instead, and a farm on counts needs its date kept
+honest or the counts come off. **The one place without a date is a free
+farm's map card** (2026-11-27): it reads "What they sell" and carries no
+sold-out marks and no counts, so it makes no claim the date would have to
+stand behind. If everything on a free list is marked sold out, the card shows
+those lines marked and dated after all. On a Tier 1 farm's card the counts go
+as soon as the list passes `CONNECT_FRESH_DAYS`, the heading turning to *Last
+listed*.
 
 **The producer's editor** is `/producer/edit/?id=<slug>` — our own UI, not a
 Google Form: add a line, remove a line, Save. It posts to the Form and then
@@ -572,14 +606,15 @@ tab loses nothing, and the page says they are unpublished. The page is
 
 | Surface | What it carries |
 |---|---|
-| The profile pages (`/producer/` and the bespoke Highlighted ones) | Everything: every item including `profile_only` ones, grouped, **with the produce photographs**, and the Connect + Order buttons |
-| `/connect/` | The headline offers only — `profile_only` items are held back — **with no photographs**, plus a line saying how many cuts are on the farm's page |
-| The map card | **Nothing.** Availability came off the card on 2026-09-24. It carries the Connect button and that is the whole job |
+| The Connect profile (`/producer/?id=<id>`) | Everything: every item including `profile_only` ones, grouped, **with the produce photographs**, and the Connect + Order buttons. The bespoke Highlighted pages carry no list since 2026-10-29 |
+| `/connect/` | The headline offers only, `profile_only` items held back, **with no photographs**, plus a line saying how many cuts are on the farm's page |
+| The map card | Since 2026-11-27, **up to five headline lines** that can be had, the link to the farm's page, the terms clamped to three lines, the source line, the message button and, at Tier 1, Follow. No photographs, no intro, no Order, no groups. Availability was off the card from 2026-09-24 until then |
 
 Photographs are *not rendered* on `/connect/` rather than hidden with CSS
 (`connectListHTML(items, esc, { photos: false })`), so a phone does not
-download a megabyte of cut photos to sit in 96px squares. The card's job is to
-send people to Connect or to the profile — **do not grow it**.
+download a megabyte of cut photos to sit in 96px squares. The card's Connect
+block is the decided limit of what the card carries about Connect: **do not
+grow it past what is listed above** without the user asking.
 
 **The Connect page has its own link preview.** `assets/og/connect.jpg`, 1200x630,
 built by a script in the profile pages' language. Without an `og:image` WhatsApp
@@ -803,7 +838,7 @@ Front matter keys `connect`, `connect_tier`, `publish_number`, `connect_updated`
 
 So the verbatim rule now has two exceptions and no more: **cut what they do not produce themselves, and cut where they sell.** Everything else stays in their words, including grammar and spelling.
 
-**Both cuts are map-only (set 2026-11-19).** They protect what the *pin* claims, so neither reaches a Connect intro. **The map pin is a claim Provenance makes; a Connect intro is the farm's own voice describing its own shop.** A farm that also carries other people's produce says so on Connect, because the sentence names them as other producers and so misleads nobody, and because a shop stocking twenty local producers is exactly what a buyer on Connect wants to know. `terms` still carries where and how they sell. **Fisherwick Farm settled it on 2026-11-19**: "We also stock northern Ireland produce from a range of local suppliers" came off their map description that morning, and "We also proudly support 20 local producers, with a focus on whole, minimally processed foods" stayed in their Connect intro the same afternoon. Do not apply either cut to `connect.intro` again. Applied on 2026-11-10 to Open Hearth Farm, whose pick-up points and Killavullen market line moved into their Connect `terms`, and to Bird & Blossom Farm, who have no Connect listing, so theirs came off entirely. **A farm with no Connect listing loses the detail rather than keeping it on the card**: that is the cost, and it was accepted, because the alternative is the map carrying stale opening hours it has no way to update.
+**Both cuts are map-only (set 2026-11-19).** They protect what the *pin* claims, so neither reaches a Connect intro. **The map pin is a claim Provenance makes; a Connect intro is the farm's own voice describing its own shop.** A farm that also carries other people's produce says so on Connect, because the sentence names them as other producers and so misleads nobody, and because a shop stocking twenty local producers is exactly what a buyer on Connect wants to know. `terms` still carries where and how they sell. **Fisherwick Farm settled it on 2026-11-19**: "We also stock northern Ireland produce from a range of local suppliers" came off their map description that morning, and "We also proudly support 20 local producers, with a focus on whole, minimally processed foods" stayed in their Connect intro the same afternoon. Do not apply either cut to `connect.intro` again. **Since 2026-11-27 `terms` also shows on the map card** of a farm on Connect, clamped to three lines, so where and how a Connect farm sells is on the card after all, as the farm's own dated terms rather than as part of the pin's description. The intro is still not on the card. Applied on 2026-11-10 to Open Hearth Farm, whose pick-up points and Killavullen market line moved into their Connect `terms`, and to Bird & Blossom Farm, who have no Connect listing, so theirs came off entirely. **A farm with no Connect listing loses the detail rather than keeping it on the card**: that is the cost, and it was accepted, because the alternative is the map carrying stale opening hours it has no way to update.
 
 
 ### Never round-trip producers.json through PowerShell (2026-11-25)
@@ -878,6 +913,8 @@ afterwards, since they are built from this file and carry the damage onward.
 - Filmed farm-visit video
 
 The rule: **the single card image begins at Verified (logo preferred, a single photo is fine); the multi-image gallery, Instagram, website, and where-to-buy begin at Highlighted.**
+
+**A Verified or Highlighted farm on Connect also carries the Connect block on its card** (2026-11-27): up to five lines of what it sells, a link to its page, its terms, a message button and, at Connect Tier 1, Follow. It follows the Connect listing, not the map tier, except that a Discovered farm never gets it. See "Connect becomes part of being on the map".
 
 **`connect_photo` is a second single image, for the Connect profile only (set 2026-11-08).** A producer may give **one** photograph of their own, and it **stands in place of the logo on `/producer/`** rather than beside it. The map card keeps `photo_url`, which is the logo: a pin is an identifying mark, and the Connect profile is where someone decides whether to buy, so a real photograph of the farm does more work there than a logo does. **A farm with no logo can point both fields at the same file**, which is the fallback rather than the aim. First use: Summerville Wagyu, 2026-11-08.
 

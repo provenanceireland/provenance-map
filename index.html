@@ -1673,6 +1673,58 @@
     .card-action-connect:hover { background: #559A61; border-color: #559A61; }
     .card-action-connect svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
+    /* ── CONNECT ON THE CARD (2026-11-27) ── Connect is part of being on the
+       map: a confirmed farm on Connect carries what it sells and a way to
+       message it, here on the card. A free farm's list is fixed, so it says
+       "What they sell" with no date and no counts; a farm keeping its list
+       current (Connect Tier 1) says "What they have now", dated, with counts.
+       The approved mock is Map Screenshot/connect-on-the-map-mock.png. */
+    /* Under the confirmed line and over the Share row. The bottom margin is
+       the confirmed line's 24px, for the same reason: the Share row carries
+       its own hairline with a 2px margin, and the button needs daylight
+       before it. */
+    .card-cx { margin: 20px 0 24px; padding-top: 16px; border-top: 0.5px solid rgba(232,222,200,0.14); }
+    .card-cx-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .card-cx-label { font: 600 0.6rem/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #8FBF94; }
+    .card-cx-label.is-stale { color: #9A968B; }
+    .card-cx-date { font: 500 0.66rem/1 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #9A968B; white-space: nowrap; }
+    .card-cx-list { list-style: none; margin: 0; padding: 0; }
+    .card-cx-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 0.5px solid rgba(69,112,78,0.18); }
+    .card-cx-item:last-child { border-bottom: none; }
+    .card-cx-item.is-out .card-cx-name { color: #8d8a80; }
+    .card-cx-name { font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; line-height: 1.3; color: #E8DEC8; }
+    .card-cx-qty { font: 600 0.56rem/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #6BCB5E; white-space: nowrap; }
+    .card-cx-out { font: 600 0.56rem/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #9A968B; white-space: nowrap; }
+    .card-cx-more { display: inline-block; margin: 8px 0 2px; font: 500 0.7rem/1.3 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #8FBF94; text-decoration: none; }
+    .card-cx-more:hover { color: #B4D2BA; }
+    .card-cx-terms {
+      font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 13px; line-height: 1.45; color: #9A968B; margin: 8px 0 0;
+      /* Three lines at most: the full terms are on the farm's page. */
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-cx-source { font: 400 0.68rem/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #8d8a80; margin: 6px 0 0; }
+    .card-cx-btns { display: flex; gap: 8px; margin-top: 14px; }
+    .card-cx-msg {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px;
+      height: 46px; border-radius: 8px; background: #2F5C3A; color: #fff; text-decoration: none;
+      font: 600 0.64rem/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.16em; text-transform: uppercase;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-cx-msg:hover { background: #35663F; }
+    .card-cx-msg svg { width: 17px; height: 17px; stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    /* Follow is bordered, not filled: it is a different job from messaging
+       the farm, as See the farm is on /connect/. Tier 1 farms only. */
+    .card-cx-follow {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px;
+      height: 46px; padding: 0 18px; border-radius: 8px; border: 1px solid rgba(143,191,148,0.42);
+      color: #B4D2BA; text-decoration: none;
+      font: 600 0.64rem/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.16em; text-transform: uppercase;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-cx-follow:hover { border-color: #8FBF94; color: #E8DEC8; }
+    .card-cx-follow svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .card-cx-note { font: 400 0.68rem/1.45 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #8d8a80; margin: 8px 0 0; }
+
     /* "Confirmed by <farm>", the verified trust line. It closes the content,
        above the Share row.
 
@@ -3527,9 +3579,10 @@
       <div id="card-attributes" class="hidden"></div>
       <!-- The produce tags: under the practice and attribute pills, above the links, on every card -->
       <div id="card-product-tags" class="card-product-tags"></div>
-      <!-- A Collection member gets its Connect and Access the Collection buttons
-           here, above the website, directions and share row. Hidden, and Connect
-           back in its usual place below, for every other producer. -->
+      <!-- A Collection member gets its Access the Collection button here, above
+           the confirmed line. Hidden for every other producer, and for members
+           too while the Collection links are off. Connect is its own block,
+           #card-cx, under the confirmed line. -->
       <div class="card-actions card-lead-actions hidden" id="card-lead-actions">
         <a id="card-collection" class="card-action-btn card-action-collection hidden" href="collection/" data-collection-link="card_button">Access the Collection</a>
       </div>
@@ -3541,6 +3594,14 @@
            that. Nobody saw the one line that says who stood over this farm
            without scrolling for it. -->
       <p class="card-confirmed hidden" id="card-confirmed"></p>
+      <!-- Connect on the card (2026-11-27): what the farm sells, a link to its
+           page and a way to message it, for every confirmed farm on Connect.
+           Built in openCard from connectState(), the same source the profile
+           reads. It sits under the confirmed line, never above it: the block
+           runs 250 to 400px, and above the line it pushed "Confirmed by" back
+           under the Back strip on every phone, which is what the line was
+           moved to stop. -->
+      <div class="card-cx hidden" id="card-cx"></div>
       <div class="card-action-icons" id="card-action-icons"></div>
       <div id="card-venue-tags" class="card-venue-tags hidden"></div>
 
@@ -3559,8 +3620,10 @@
         <a id="card-founder" class="card-action-btn card-action-founder hidden" href="#">Provenance Founder</a>
         <span id="card-featured-progress" class="card-action-btn card-action-progress hidden" aria-disabled="true">Highlighted Profile In Progress</span>
         <a id="card-featured-link" class="card-action-btn card-action-featured hidden" href="#">Highlighted Profile</a>
-        <!-- Navigation to the Connect layer, not a chat, so no message icon
-             and no new tab. The WhatsApp button lives on /connect/. -->
+        <!-- The old Connect button, which went to the farm's page. Always
+             hidden since 2026-11-27: the Connect block (#card-cx) carries the
+             message button and the link to the page. Kept so nothing that
+             looks it up breaks. -->
         <a id="card-connect" class="card-action-btn card-action-connect hidden" href="#">Connect</a>
         <!-- Where to buy sits under Connect, at the foot of the card -->
         <div id="card-where-to-buy" class="card-where-buy hidden"></div>
@@ -3601,7 +3664,7 @@
     <div class="lightbox-counter" id="lightbox-counter">1 / 1</div>
   </div>
 
-  <script src="connect.js?v=17"></script>
+  <script src="connect.js?v=18"></script>
   <script>
     const mapImg = document.getElementById('map-img');
 
@@ -3862,6 +3925,16 @@
       return 'unknown';
     }
 
+    /* Whether a farm is on Connect, and what it carries, for the pin and the
+       card alike. Only a farm that has spoken to us, Verified or Highlighted:
+       an allow-list rather than "not Discovered", so a market or a Seal tier
+       can never slip through. One test, so a pin can never ripple, count in
+       the key or match the Connect filter for a farm whose card has no
+       Connect on it. */
+    function confirmedConnect(p) {
+      return (p && (p.tier === 'verified' || p.tier === 'featured')) ? connectState(p) : null;
+    }
+
     function renderPin(p) {
       const div = document.createElement('div');
       div.dataset.id = p.id;
@@ -3873,9 +3946,9 @@
       if (p.available_now) classes.push('available-now');
       if (p.collection)  { classes.push('collection'); div.dataset.collection = 'true'; }   // a Provenance Collection member wears the Collection pin
       /* On Provenance Connect: a farm you can message and buy from directly.
-         connectState is the same test the card uses, so a pin and a card can
-         never disagree about whether a farm is reachable. */
-      const onConnect = !!connectState(p);
+         confirmedConnect is the same test the card uses, so a pin and a card
+         can never disagree about whether a farm is reachable. */
+      const onConnect = !!confirmedConnect(p);
       if (onConnect) classes.push('on-connect');
       div.className = classes.join(' ');
       div.dataset.lat = p.lat;
@@ -4441,6 +4514,74 @@
       });
     }
 
+    /* The card's Connect block (2026-11-27, revised 2026-11-29).
+
+       A free farm's list is fixed, so it reads "What they sell" and carries
+       no date and no stock marks: a list nobody updates cannot honestly say
+       what is sold out or how many are left. A farm keeping its list current
+       (connect_tier 1 or more, the paid Tier 1) reads "What they have now",
+       or "Last listed" past CONNECT_FRESH_DAYS, always with the date, and its
+       counts show only while the list is fresh, because a stale count is
+       wrong rather than vague.
+
+       At most CARD_CX_MAX lines: the headline items (not profile_only) that
+       can be had. Sold-out lines stay off the card while anything else is
+       left, since five lines that are four boxes you cannot buy say less
+       than one; if everything is sold out they show, marked, under a dated
+       "Last listed". Every block carries a link to the farm's page, where the
+       full list, the full terms, Follow and Share are: "Full list on their
+       page" when the card held anything back, "See their page" when not.
+       A list that did not come from the farm says so, as everywhere else. */
+    const CARD_CX_MAX = 5;
+    // A count of nothing is sold out, whatever the flag says.
+    function cxIsOut(a) {
+      return !!a.sold_out || (a.qty != null && a.qty !== '' && Number(a.qty) <= 0);
+    }
+    const FOLLOW_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+    function cardConnectHTML(rec, cs) {
+      const esc = escHtml;
+      const paid = (Number(rec.connect_tier) || 0) >= 1;
+      const headline = cs.items.filter(a => !a.profile_only);
+      const pool = headline.length ? headline : cs.items;
+      const inStock = pool.filter(a => !cxIsOut(a));
+      const allOut = !inStock.length;
+      const shown = (allOut ? pool : inStock).slice(0, CARD_CX_MAX);
+      // A stock mark needs its date beside it, so marks and the date go together.
+      const marks = paid || allOut;
+      const label = (!paid && !allOut) ? 'What they sell'
+        : (cs.fresh && !allOut) ? 'What they have now' : 'Last listed';
+      const date = (marks && cs.when) ? `<span class="card-cx-date">${esc(cs.when)}</span>` : '';
+      const items = shown.map(a => {
+        const out = marks && cxIsOut(a);
+        const mark = out ? '<span class="card-cx-out">Sold out</span>'
+          : (paid && cs.fresh && a.qty) ? `<span class="card-cx-qty">${esc(a.qty)} available</span>` : '';
+        return `<li class="card-cx-item${out ? ' is-out' : ''}"><span class="card-cx-name">${esc(a.name)}</span>${mark}</li>`;
+      }).join('');
+      const page = 'producer/?id=' + encodeURIComponent(rec.id);
+      const link = `<a class="card-cx-more" href="${page}">${cs.items.length > shown.length ? 'Full list on their page' : 'See their page'}</a>`;
+      const terms = cs.terms ? `<p class="card-cx-terms">${esc(cs.terms)}</p>` : '';
+      const source = cs.source ? `<p class="card-cx-source">${esc(cs.source)}</p>` : '';
+      // The button is a conversation. A website channel gets none: a website
+      // is the Highlighted tier's link and is often a shop, so the page link
+      // above is that farm's way through.
+      const ch = cs.channel;
+      let msg = '';
+      if (ch && ch.kind !== 'website') {
+        const verb = ch.kind === 'phone' ? 'Call the farm' : ch.kind === 'email' ? 'Email the farm' : 'Message the farm';
+        msg = `<a class="card-cx-msg" href="${esc(ch.url)}"${ch.kind === 'whatsapp' ? ' target="_blank" rel="noopener"' : ''}>${CONNECT_ICON}${verb}</a>`;
+      }
+      // Follow, for a farm whose list is kept current (Tier 1 and up). The
+      // address, the tier rule and the line under it all live in connect.js,
+      // shared with the profile.
+      const followUrl = typeof pvFollowUrl === 'function' ? pvFollowUrl(rec) : '';
+      const follow = followUrl
+        ? `<a class="card-cx-follow" href="${esc(followUrl)}" target="_blank" rel="noopener">${FOLLOW_ICON}Follow</a>` : '';
+      const btns = (msg || follow) ? `<div class="card-cx-btns">${msg}${follow}</div>` : '';
+      const note = followUrl ? `<p class="card-cx-note">${esc(pvFollowNote(rec))}</p>` : '';
+      return `<div class="card-cx-head"><span class="card-cx-label${label === 'Last listed' ? ' is-stale' : ''}">${label}</span>${date}</div>` +
+        `<ul class="card-cx-list">${items}</ul>${link}${terms}${source}${btns}${note}`;
+    }
+
     function openCard(pin) {
       const tierName = pin.dataset.tierName || 'discovered';
       const isMarket = pin.classList.contains('market');
@@ -4492,24 +4633,40 @@
         if (r) pvTrack('profile_click', pvProducer(r, { surface: 'map_card' }));
       };
 
-      // ── Connect ── a WhatsApp chat with the producer, from the record's
-      // whatsapp number. Irish numbers are written as dialled (087...) and
-      // normalised to 353 for wa.me.
-      // Connect on the card goes to this farm's own See the farm page, not to
-      // the Connect directory: from a pin you want that producer, not a list
-      // of everyone. Their page carries the full list, the terms, and the
-      // Connect and Order buttons, so nothing is lost by skipping the
-      // directory. It shows when the farm is actually on Connect, rather than
-      // when a whatsapp number happens to be on the record.
+      // ── Connect ── (2026-11-27) Connect is part of being on the map: a
+      // confirmed farm on Connect carries what it sells, a link to its page
+      // and a message button right here on the card, from connectState(), the
+      // same source the profile reads (the live sheet first, the record
+      // behind it). It used to be one Connect button that went to the farm's
+      // page; that button stays in the markup, hidden. confirmedConnect() is
+      // the test, shared with the pin, so a pin never ripples or filters as
+      // Connect for a farm whose card carries none. Discovered farms and
+      // markets never get it: Connect is for farms that have spoken to us.
       const connectEl = document.getElementById('card-connect');
-      const onConnect = !!(rec && connectState(rec));
-      if (onConnect) connectEl.href = 'producer/?id=' + encodeURIComponent(rec.id);
-      connectEl.classList.toggle('hidden', !onConnect);
-      connectEl.onclick = () => {
-        // Named for where it lands, so it sits alongside the same press on
-        // /connect/ rather than inventing a second event for one button.
-        if (rec) pvTrack('see_farm_click', pvProducer(rec, { surface: 'map_card' }));
-      };
+      connectEl.classList.add('hidden');
+      const cxEl = document.getElementById('card-cx');
+      const cs = (rec && !isMarket) ? confirmedConnect(rec) : null;
+      if (cs) {
+        cxEl.innerHTML = cardConnectHTML(rec, cs);
+        cxEl.classList.remove('hidden');
+        const msg = cxEl.querySelector('.card-cx-msg');
+        if (msg) msg.addEventListener('click', () =>
+          pvTrack('connect_click', pvProducer(rec, { surface: 'map_card', channel: cs.channel.kind })));
+        cxEl.querySelectorAll('.card-cx-more').forEach(a => a.addEventListener('click', () =>
+          // Named for where it lands, as the old button's press was.
+          pvTrack('see_farm_click', pvProducer(rec, { surface: 'map_card' }))));
+        const follow = cxEl.querySelector('.card-cx-follow');
+        if (follow) follow.addEventListener('click', () =>
+          pvTrack('follow', pvProducer(rec, { surface: 'map_card' })));
+        // The card is now somewhere a list is seen, so it counts as a view
+        // beside the profile's, and connect_click over this stays a true rate.
+        pvTrack('availability_shown', pvProducer(rec, {
+          surface: 'map_card', items: cs.items.length, fresh: cs.fresh
+        }));
+      } else {
+        cxEl.classList.add('hidden');
+        cxEl.innerHTML = '';
+      }
 
       // ── Name + location ──
       document.getElementById('card-name').textContent     = pin.dataset.name;
@@ -4555,12 +4712,10 @@
       // so the check runs on the next frame.
       clampLine(tagsEl);
 
-      // The card no longer lists what a farm has. It carries the Connect
-      // button and that is the whole job: the list, its dates and its terms
-      // are on the Connect layer, where there is room to read them.
-      // Opening a card is still the denominator for everything else: how many
-      // people looked, against how many went on to Connect.
-      if (rec) pvTrack('card_open', pvProducer(rec, { has_availability: !!(rec && connectState(rec)) }));
+      // Opening a card is the denominator for everything else: how many
+      // people looked, against how many went on to Connect. has_availability
+      // is whether this card showed a list, the same test the block used.
+      if (rec) pvTrack('card_open', pvProducer(rec, { has_availability: !!cs }));
 
       // ── Attributes ──
       const attrsEl = document.getElementById('card-attributes');
@@ -4586,18 +4741,19 @@
         confirmedEl.classList.add('hidden');
         confirmedEl.innerHTML = '';
       }
-      // A Collection member gets Connect and the parchment Access the Collection
-      // button above the website / directions / share row. Everyone else keeps
-      // Connect where it always was, in the bottom group.
+      // A Collection member gets the parchment Access the Collection button
+      // above the confirmed line. The row used to hold the Connect button as
+      // well; Connect is its own block now, so the row holds only this one
+      // button and shows only when the button can, which it cannot while the
+      // Collection links are off (COLLECTION_LINKS_ON). Otherwise an empty row
+      // left a stray gap on Moyletra's and Galtee's cards.
       {
         const isMember = pin.dataset.collection === 'true';
         const lead = document.getElementById('card-lead-actions');
         const collBtn = document.getElementById('card-collection');
-        const connectBtn = document.getElementById('card-connect');
-        lead.classList.toggle('hidden', !isMember);
+        const linksOn = !document.body.classList.contains('no-collection-links');
         collBtn.classList.toggle('hidden', !isMember);
-        if (isMember) lead.insertBefore(connectBtn, collBtn);
-        else document.querySelector('.card-actions:not(.card-lead-actions)').insertBefore(connectBtn, document.getElementById('card-where-to-buy'));
+        lead.classList.toggle('hidden', !(isMember && linksOn));
       }
 
       // ── Photo + strip ──
@@ -5622,7 +5778,7 @@
       btn.classList.add('working');
       /* The pathname only, never the query. A page like /producer/?id=moo-cow
          still ends its path in a slash, and connect.js is cached under
-         connect.js?v=17; testing the whole URL missed the first and would have
+         connect.js?v=18; testing the whole URL missed the first and would have
          left a stale profile page behind. */
       const stale = /\.(json|js|html)$|\/$/i;
       try {

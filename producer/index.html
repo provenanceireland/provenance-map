@@ -681,7 +681,7 @@
     <p class="f-url">provenancemap.ie</p>
   </footer>
 
-  <script src="../connect.js?v=17"></script>
+  <script src="../connect.js?v=18"></script>
   <script>
     const $ = id => document.getElementById(id);
 
@@ -693,12 +693,12 @@
        build would reach the smaller half of the audience. Email reaches
        everyone on every device, and a weekly produce list is email-shaped.
 
-       Put the form's address here and Follow appears. Leave it empty and
-       Follow does not render at all, because a button that collects nothing
-       is worse than no button. The producer id and name are appended as
-       query parameters, so one form serves every farm and each submission
-       says which farm it was for. */
-    const FOLLOW_FORM = 'https://connectinterest.zite.so';
+       The form's address is PV_FOLLOW_FORM in connect.js (moved there on
+       2026-11-29, because the map card offers Follow too), and pvFollowUrl()
+       builds the link, appending the producer id and name so one form serves
+       every farm. It returns nothing below Connect Tier 1, or with the
+       address empty, and then Follow does not render at all, because a button
+       that collects nothing is worse than no button. */
     const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const show = (id, on) => $(id).classList.toggle('hidden', !on);
 
@@ -908,10 +908,10 @@
          So the button does one thing, opens the form, and the line under
          it says what that gets you before the press rather than claiming
          something afterwards. */
-      if (cs && FOLLOW_FORM && Number(p.connect_tier) >= 1) {
+      const followUrl = cs ? pvFollowUrl(p) : '';
+      if (followUrl) {
         const f = $('follow-btn');
-        f.href = FOLLOW_FORM + (FOLLOW_FORM.indexOf('?') < 0 ? '?' : '&') +
-          'producer=' + encodeURIComponent(p.id) + '&farm=' + encodeURIComponent(p.name);
+        f.href = followUrl;
         f.addEventListener('click', () =>
           pvTrack('follow', pvProducer(p, { surface: 'shared_profile' })));
         /* What is being joined is the community, not a per-farm list
@@ -921,11 +921,12 @@
            promise that quietly stops being kept. The fix named every farm
            instead, which was accurate but read as a caveat on the press.
            This says what the press does and where the updates start, and
-           it matches where the button actually goes: FOLLOW_FORM is the
+           it matches where the button actually goes: PV_FOLLOW_FORM is the
            community sign-up, not a form belonging to this farm. No
-           frequency is claimed, so nothing here has to be kept. */
-        $('follow-note').textContent =
-          'Join the community to receive farm updates, beginning with ' + p.name + '.';
+           frequency is claimed, so nothing here has to be kept. The line
+           itself is pvFollowNote() in connect.js, so the map card makes the
+           same promise in the same words. */
+        $('follow-note').textContent = pvFollowNote(p);
         show('follow-btn', true);
         show('follow-note', true);
       }

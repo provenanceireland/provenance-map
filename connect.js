@@ -1,7 +1,8 @@
 /* Provenance Connect, layer two: availability.
    ────────────────────────────────────────────────────────────────────────
-   What a producer currently has, in their own words. No quantities, here or
-   in the data — "what do you have", never "how many do you have".
+   What a producer currently has, in their own words. An item may carry a
+   count (`qty`, since 2026-10-30). A count is only as true as the date beside
+   it, so wherever a count or a sold-out mark shows, `updated` shows too.
 
    Two sources, in order of precedence:
 
@@ -148,6 +149,28 @@ function pvProducer(p, extra) {
    Republic number that does not exist. Anything already written in
    international form (+44..., +353..., 00353...) is left as it is, which is
    the safest way to record a number from outside the Republic. */
+/* Follow: a link to the community sign-up form, with the farm appended so one
+   form serves every farm and each submission says which farm it was for. It
+   collects an email address, never a push subscription (decided 2026-10-29).
+   The address lives here, not in a page, because the map card and the shared
+   profile both offer Follow (moved from producer/index.html on 2026-11-29),
+   and so does the rule that it is a Connect Tier 1 benefit: the updates are
+   what a Tier 1 farm has bought, and a free list is never updated. Leave the
+   address empty and Follow renders nowhere, because a button that collects
+   nothing is worse than no button. */
+var PV_FOLLOW_FORM = 'https://connectinterest.zite.so';
+function pvFollowUrl(p) {
+  if (!PV_FOLLOW_FORM || !p || !(Number(p.connect_tier) >= 1)) return '';
+  return PV_FOLLOW_FORM + (PV_FOLLOW_FORM.indexOf('?') < 0 ? '?' : '&') +
+    'producer=' + encodeURIComponent(p.id) + '&farm=' + encodeURIComponent(p.name);
+}
+/* The line under the Follow button, said once. It names the community, not a
+   per-farm list, and claims no frequency (reworded 2026-11-17), so nothing in
+   it is a promise that can quietly stop being kept. */
+function pvFollowNote(p) {
+  return 'Join the community to receive farm updates, beginning with ' + p.name + '.';
+}
+
 function connectWhatsapp(number, name) {
   if (!number) return '';
   var d = String(number).replace(/[^0-9+]/g, '');
