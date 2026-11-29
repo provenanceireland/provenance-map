@@ -507,9 +507,13 @@ produce list.
 **Rathphelan Farm's Highlighted page carries nothing to buy (2026-11-29, at
 the user's request).** It goes out with the beef release email, for anyone who
 wants to see the farm properly before they order, so it has no hero Connect
-button, no Back to Connect, no Website button and no Where to buy:
-`SHOW_BUY_DIRECT = false` near the top of the script in
-`rathphelanfarm/index.html`, and true puts all four back. Its text says
+button, no Back to Connect, no Website button and no Where to buy. Instagram
+came off the same day, and so did Back to the map and See on the map, because
+both open the farm's card on the map and the card carries Connect. All seven
+are behind `SHOW_BUY_DIRECT = false` near the top of the script in
+`rathphelanfarm/index.html`, and true puts them all back (checked). What is
+left to click is the Provenance wordmark (the plain map, no card open), Share,
+the films and the three Nearby cards, which open other farms' cards. Its text says
 nothing about buying from the farm either. `quote` in its `profile.json`
 stands in for the record's description on that page only (the farm's own
 words with "and selling Beef Boxes directly to the public" cut), and the story

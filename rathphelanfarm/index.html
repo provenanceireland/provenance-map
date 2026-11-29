@@ -156,6 +156,9 @@
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
     .hero-actions .connect-hero { margin-top: 0; }
     .hero-actions + .links { margin-top: 14px; }
+    /* The row shows only when it holds the Connect button. Hidden, the links
+       row keeps the hero's own 26px instead of the 14px it takes under it. */
+    .hero-actions.hidden + .links { margin-top: 26px; }
     .links button.share {
       flex-basis: 100%; justify-content: flex-start; padding: 6px 0 0; border: 0; background: none;
       color: var(--cream-soft); letter-spacing: 0.2em;
@@ -388,9 +391,10 @@
   <header class="site">
     <a class="logo" href="../">Provenance</a>
     <nav class="site-nav">
-      <!-- Shown only while SHOW_BUY_DIRECT is true (see the script). -->
+      <!-- Both shown only while SHOW_BUY_DIRECT is true (see the script):
+           the map link opens the farm's card, which carries Connect. -->
       <a class="back back-connect hidden" id="back-connect" href="../connect/#rathphelan-farm"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to Connect</a>
-      <a class="back" href="../?producer=rathphelan-farm"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to the map</a>
+      <a class="back hidden" id="back-map" href="../?producer=rathphelan-farm"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to the map</a>
     </nav>
   </header>
 
@@ -405,7 +409,7 @@
       </div>
       <p class="where" id="where">Castletown, Co. Laois</p>
       <p class="produce" id="produce">Grass-Fed Beef</p>
-      <div class="hero-actions">
+      <div class="hero-actions hidden" id="hero-actions">
         <!-- Connect goes to this farm's Connect profile. Follow moved there
              with it on 2026-10-29: following is about next week's list, and
              next week's list is not what this page is. Off while
@@ -515,7 +519,9 @@
       <img src="map.jpg" alt="The Provenance Map, with Rathphelan Farm's gold pin among the others" />
     </div>
     <p class="map-line">Rathphelan Farm is a<br>Highlighted producer on<br>The Provenance Map</p>
-    <a href="../?producer=rathphelan-farm" class="map-btn">See on the map</a>
+    <!-- Shown only while SHOW_BUY_DIRECT is true: it opens the farm's card
+         on the map, which carries Connect. -->
+    <a href="../?producer=rathphelan-farm" class="map-btn hidden" id="see-map">See on the map</a>
   </div>
 
   <footer>
@@ -544,8 +550,11 @@
        carries no Connect, no website, no where to buy, and no line saying
        the farm sells to you itself. The farm's Connect profile at
        /producer/?id=rathphelan-farm is untouched and is where buying direct
-       lives. True puts the hero Connect button, Back to Connect, Website and
-       Where to buy back. The two text cuts are data, not this flag: the
+       lives. Instagram went too, and so did Back to the map and See on the
+       map, because both open the farm's card on the map, which carries
+       Connect (all at the user's request, the same day). True puts the hero
+       Connect button, Back to Connect, Back to the map, Instagram, Website,
+       Where to buy and See on the map back. The two text cuts are data, not this flag: the
        quote is profile.json's `quote`, which stands in for the record's
        description on this page only (delete it and the description returns),
        and the story's beef box lines came out of profile.json's `story`. */
@@ -608,7 +617,7 @@
       // this page to Available now; that block moved to the farm's Connect
       // profile on 2026-10-29, so the button goes there instead, where the
       // list, the terms, Connect, Order, Follow and Share all now live.
-      if (SHOW_BUY_DIRECT) show('back-connect', true);
+      if (SHOW_BUY_DIRECT) { show('back-connect', true); show('back-map', true); show('see-map', true); }
       if (SHOW_BUY_DIRECT && connectState(producer)) {
         const hc = $('connect-hero');
         hc.innerHTML = `${CONNECT_ICON}Connect with the farm`;
@@ -616,6 +625,7 @@
         hc.addEventListener('click', () =>
           pvTrack('connect_layer_click', pvProducer(producer, { surface: 'featured_hero' })));
         show('connect-hero', true);
+        show('hero-actions', true);
       }
 
       // Follow moved to the Connect profile on 2026-10-29 and became an
@@ -624,7 +634,7 @@
       // notified by it, so nothing was lost in the change.
 
       const links = [];
-      if (producer.social_instagram) links.push(`<a href="https://www.instagram.com/${esc(producer.social_instagram)}/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>Instagram</a>`);
+      if (SHOW_BUY_DIRECT && producer.social_instagram) links.push(`<a href="https://www.instagram.com/${esc(producer.social_instagram)}/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>Instagram</a>`);
       if (SHOW_BUY_DIRECT && producer.website) links.push(`<a href="${esc(producer.website)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Website</a>`);
       links.push(`<button type="button" id="share-btn" class="share" aria-label="Share this producer"><svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Share</button>`);
       $('links').innerHTML = links.join('') + '<div id="share-toast">Link copied</div>';
