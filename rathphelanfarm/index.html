@@ -388,7 +388,8 @@
   <header class="site">
     <a class="logo" href="../">Provenance</a>
     <nav class="site-nav">
-      <a class="back back-connect" href="../connect/#rathphelan-farm"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to Connect</a>
+      <!-- Shown only while SHOW_BUY_DIRECT is true (see the script). -->
+      <a class="back back-connect hidden" id="back-connect" href="../connect/#rathphelan-farm"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to Connect</a>
       <a class="back" href="../?producer=rathphelan-farm"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to the map</a>
     </nav>
   </header>
@@ -407,7 +408,8 @@
       <div class="hero-actions">
         <!-- Connect goes to this farm's Connect profile. Follow moved there
              with it on 2026-10-29: following is about next week's list, and
-             next week's list is not what this page is. -->
+             next week's list is not what this page is. Off while
+             SHOW_BUY_DIRECT is false. -->
         <a class="connect-hero hidden" id="connect-hero"></a>
       </div>
       <div class="links" id="links"><div id="share-toast">Link copied</div></div>
@@ -417,7 +419,7 @@
   <div class="col">
     <section>
       <blockquote id="quote">
-        <span id="quote-text">We are a family-run beef farm based in Castletown, Co. Laois, producing quality Irish beef and selling Beef Boxes directly to the public. With the exception of nuts used for vitamins, we grow all the feed for our cattle ourselves, giving us full control over what they eat. Our cattle are grass-fed during the summer and, throughout the winter, are fed a mix of our own Grass Silage, Whole crop Peas &amp; Barley, Kale and home-rolled Barley.</span>
+        <span id="quote-text">We are a family-run beef farm based in Castletown, Co. Laois, producing quality Irish beef. With the exception of nuts used for vitamins, we grow all the feed for our cattle ourselves, giving us full control over what they eat. Our cattle are grass-fed during the summer and, throughout the winter, are fed a mix of our own Grass Silage, Whole crop Peas &amp; Barley, Kale and home-rolled Barley.</span>
         <cite id="quote-cite">Rathphelan Farm</cite>
       </blockquote>
     </section>
@@ -463,8 +465,9 @@
   </div>
 
   <div class="col">
-    <!-- Below the photos and above Where to buy. -->
-    <!-- Provenance Connect: what they have right now, and the one button. -->
+    <!-- Where to buy is off on this page while SHOW_BUY_DIRECT is false
+         (2026-11-29): the page goes out with the beef release email and
+         says nothing about buying from the farm directly. -->
     <!-- Available now came off this page on 2026-10-29. A Highlighted page
          is the story of a visit; what the farm has this week belongs on
          their Connect profile, and carrying both made this page very long
@@ -535,6 +538,19 @@
     const PRODUCER_ID = 'rathphelan-farm';
     const PAGE_URL    = 'https://provenancemap.ie/rathphelanfarm/';
 
+    /* This page is the farm's story and nothing to buy (2026-11-29, at the
+       user's request). It is what goes out with the beef release email, for
+       anyone who wants to see the farm properly before they order, so it
+       carries no Connect, no website, no where to buy, and no line saying
+       the farm sells to you itself. The farm's Connect profile at
+       /producer/?id=rathphelan-farm is untouched and is where buying direct
+       lives. True puts the hero Connect button, Back to Connect, Website and
+       Where to buy back. The two text cuts are data, not this flag: the
+       quote is profile.json's `quote`, which stands in for the record's
+       description on this page only (delete it and the description returns),
+       and the story's beef box lines came out of profile.json's `story`. */
+    const SHOW_BUY_DIRECT = false;
+
     // The QR sticker prints this URL with ?src=qr, so a scan in a shop stays
     // separable from a visit that came through the map or a shared link.
     const SRC = new URLSearchParams(location.search).get('src');
@@ -592,7 +608,8 @@
       // this page to Available now; that block moved to the farm's Connect
       // profile on 2026-10-29, so the button goes there instead, where the
       // list, the terms, Connect, Order, Follow and Share all now live.
-      if (connectState(producer)) {
+      if (SHOW_BUY_DIRECT) show('back-connect', true);
+      if (SHOW_BUY_DIRECT && connectState(producer)) {
         const hc = $('connect-hero');
         hc.innerHTML = `${CONNECT_ICON}Connect with the farm`;
         hc.href = '../producer/?id=' + encodeURIComponent(PRODUCER_ID);
@@ -608,15 +625,19 @@
 
       const links = [];
       if (producer.social_instagram) links.push(`<a href="https://www.instagram.com/${esc(producer.social_instagram)}/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>Instagram</a>`);
-      if (producer.website) links.push(`<a href="${esc(producer.website)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Website</a>`);
+      if (SHOW_BUY_DIRECT && producer.website) links.push(`<a href="${esc(producer.website)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Website</a>`);
       links.push(`<button type="button" id="share-btn" class="share" aria-label="Share this producer"><svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Share</button>`);
       $('links').innerHTML = links.join('') + '<div id="share-toast">Link copied</div>';
       $('share-btn').addEventListener('click', shareProfile);
 
       // ── their own words, then the story ──
-      if (producer.description) $('quote-text').textContent = producer.description;
+      // profile.json's `quote` stands in for the record's description here
+      // only: the farm's own words with the clause about selling boxes
+      // directly cut, so this page says nothing about buying from the farm.
+      const quote = pr.quote || producer.description;
+      if (quote) $('quote-text').textContent = quote;
       if (pr.signed) $('quote-cite').textContent = pr.signed;
-      show('quote', !!producer.description);
+      show('quote', !!quote);
       if (pr.story_title) { $('story-title').textContent = pr.story_title; show('story-head', true); }
       $('story').innerHTML = (pr.story || []).map(p => `<p>${esc(p)}</p>`).join('');
 
@@ -671,8 +692,11 @@
       // One entry per place. Connect sits beside the farm shop's directions
       // (or the first place, if there is no farm shop); a farm with nowhere
       // on file but Connect gets that line on its own.
-      const buy = (pr.where_to_buy && pr.where_to_buy.length) ? pr.where_to_buy : (producer.where_to_buy || []);
-      const bcs = connectState(producer);
+      // Off entirely while SHOW_BUY_DIRECT is false, whatever the data holds,
+      // so a where_to_buy entry added to the record later cannot bring it back.
+      const buy = !SHOW_BUY_DIRECT ? []
+        : (pr.where_to_buy && pr.where_to_buy.length) ? pr.where_to_buy : (producer.where_to_buy || []);
+      const bcs = SHOW_BUY_DIRECT ? connectState(producer) : null;
       const connectBtn = (bcs && bcs.channel)
         ? `<a class="contact" id="buy-connect" href="${esc(bcs.channel.url)}" target="_blank" rel="noopener">${CONNECT_ICON}Connect</a>` : '';
       let shop = buy.findIndex(item => typeof item !== 'string' && /farm shop/i.test(item.name || ''));

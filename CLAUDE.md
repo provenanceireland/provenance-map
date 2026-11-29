@@ -504,6 +504,19 @@ off all three (`skehanahill`, `rathphelanfarm`, `tarahillhoney`) on 2026-10-29.
 own Connect button, because that is a way to reach the farmer rather than a
 produce list.
 
+**Rathphelan Farm's Highlighted page carries nothing to buy (2026-11-29, at
+the user's request).** It goes out with the beef release email, for anyone who
+wants to see the farm properly before they order, so it has no hero Connect
+button, no Back to Connect, no Website button and no Where to buy:
+`SHOW_BUY_DIRECT = false` near the top of the script in
+`rathphelanfarm/index.html`, and true puts all four back. Its text says
+nothing about buying from the farm either. `quote` in its `profile.json`
+stands in for the record's description on that page only (the farm's own
+words with "and selling Beef Boxes directly to the public" cut), and the story
+lost its two beef box passages. The map card, the Connect profile and the
+Skehana Hill and Tara Hill Honey pages are unchanged. **Do not put Connect,
+the website or where to buy back on it unasked.**
+
 **Follow and Share live on the Connect profile, not the Highlighted page.**
 Share is on every shared profile whatever the tier. The events are `follow`
 and `share`, both with `surface: shared_profile`.
