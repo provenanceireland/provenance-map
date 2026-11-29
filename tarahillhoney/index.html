@@ -376,9 +376,131 @@
     }
 
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+    /* ── Lifted charcoal (2026-11-29) ──────────────────────────────────────
+       The user's pick of three mocked directions
+       (Map Screenshot/highlighted-directions.png). The profile-page language
+       is kept and its text greens are lifted until they read: the name was
+       #2F5C3A on #1A1B18 (2.23:1) and the headings #35663F (2.57:1), both
+       under what WCAG asks of large text. The name is cream now (14.3:1),
+       headings sage (8.2:1), small caps and the place line a lighter green
+       (7.3:1). The farm's photograph opens the page full width with the name
+       on its fade, a photograph can sit inside the story (`story_after` on a
+       photos entry in profile.json), the product boxes became a list, and the
+       closing map screenshot came off. Every new piece is optional: no hero
+       photo, no films or no story photos and that part reads as it did.
+       No italic anywhere, as before. */
+    :root {
+      --lift-name: #F1E9D6;               /* the name, 14.31:1 */
+      --lift-head: #93BC98;               /* headings, the kicker, 8.15:1 */
+      --lift-green: #86B38E;              /* small caps, place line, wordmark, 7.29:1 */
+      --lift-rule: rgba(147,188,152,0.38);
+    }
+
+    /* the hero: the farm first, full width, fading into the ground. The fade
+       keeps the kicker readable over all three farms' photographs: 6:1 or
+       better at its lightest pixel at 390 and 1280px wide, and over 4.5:1 at
+       every width checked from 320px. From 700px the photo turns 16:9 and the
+       overlap shrinks with the width, so the kicker stays on the dark end. */
+    .has-hero .site { border-bottom: 0; }
+    .has-hero .hero { padding-top: 0; }
+    .hero-img { max-width: 1040px; padding: 0; margin: 0 auto; position: relative; }
+    .hero-img img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 42%; border: 0; display: block; }
+    .hero-img::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(26,27,24,0) 44%, rgba(26,27,24,0.66) 62%, rgba(26,27,24,0.86) 72%, rgba(26,27,24,0.94) 84%, #1A1B18 100%);
+    }
+    .hero-img:not(.hidden) + .col { position: relative; margin-top: -128px; }
+    .label.lift-kicker { color: var(--lift-head); margin-bottom: 8px; }
+    h1.name { color: var(--lift-name); margin-bottom: 8px; }
+    .where { color: var(--lift-green); }
+    .produce { color: var(--cream-soft); margin-top: 2px; }
+    .links { margin-top: 20px; }
+
+    /* sections: more air, readable headings, the green kept in the rule */
+    section { padding: 64px 0; }
+    #film-section, #film-single-section, #gallery-section, #nearby-section { padding-bottom: 28px; }
+    .sec-head { margin-bottom: 26px; }
+    h2 { color: var(--lift-head); font-size: 2rem; }
+    h3 { color: var(--cream); }
+    .rule { background: linear-gradient(90deg, var(--lift-rule), rgba(201,198,189,0.08)); }
+    .intro { color: var(--cream-soft); }
+    .label { color: var(--lift-green); }
+    .hero + .col > section:first-child { padding-top: 30px; }
+    blockquote cite { color: var(--lift-green); }
+
+    /* films */
+    .series-grid figcaption { color: var(--cream); }
+    .series-grid { gap: 26px; }
+
+    /* the story: a lede, then photographs set between its paragraphs.
+       Captions are sentence case and serif, so they read at phone size.
+       The lede is the first paragraph only when it is short enough to read
+       as one: render() gives it the class at 320 characters or fewer, so a
+       long opening paragraph is not set as a heavy block. */
+    #story p { line-height: 1.76; }
+    #story p + p, #story figure + p { margin-top: 1.3em; }
+    #story > p.lede { font-weight: 400; font-size: 1.2rem; line-height: 1.62; color: var(--cream); }
+    .story-fig { margin: 40px -24px; cursor: zoom-in; }
+    .story-fig img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .story-fig figcaption {
+      margin: 12px 24px 0; font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem; line-height: 1.5; color: var(--muted);
+    }
+
+    /* what they grow: a list under hairlines, the season set against the name */
+    .products { display: block; background: none; border: 0; }
+    .prod {
+      display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name season" "note note";
+      column-gap: 16px; row-gap: 6px; align-items: baseline; align-content: start;
+      background: none; padding: 20px 0 22px; border-top: 1px solid var(--hair);
+    }
+    .prod h3 { grid-area: name; font-size: 1.22rem; color: var(--cream); }
+    .prod p { grid-area: note; font-size: 0.96rem; }
+    /* a long season wraps itself rather than squeezing the name */
+    .prod .season { grid-area: season; margin-top: 0; padding-top: 0; color: var(--lift-green); text-align: right; max-width: 9.5em; }
+    /* the cap is for phones; wider, a season keeps to one line where it can */
+    @media (min-width: 600px) { .prod .season { max-width: 16em; text-wrap: balance; } }
+
+    /* around the farm: a wide lead photo, and a wide last one when the count is even */
+    .gal figure { border: 0; }
+    @media (max-width: 720px) {
+      .gal figure:first-child, .gal figure:nth-child(even):last-child { grid-column: span 2; }
+      .gal figure:first-child img, .gal figure:nth-child(even):last-child img { aspect-ratio: 3/2; }
+    }
+
+    /* the visit record, on the raised surface */
+    .record { background: var(--surface); border-color: var(--hair); }
+    .record dl { margin-top: 0; }
+    /* no rows yet (or the data never came): no empty band */
+    .record:has(#record:empty) { display: none; }
+    .record dt { color: var(--lift-green); }
+
+    /* nearby */
+    .rel-card h3 { color: var(--cream); }
+    .rel-card .label { color: var(--lift-green); }
+    .rel-card .tier { color: var(--muted); }
+
+    /* the close: the map screenshot is gone, so the line closes the page */
+    .rel { margin-bottom: 0; }
+    .map-section { padding-top: 72px; }
+    .map-line { color: var(--lift-head); margin-top: 0; }
+    .logo, footer .f-logo { color: var(--lift-green); }
+
+    @media (min-width: 700px) {
+      .hero-img img { aspect-ratio: 16/9; }
+      .hero-img:not(.hidden) + .col { margin-top: max(-128px, -12.3vw); }
+      .story-fig { margin: 44px 0; }
+      .story-fig img { aspect-ratio: 16/9; }
+      .story-fig figcaption { margin-left: 0; margin-right: 0; }
+    }
+    /* two columns only once the text column has widened (it does at 900px) */
+    @media (min-width: 900px) {
+      .products { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+    }
   </style>
 </head>
-<body>
+<body class="has-hero">
 
   <header class="site">
     <a class="logo" href="../">Provenance</a>
@@ -389,15 +511,21 @@
        the script below refreshes them from producers.json so the card and
        this page can never drift apart. -->
   <div class="hero">
-    <div class="wide hero-img hidden" id="hero-img"></div>
+    <!-- The hero is written in, as the name and quote are, so the first
+         paint has it and nothing jumps when the data lands; render()
+         corrects it from profile.json and takes it down if there is none. -->
+    <div class="wide hero-img" id="hero-img"><img src="apiary.jpg" alt="The home apiary at Tara Hill, hives in long grass with the forestry on the hill behind" style="object-position:50% 58%" /></div>
     <div class="col">
+      <!-- Written in; render() takes it down if profile.json has no films. -->
+      <p class="label lift-kicker" id="kicker">Visited and filmed by Provenance</p>
       <div class="name-row">
         <h1 class="name" id="name">Tara Hill Honey</h1>
       </div>
       <p class="where" id="where">Tara Hill, Co. Wexford</p>
       <p class="produce" id="produce">Raw Irish Honey</p>
       <a class="connect-hero hidden" id="connect-hero"></a>
-      <div class="links" id="links"><div id="share-toast">Link copied</div></div>
+      <!-- Written in as render() builds it, so the quote does not move when the data lands; render() rebuilds it and wires Share. -->
+      <div class="links" id="links"><a href="https://www.instagram.com/tarahillhoney/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"></circle></svg>Instagram</a><a href="https://tarahillhoney.ie/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Website</a><button type="button" id="share-btn" class="share" aria-label="Share this producer"><svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>Share</button><div id="share-toast">Link copied</div></div>
     </div>
   </div>
 
@@ -405,7 +533,7 @@
     <section>
       <blockquote id="quote">
         <span id="quote-text">Tara Hill Honey is based on the eastern slopes of Tara Hill, it is a coastal location. We are a small family run business. Our honey mainly comes from blackberry &amp; clover and is 100% Irish</span>
-        <cite id="quote-cite">Tara Hill Honey</cite>
+        <cite id="quote-cite">Anne and Mick, Tara Hill Honey</cite>
       </blockquote>
     </section>
 
@@ -494,23 +622,18 @@
   </div>
 
   <div class="col">
-    <section id="nearby-section">
+    <section id="nearby-section" class="hidden">
       <div class="sec-head"><h2>Nearby on the map</h2><span class="rule"></span></div>
     </section>
   </div>
 
   <div class="wide">
-    <div class="rel" id="nearby"></div>
+    <div class="rel hidden" id="nearby"></div>
   </div>
 
   <div class="map-section">
-    <!-- A screenshot of the map, taken by hand on 2026-09-15. Replace the
-         file when the pins change enough to matter. (render-map-image.ps1 in
-         the repo root can draw one from the data if a screenshot is not to
-         hand.) -->
-    <div class="mini-map">
-      <img src="map.jpg" alt="The Provenance Map, with Tara Hill Honey's gold pin among the others" />
-    </div>
+    <!-- The closing map screenshot came off on 2026-11-29: it still showed
+         the retired gold pins. The line closes the page on its own. -->
     <p class="map-line">Tara Hill Honey is a<br>Highlighted producer on<br>The Provenance Map</p>
     <a href="../?producer=tara-hill-honey" class="map-btn">See on the map</a>
   </div>
@@ -583,10 +706,27 @@
       $('produce').textContent = producer.product || '';
       const practices = String(producer.practice || '').split(',').map(s => s.trim()).filter(p => ['organic', 'regenerative'].includes(p));
 
+      // The hero and the kicker are written into the markup, so the first
+      // paint has them and nothing jumps when the data lands. Here they are
+      // corrected from profile.json, or taken down when it has no hero or no
+      // films. If profile.json failed to load, the written-in ones stand.
       if (pr.hero && pr.hero.src) {
-        $('hero-img').innerHTML = `<img src="${esc(pr.hero.src)}" alt="${esc(pr.hero.alt || producer.name)}" />`;
+        let heroImg = $('hero-img').querySelector('img');
+        if (!heroImg) { heroImg = document.createElement('img'); $('hero-img').appendChild(heroImg); }
+        if (heroImg.getAttribute('src') !== pr.hero.src) heroImg.setAttribute('src', pr.hero.src);
+        heroImg.alt = pr.hero.alt || producer.name;
+        heroImg.style.objectPosition = pr.hero.position || '';
         show('hero-img', true);
+        // The photograph runs full width and the name sits on its fade
+        // (Lifted charcoal, 2026-11-29), so the header drops its hairline.
+        document.body.classList.add('has-hero');
+      } else if (profile) {
+        show('hero-img', false);
+        document.body.classList.remove('has-hero');
       }
+      // "Visited and filmed by Provenance" over the name, only on a page
+      // that has films to back it.
+      if (profile) show('kicker', !!((pr.film && pr.film.url) || (pr.series || []).some(s => s && s.url)));
 
       // The hero Connect is navigation, not a chat. It used to scroll down
       // this page to Available now; that block moved to the farm's Connect
@@ -613,7 +753,20 @@
       if (pr.signed) $('quote-cite').textContent = pr.signed;
       show('quote', !!producer.description);
       if (pr.story_title) { $('story-title').textContent = pr.story_title; show('story-head', true); }
-      $('story').innerHTML = (pr.story || []).map(p => `<p>${esc(p)}</p>`).join('');
+      // A photograph can sit inside the story: a `photos` entry with
+      // "story_after": n goes straight after paragraph n (0 is the first),
+      // with its caption, and leaves Around the farm. With no story_after
+      // anywhere the story is plain paragraphs, as it always was.
+      const allPhotos = (pr.photos || []).filter(p => p && p.src);
+      const storyPhotos = [];
+      const storyFig = ph => {
+        const pos = ph.position ? ` style="object-position:${esc(ph.position)}"` : '';
+        storyPhotos.push(ph);
+        return `<figure class="story-fig" data-i="${storyPhotos.length - 1}"><img src="${esc(ph.src)}" alt="${esc(ph.caption || producer.name)}" loading="lazy"${pos} />${ph.caption ? `<figcaption>${esc(ph.caption)}</figcaption>` : ''}</figure>`;
+      };
+      $('story').innerHTML = (pr.story || []).filter(p => typeof p === 'string').map((p, i) =>
+        `<p${i === 0 && p.length <= 320 ? ' class="lede"' : ''}>${esc(p)}</p>` + allPhotos.filter(ph => ph.story_after === i).map(storyFig).join('')
+      ).join('');
 
       pvTrack('profile_view', pvProducer(producer, { surface: 'featured_profile' }));
 
@@ -649,17 +802,26 @@
       }
 
       // ── photos, no captions ──
-      const photos = (pr.photos || []).filter(p => p && p.src);
+      // Around the farm skips what the page has already shown: the hero
+      // photograph and any photograph the story actually placed. A
+      // story_after that points past the last paragraph leaves its photo
+      // here rather than losing it. The lightbox runs through the story
+      // photographs first, then these, in page order.
+      const heroSrc = pr.hero && pr.hero.src;
+      const placed = new Set(storyPhotos);
+      const photos = allPhotos.filter(p => !placed.has(p) && p.src !== heroSrc);
+      const off = storyPhotos.length;
       if (photos.length) {
         if (pr.photos_title) $('gallery-title').textContent = pr.photos_title;
         $('gallery').innerHTML = photos.map((p, i) => {
           const pos = p.position ? ` style="object-position:${esc(p.position)}"` : '';
-          return `<figure data-i="${i}"><img src="${esc(p.src)}" alt="${esc(p.caption || producer.name)}" loading="lazy"${pos} /></figure>`;
+          return `<figure data-i="${off + i}"><img src="${esc(p.src)}" alt="${esc(p.caption || producer.name)}" loading="lazy"${pos} /></figure>`;
         }).join('');
-        $('gallery').querySelectorAll('figure').forEach(f => f.addEventListener('click', () => openLightbox(+f.dataset.i)));
         show('gallery-section', true); show('gallery', true);
-        lightboxPhotos = photos.map(p => p.src);
       }
+      lightboxPhotos = storyPhotos.concat(photos).map(p => p.src);
+      document.querySelectorAll('#story .story-fig, #gallery figure').forEach(f =>
+        f.addEventListener('click', () => openLightbox(+f.dataset.i)));
 
       // Availability is no longer rendered here. It lives on the farm's
       // Connect profile at /producer/?id=<id>, which the hero button goes
@@ -708,6 +870,7 @@
           <h3>${esc(p.name)}</h3><p>${esc(p.product || '')}</p><span class="tier">${label}</span></a>`;
       }).join('');
       show('nearby-section', near.length > 0);
+      show('nearby', near.length > 0);
 
       // ── visit record ──
       const rows = [];

@@ -12,6 +12,8 @@
     "listed": "Highlighted 2026, Featured 25 September 2026"
   },
 
+  "hero": { "src": "herd-close.jpg", "alt": "The herd, come up to see who it is" },
+
   "film_intro": "Filmed by Provenance on the farm.",
   "film": {},
 
@@ -29,7 +31,7 @@
     { "title": "Part 3: The Crops",             "url": "https://www.youtube.com/embed/mIk3vvALbyQ", "poster": "part-3.jpg", "aspect": "16/9" }
   ],
 
-  "story_title": "",
+  "story_title": "The farm",
   "story": [
     "Rathphelan Farm is 160 acres outside Castletown in Laois. It was originally bought by Liam's great grandmother in the early 1900s and has been farmed by every generation since. Liam now runs the farm with help from his father, who taught him everything.",
     "It is a mixed farm, about a third tillage, a third silage and a third grazing, and nearly everything the cattle eat is grown on it. Barley is harvested at the end of August and the grain is rolled on the farm as feed for the cattle. Silage is cut three times a year: grass first, then grass with whole crop peas and barley, then a last cut of grass. The only feed bought in is a nut from the mill down the road, for vitamins, and the farm sells grain back to that same mill.",
@@ -53,13 +55,13 @@
   "photos": [
     { "src": "herd-close.jpg", "caption": "The herd, come up to see who it is", "position": "50% 47%" },
     { "src": "herd.jpg",       "caption": "Grazing, with the railway line behind", "position": "50% 52%" },
-    { "src": "lane.jpg",       "caption": "The lane down through the grazing", "position": "50% 60%" },
-    { "src": "tree.jpg",       "caption": "A cover crop coming on after the barley", "position": "50% 55%" },
+    { "src": "lane.jpg",       "caption": "The lane down through the grazing", "position": "50% 60%", "story_after": 0 },
+    { "src": "tree.jpg",       "caption": "A cover crop coming on after the barley", "position": "50% 48%", "story_after": 2 },
     { "src": "bird-cover.jpg", "caption": "The bird cover, sown every May and left alone", "position": "50% 62%" },
     { "src": "barley.jpg",     "caption": "This year's barley in the shed, walled in with straw", "position": "50% 58%" },
     { "src": "straw.jpg",      "caption": "Straw for bedding, and the feeder", "position": "50% 58%" },
     { "src": "silage.jpg",     "caption": "The silage pit under its tyres", "position": "50% 52%" },
-    { "src": "tractor.jpg",    "caption": "The John Deere in the shed", "position": "50% 55%" },
+    { "src": "tractor.jpg",    "caption": "The John Deere in the shed", "position": "50% 55%", "story_after": 4 },
     { "src": "collie.jpg",     "caption": "The collie", "position": "50% 50%" }
   ]
 }
