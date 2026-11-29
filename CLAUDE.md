@@ -513,7 +513,19 @@ both open the farm's card on the map and the card carries Connect. All seven
 are behind `SHOW_BUY_DIRECT = false` near the top of the script in
 `rathphelanfarm/index.html`, and true puts them all back (checked). What is
 left to click is the Provenance wordmark (the plain map, no card open), Share,
-the films and the three Nearby cards, which open other farms' cards. Its text says
+the films and the three Nearby cards, which open other farms' cards.
+**Its link preview is the herd, not the logo** (`rathphelanfarm/og.jpg`, a
+1200x630 cut of `herd-close.jpg`): the logo preview the share script builds at
+`assets/og/rathphelan-farm.jpg` carries the farm's "Irish Beef Boxes" line, so
+the page's own og and twitter image point at the herd instead, and the map
+card's share stub keeps the logo. With the switch off the record's description
+is never a fallback for the quote, so a profile.json that fails to load leaves
+the cut static quote in place. **One path the page cannot close itself**: the
+films embed with `rel=0`, which limits YouTube's end-of-video suggestions to
+the Provenance channel without turning them off, and the channel's public
+"Provenance Connect - Rathphelan Farm" short (`FZGj8z6EU7s`, a beef box on its
+thumbnail) can be suggested. Unlisting it on YouTube closes that; the Connect
+profile's embed of it keeps working. Its text says
 nothing about buying from the farm either. `quote` in its `profile.json`
 stands in for the record's description on that page only (the farm's own
 words with "and selling Beef Boxes directly to the public" cut), and the story

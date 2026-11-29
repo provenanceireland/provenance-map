@@ -11,13 +11,18 @@
   <meta property="og:title" content="Rathphelan Farm - Provenance Highlighted" />
   <meta property="og:description" content="Grass-fed beef from Castletown, Co. Laois, off a farm that grows its own feed. Visited and filmed by Provenance." />
   <meta property="og:url" content="https://provenancemap.ie/rathphelanfarm/" />
-  <meta property="og:image" content="https://provenancemap.ie/assets/og/rathphelan-farm.jpg" />
+  <!-- The preview is the herd, cut from herd-close.jpg (2026-11-29), not the
+       logo the share script builds at assets/og/rathphelan-farm.jpg: that one
+       carries the farm's "Irish Beef Boxes" line, and this page says nothing
+       about buying from the farm. The map card's share stub keeps the logo. -->
+  <meta property="og:image" content="https://provenancemap.ie/rathphelanfarm/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Rathphelan Farm - Provenance Highlighted" />
   <meta name="twitter:description" content="Grass-fed beef from Castletown, Co. Laois, off a farm that grows its own feed. Visited and filmed by Provenance." />
-  <meta name="twitter:image" content="https://provenancemap.ie/assets/og/rathphelan-farm.jpg" />
+  <meta name="twitter:image" content="https://provenancemap.ie/rathphelanfarm/og.jpg" />
   <meta name="theme-color" content="#1A1B18" />
   <link rel="manifest" href="../manifest.json" />
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
@@ -475,8 +480,8 @@
     <!-- Available now came off this page on 2026-10-29. A Highlighted page
          is the story of a visit; what the farm has this week belongs on
          their Connect profile, and carrying both made this page very long
-         and made the two products read as one. The hero Connect button now
-         goes there. -->
+         and made the two products read as one. The hero Connect button goes
+         there when SHOW_BUY_DIRECT is true. -->
 
     <section id="buy-section" class="hidden">
       <div class="sec-head"><h2>Where to buy</h2><span class="rule"></span></div>
@@ -492,8 +497,8 @@
 
   </div>
 
-  <!-- THE VISIT RECORD. After the story and the shop, before the neighbours
-       and the map. -->
+  <!-- THE VISIT RECORD. After the story (and Where to buy, when it shows),
+       before the neighbours and the map. -->
   <div class="record">
     <div class="record-inner">
       <dl id="record"></dl>
@@ -526,7 +531,9 @@
 
   <footer>
     <p class="f-logo">Provenance</p>
-    <p class="f-url">provenancemap.ie/rathphelanfarm</p>
+    <!-- The break point after the slash keeps a 360 or 375px phone from
+         scrolling sideways: unbroken, the line is 362px wide. -->
+    <p class="f-url">provenancemap.ie/<wbr>rathphelanfarm</p>
   </footer>
 
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -539,8 +546,9 @@
 
   <script src="../connect.js?v=18"></script>
   <script>
-    // One producer per folder. The second Featured farm is a copy of this
-    // folder with these two lines changed and its own profile.json.
+    // One producer per folder. Another Highlighted farm is a copy of this
+    // folder with these two lines changed, its own profile.json, its own
+    // static hero and quote text, and its own choice of SHOW_BUY_DIRECT.
     const PRODUCER_ID = 'rathphelan-farm';
     const PAGE_URL    = 'https://provenancemap.ie/rathphelanfarm/';
 
@@ -554,10 +562,14 @@
        map, because both open the farm's card on the map, which carries
        Connect (all at the user's request, the same day). True puts the hero
        Connect button, Back to Connect, Back to the map, Instagram, Website,
-       Where to buy and See on the map back. The two text cuts are data, not this flag: the
-       quote is profile.json's `quote`, which stands in for the record's
-       description on this page only (delete it and the description returns),
-       and the story's beef box lines came out of profile.json's `story`. */
+       Where to buy and See on the map back. The text cuts are data, not this
+       flag: profile.json's `quote` stands in for the record's description on
+       this page only, the static quote in the markup is the same cut text,
+       and the story's beef box lines came out of profile.json's `story`.
+       While the flag is false the record's description is never used, so a
+       profile.json that fails to load leaves the cut static quote in place
+       rather than bringing the clause back. The link preview is the herd,
+       not the logo: see the og:image comment in the head. */
     const SHOW_BUY_DIRECT = false;
 
     // The QR sticker prints this URL with ?src=qr, so a scan in a shop stays
@@ -616,7 +628,9 @@
       // The hero Connect is navigation, not a chat. It used to scroll down
       // this page to Available now; that block moved to the farm's Connect
       // profile on 2026-10-29, so the button goes there instead, where the
-      // list, the terms, Connect, Order, Follow and Share all now live.
+      // list, the terms, Connect, Order, Follow and Share all now live. Off,
+      // with the two header links and See on the map, while SHOW_BUY_DIRECT
+      // is false.
       if (SHOW_BUY_DIRECT) { show('back-connect', true); show('back-map', true); show('see-map', true); }
       if (SHOW_BUY_DIRECT && connectState(producer)) {
         const hc = $('connect-hero');
@@ -644,10 +658,12 @@
       // profile.json's `quote` stands in for the record's description here
       // only: the farm's own words with the clause about selling boxes
       // directly cut, so this page says nothing about buying from the farm.
-      const quote = pr.quote || producer.description;
+      // While SHOW_BUY_DIRECT is false the description is never a fallback:
+      // if profile.json fails to load, the cut static quote stays.
+      const quote = pr.quote || (SHOW_BUY_DIRECT ? producer.description : '');
       if (quote) $('quote-text').textContent = quote;
       if (pr.signed) $('quote-cite').textContent = pr.signed;
-      show('quote', !!quote);
+      show('quote', !!(quote || $('quote-text').textContent.trim()));
       if (pr.story_title) { $('story-title').textContent = pr.story_title; show('story-head', true); }
       $('story').innerHTML = (pr.story || []).map(p => `<p>${esc(p)}</p>`).join('');
 
@@ -695,8 +711,9 @@
 
       // Availability is no longer rendered here. It lives on the farm's
       // Connect profile at /producer/?id=<id>, which the hero button goes
-      // to. Where to buy below keeps its own Connect, because that is a way
-      // to reach the farmer rather than a produce list.
+      // to when SHOW_BUY_DIRECT is true. Where to buy below keeps its own
+      // Connect then, because that is a way to reach the farmer rather than
+      // a produce list.
 
       // ── where to buy, as a sentence ──
       // One entry per place. Connect sits beside the farm shop's directions
@@ -793,7 +810,8 @@
     Promise.all([
       fetch('../producers.json' + bust, { cache: 'no-store' }).then(r => r.json()),
       fetch('./profile.json' + bust, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
-      connectLoadLive()
+      // The live Connect list is only read when the page shows Connect.
+      SHOW_BUY_DIRECT ? connectLoadLive() : null
     ]).then(([data, profile]) => {
       const all = data.producers || [];
       const producer = all.find(p => p.id === PRODUCER_ID);
@@ -802,7 +820,8 @@
   </script>
   <script>
     /* Registered here as well as on the map, because these pages are entry
-       points in their own right: a shared Connect link lands here first. The
+       points in their own right: a link from an email or a share lands here
+       first. The
        worker sits at the site root either way, so the scope is the whole site
        and one registration serves all of them. */
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('../service-worker.js');
