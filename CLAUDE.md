@@ -511,9 +511,12 @@ button, no Back to Connect, no Website button and no Where to buy. Instagram
 came off the same day, and so did Back to the map and See on the map, because
 both open the farm's card on the map and the card carries Connect. All seven
 are behind `SHOW_BUY_DIRECT = false` near the top of the script in
-`rathphelanfarm/index.html`, and true puts them all back (checked). What is
-left to click is the Provenance wordmark (the plain map, no card open), Share,
-the films and the three Nearby cards, which open other farms' cards.
+`rathphelanfarm/index.html`, and true puts them all back (checked). **Nearby
+on the map came off too** (the user's choice, the same day): its cards opened
+other farms on the map, and the nearest was Fiorbhia Farm, a beef farm whose
+card says all its produce is sold direct. It is behind the same switch. What
+is left to click is the Provenance wordmark (kept on purpose, as the way back
+to the plain map with no card open), Share and the films.
 **Its link preview is the herd, not the logo** (`rathphelanfarm/og.jpg`, a
 1200x630 cut of `herd-close.jpg`): the logo preview the share script builds at
 `assets/og/rathphelan-farm.jpg` carries the farm's "Irish Beef Boxes" line, so
