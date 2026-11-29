@@ -506,13 +506,18 @@
   </div>
 
   <div class="col">
-    <section id="nearby-section">
+    <!-- Nearby is off while SHOW_BUY_DIRECT is false (2026-11-29, at the
+         user's request): the cards open other farms on the map, and the
+         nearest was a beef farm that sells direct, one tap from a page
+         that goes out with a beef release. Hidden in the markup too, so a
+         page without its script never shows the heading on its own. -->
+    <section id="nearby-section" class="hidden">
       <div class="sec-head"><h2>Nearby on the map</h2><span class="rule"></span></div>
     </section>
   </div>
 
   <div class="wide">
-    <div class="rel" id="nearby"></div>
+    <div class="rel hidden" id="nearby"></div>
   </div>
 
   <div class="map-section">
@@ -560,9 +565,11 @@
        /producer/?id=rathphelan-farm is untouched and is where buying direct
        lives. Instagram went too, and so did Back to the map and See on the
        map, because both open the farm's card on the map, which carries
-       Connect (all at the user's request, the same day). True puts the hero
-       Connect button, Back to Connect, Back to the map, Instagram, Website,
-       Where to buy and See on the map back. The text cuts are data, not this
+       Connect (all at the user's request, the same day), and Nearby on the
+       map, whose nearest card was a beef farm that sells direct. The
+       Provenance wordmark stays, as the way back to the plain map. True puts
+       the hero Connect button, Back to Connect, Back to the map, Instagram,
+       Website, Where to buy, Nearby and See on the map back. The text cuts are data, not this
        flag: profile.json's `quote` stands in for the record's description on
        this page only, the static quote in the markup is the same cut text,
        and the story's beef box lines came out of profile.json's `story`.
@@ -747,9 +754,9 @@
       // ── seal ──
       if (producer.seal_active && producer.seal_url) { $('seal-link').href = producer.seal_url; show('pv-seal', true); }
 
-      // ── nearby ──
+      // ── nearby ── off, cards and all, while SHOW_BUY_DIRECT is false
       const here = mapPt(producer);
-      const near = all.filter(p => p.id !== producer.id && p.lat && p.lng)
+      const near = !SHOW_BUY_DIRECT ? [] : all.filter(p => p.id !== producer.id && p.lat && p.lng)
         .map(p => { const q = mapPt(p); return { p, d: Math.hypot(q.x - here.x, q.y - here.y) }; })
         .sort((a, b) => a.d - b.d).slice(0, 3);
       const TIER = { discovered: ['Discovered', 'p-disc'], verified: ['Verified', 'p-ver'], featured: ['Highlighted', 'p-feat'] };
@@ -760,6 +767,7 @@
           <h3>${esc(p.name)}</h3><p>${esc(p.product || '')}</p><span class="tier">${label}</span></a>`;
       }).join('');
       show('nearby-section', near.length > 0);
+      show('nearby', near.length > 0);
 
       // ── visit record ──
       const rows = [];
