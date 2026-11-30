@@ -1,0 +1,7 @@
+# GitHub Pages builds this site with Jekyll. This file only keeps the working
+# notes (CLAUDE.md, PHILOSOPHY.md, the CONNECT and prompt notes) off the public
+# site, at the owner's request on 2026-11-30. They stay in the repo for Claude
+# Code. Note: whether the GitHub repository itself is public is a separate
+# setting on GitHub.
+exclude:
+  - "*.md"
