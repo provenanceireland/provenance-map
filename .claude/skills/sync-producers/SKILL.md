@@ -11,6 +11,8 @@ description: >-
   bumps the service-worker cache, commits and pushes, and confirms the deploy.
 ---
 
+> **Baseline change, 2026-11-30.** The Verified tier is being retired as a user-facing tier and Connect is being reduced to typical produce plus approved contact methods inside the one map profile (see "Current baseline" at the top of CLAUDE.md). The code has not changed yet, so keep following this skill as written until it does. Do not write stock counts, quantities, Connect tiers or Follow for any new producer, and publish a contact method only where the producer approved it.
+
 # Sync Producers from Obsidian
 
 The user keeps one Markdown note per producer in their Obsidian vault. This skill

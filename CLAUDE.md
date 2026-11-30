@@ -2,6 +2,40 @@
 
 Ireland's number one platform for finding real food producers. Not certification logos — direct access to verified farmers and producers. Built in Wexford, expanding county by county across all 32 counties.
 
+## Current baseline (set 30 November 2026): read this first
+
+**This section is the direction for all work from 2026-11-30. Where anything further down this file disagrees with it, this section wins.** Much of what follows still describes code that is live today (the Verified tier, Connect tiers, Follow, stock counts, `/connect/`, the producer editor). That code has not been changed yet, so those sections stay as the record of what is running, each marked **Superseded direction** where it conflicts. Do not build further on anything marked so.
+
+**This file is public.** GitHub Pages serves it at `provenancemap.ie/CLAUDE.md`. The full brief, with the commercial detail, lives only in the private vault at `C:\Users\darra\Documents\Provenance Map Obsidian\Provenance Map\5 Reference\Claude\Provenance baseline 2026-11-30.md`. Read it for strategy work. **Never copy commercial detail from it into this repo**: partner terms or roles, prices, supplier plans, research figures or anything about negotiations.
+
+**What Provenance is.** An Irish food and farming discovery, storytelling and trust brand. The Provenance Map is its free public utility for finding the people and places behind food and contacting them directly. The aim is less founder administration, not a bigger platform.
+
+| Part | Its job | Not its job |
+|---|---|---|
+| Provenance (brand, community, channels) | Audience, education, documentary stories, producer discovery | Running any farm's inventory |
+| Provenance Map | Free directory and producer profiles | Checkout, ordering, a live stock marketplace |
+| Connect | A free section inside a farm's one map profile: what it typically produces through the year, and the contact methods it has approved for publication | A separate account, a second page, a catalogue, ongoing reporting |
+| Highlighted | Selective deeper editorial work: visits, photography, film | Something a free Connect sign-up earns automatically |
+| Farm Direct | The separate, selective commercial arm: sourcing, releases, orders, fulfilment | An open marketplace for every farm on the map |
+| Slí na Feirme | An independent farmer network and processing partner | A Provenance service, or a condition of anything |
+| Zite | Producer and community intake, consent and records | A reason to duplicate profiles or build a map backend |
+
+These are independent of each other, not a ladder. A farm can be listed, have Connect, be visited, and hold a confirmed affiliation in any combination, each on its own criteria.
+
+**One producer, one form, one map profile.** Verified retires as a separate onboarding step and user-facing tier. A Discovered farm can stay listed on public information; a producer who submits or confirms their details enriches that same record and can turn Connect on. A submitted form is never proof of organic or regenerative certification, and certification is never conflated with "the farm confirmed its details". The model profile is the shared page as rendered for `/producer/?id=future-oak-farm`: compact and information-dense, the default for every farm.
+
+**Connect, in and out.** In: broad produce categories the farm typically supplies across the year, seasonal ones included (a beef farm's list can be just "Beef"), a line that availability varies and to contact the farmer, and only the public contact methods the producer approved. Out, and never to be promised in copy or forms: live inventory, stock or availability badges, weekly updates, per-item listings, prices, quantities, checkout, reservations, product photo or description requirements, follow or favourites, dashboards, a chatbot, analytics or subscriptions. A producer tells Provenance when something material changes; nothing recurring is expected of them.
+
+**Data rules.** Keep one stable producer id and one canonical profile URL. Preserve ids, slugs, share links, coordinates, editorial media and backlinks; send any old Connect route to the canonical profile rather than breaking it. Private intake contact details are separate from public contact fields, and nothing is published just because it was submitted. Interest in Farm Direct or a visit, consent records and application contacts stay private. Missing values render nothing, never an empty section or a false claim. Farm Direct approval and Slí na Feirme membership show only when confirmed. Farming status, its evidence, visited, Connect and affiliations are separate things and are never inferred from one another. No geocoding, map provider, accounts, database or Zite sync pipeline without the owner's say-so.
+
+**Working rules for this transition.** Implement and test locally. Ask before anything that alters existing data, public commitments or scope, and before deploying. Never send producer or customer emails: the owner writes those himself. Zite changes are a separate workstream done by the owner; do not claim they are live without checking. Back up records before any migration; for possible duplicates, prepare a review list rather than merging.
+
+**Open decisions** raised when this baseline was read are tracked at the end of the vault copy, and the transition status below is kept current as work lands.
+
+### Transition status
+
+Nothing in the code has changed yet for this baseline (as of 2026-11-30). The map still shows Verified, Connect tiers, Follow and stock counts as described further down. Live counts that day: 156 producers (70 Discovered, 83 Verified, 3 Highlighted); 29 carry a Connect block (219 items, 86 of them profile_only, 24 sold out, all Lisnahay); only Rathphelan has connect_tier and stock counts. Some older sections below quote earlier counts (153 pins, 27 Connect farms); trust a fresh count over them. The 2026-11-30 audit of public copy, data and routes, with every place that conflicts with this baseline, is summarised in the vault copy of the brief.
+
 ## Platform Type
 
 Progressive web app (PWA), hosted on GitHub Pages, built using Claude Code. Native iOS and Android apps planned post-PWA.
@@ -19,6 +53,8 @@ It is hidden while a producer card is open (`body.pv-card-open`), because the ba
 ## Business Model
 
 ### Producer Tiers (B2B)
+
+> **Superseded direction (2026-11-30).** Verified retires as a user-facing tier and onboarding step: one producer, one form, one map profile. Whether and how Highlighted is sold is an open decision. The text below still describes code that is live; do not build further on it. See "Current baseline" at the top.
 
 | Tier | Price | Includes |
 |------|-------|----------|
@@ -280,6 +316,8 @@ The Connect listing page follows the same rule. Anything new that wants to label
 
 ### Connect becomes part of being on the map (decided 2026-11-27; the card is built, the rest is not)
 
+> **Superseded direction (2026-11-30).** Connect is now only typical produce plus approved contact methods inside the one profile. Follow, keeping lists current as a paid tier, a farm update form and a database are out. The text below still describes code that is live; do not build further on it. See "Current baseline" at the top.
+
 **Connect stops being a separate product you go to and becomes what every confirmed farm's card and profile does.** The map is the directory; the documentary is the main thing farms pay for. Settled by the user through six questions:
 
 - **Every confirmed farm that agrees to its number being shown gets Connect automatically**: a message button and its "what they have now" list on its card and profile. No separate Connect sign-up. Discovered farms get it when they confirm. Consent is the `publish_number` answer; never put a researched number on the map.
@@ -305,6 +343,8 @@ The block also fires `availability_shown` with surface `map_card`, so `connect_c
 **Still to build**: the farm's own update form and the database behind it, `/connect/` folding into the map, the film mark and Watch the film. **Left as they are, for the user to decide**: the profile still heads every list "Available now" or "Last listed" with a date, while the card says "What they sell" for a free farm, and the WhatsApp prefill still names Provenance Connect now that the map card opens the chat too.
 
 ### The Connect tiers (set 2026-10-29)
+
+> **Superseded direction (2026-11-30).** Connect tiers, paid upkeep, the chatbot, an ordering page and the tier marks are retired. Commercial selling belongs to Farm Direct. The text below still describes code that is live; do not build further on it. See "Current baseline" at the top.
 
 **Being on Connect is free, and free is not a tier.** A free listing carries the farmer, where they are, and what they produce. It is never updated. Everything above it is paid.
 
@@ -345,6 +385,8 @@ Tier 3's mark is written but the tier does not exist, and when it does it may we
 **Rathphelan Farm is the Tier 1 pilot**, running from November 2026. Nothing is priced yet. What a tier costs, and whether any of it is self-service, are both still open.
 
 ### Provenance Connect, layer two — availability
+
+> **Superseded direction (2026-11-30).** Stock counts, sold-out marks, update dates, weekly lists, Follow, the producer editor, the Google Sheet source and the /connect/ directory as a separate place are all out of scope. Old routes are to redirect to the canonical profile, and historical data is archived, not deleted. The text below still describes code that is live; do not build further on it. See "Current baseline" at the top.
 
 **Connect is not paused (corrected 2026-10-19).** It is being worked on in the background. **The tier ladder was set on 2026-10-29 (see the section above); prices are still unspecified.** `CONNECT-SETUP.md` is still not done. The open questions at the end of this section stay open on purpose. Everything below is the record of what was built.
 
@@ -680,6 +722,8 @@ costs, and whether any of it is self-service, which this file currently says no
 paid step is.
 
 ### Navigation and profile pages
+
+> **Superseded direction (2026-11-30).** The canonical profile per farm, and whether Highlighted and Founder pages fold into it, are open decisions. The shared page (as for future-oak-farm) is the model layout. The text below still describes code that is live; do not build further on it. See "Current baseline" at the top.
 
 **The menu is two panels deep** (built 2026-09-24 as three, made two on 2026-11-26). Root: Provenance Connect, **Join the Connect Community**, The Provenance Collection, **Producers**, About Provenance (hidden), List Your Farm. The two sign-up links are the Zite apps and both open in a new tab: **Join the Connect Community** goes to `https://connectinterest.zite.so` and is for people who want to buy, and **List Your Farm** goes to `https://joinprovenancemap.zite.so` and is for producers (added 2026-11-05). Producers opens **one page to find a farm**: a search box over every farm, Discovered included (name, place, county, what they make), then **What they make** (the categories as chips, with their counts, over the farm list A–Z) or **County** (the counties with how many farms each). Each farm wears its pin colour as a dot. A farm's name goes to that producer's **profile page**, as it always has.
 

@@ -11,6 +11,8 @@ description: >-
   even if the user only pastes the raw details without saying "skill".
 ---
 
+> **Baseline change, 2026-11-30.** The Verified tier is being retired as a user-facing tier and Connect is being reduced to typical produce plus approved contact methods inside the one map profile (see "Current baseline" at the top of CLAUDE.md). The code has not changed yet, so keep following this skill as written until it does. Do not write stock counts, quantities, Connect tiers or Follow for any new producer, and publish a contact method only where the producer approved it.
+
 # Add a Producer to the Provenance Map
 
 This repo is a PWA on GitHub Pages. Producers are pins on the map, rendered from
