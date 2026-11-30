@@ -1,8 +1,8 @@
-# The Core Philosophy — Cutting Out the Middleman
+# The Core Philosophy: Straight to the Farm
 
-Provenance exists to cut out the supermarket as the middleman
-and connect real people directly with the farmers and producers
-of Ireland.
+Provenance exists to connect real people directly with the
+farmers and producers of Ireland, so the supermarket is no
+longer the only route between them.
 
 This is not a tagline. It is the founding purpose of the
 platform and every decision — what to build, what to charge,
@@ -36,25 +36,25 @@ available at the scale of the modern food system.
 The map pin is the farm gate.
 The producer profile is the conversation at the farm gate.
 The POV visit is the farm visit.
-The blockchain record is the handshake that once happened
-in person.
-The QR code is the proof that travels with the product
+The Seal story page is the handshake that once happened
+in person, and its QR code travels with the product
 wherever it is sold.
 
 The trust is real again because the proof is real.
 
 ## The Commercial Commitment to Producers
 
-Every producer on Provenance earns more per unit than they
-would through a supermarket because there is no supermarket
-margin removed from the chain.
+Being on the map is free, and always will be. A farm is listed,
+profiled and contacted directly at no cost, and nothing a farm
+sells through a direct conversation with a customer passes
+through Provenance.
 
-When Provenance stocks a producer's product in the store
-the producer earns a fair wholesale price. When the
-marketplace launches producers sell directly to consumers
-through the platform. Provenance takes a small platform fee
-to fund the infrastructure. The supermarket takes nothing
-because the supermarket is not involved.
+Where people want to buy, Farm Direct by Provenance is the
+short, honest route to market: a selective commercial arm that
+works with approved farms, pays them fairly and puts their name
+on every release. It is a route the farm chooses, never a
+condition of being on the map, and it keeps the farm and the
+person eating the food in sight of each other.
 
 ## The Content Philosophy
 
@@ -76,11 +76,11 @@ realised they should have been asking their whole life.
 
 ## The Founding Statement
 
-Provenance is the infrastructure that cuts out the middleman
-between Irish farmers and the people who eat their food.
+Provenance connects Irish farmers directly with the people who
+eat their food.
 
-No middleman. No supermarket margin. No anonymous supply chain.
-Just the person who grew it and the person who eats it.
+No anonymous supply chain. A named farm on every pin and every
+release. Just the person who grew it and the person who eats it.
 
 ## What Provenance Will Never Be
 

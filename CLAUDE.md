@@ -32,6 +32,21 @@ These are independent of each other, not a ladder. A farm can be listed, have Co
 
 **Open decisions** raised when this baseline was read are tracked at the end of the vault copy, and the transition status below is kept current as work lands.
 
+### Owner decisions on the baseline (2026-11-30)
+
+Asked one at a time on reading the brief. Where the brief disagrees with these, these win.
+
+- **Pins**: keep the live colours (organic bright `#76E463`, regenerative darker `#45A355`); the brief had them reversed. **The glow comes to mean visited by Provenance**: it comes off farms that only sent details and goes on visited farms only (three marked today; others need marking by hand). **"Farm confirmed" stays as it is** for now.
+- **The map card is the profile.** Every farm except the three Highlighted ones (Rathphelan, Skehana Hill, Tara Hill Honey) has everything on its card, Connect included, with no secondary page. Those three keep their own page, which carries no Connect. Old `/producer/?id=` links and the three Founder pages redirect to the farm's card (`/?producer=<id>`); nothing is deleted.
+- **`/connect/`** opens the map filtered to farms you can contact directly; `/connect/#<id>` opens that farm's card.
+- **Connect contact is WhatsApp only**, with email as the fallback for a farm without WhatsApp. No phone, website or social links as Connect contact.
+- **"What we produce"** is built from each farm's existing produce categories, checked against its old list; the owner reviews all 29 before it goes live. Old item lists are archived in the data, not deleted. Rathphelan's Tier 1 card (counts, Follow) switches to a plain entry with the overhaul, after the owner tells the farm himself.
+- **Organic stays self-declared**, covered by the key's disclaimer, which stays.
+- **Highlighted** is selective editorial work chosen by the owner, with no fixed fee for now; the chatbot, priority placement and QR sticker promises are gone.
+- **The Collection** stays hidden as it is (`COLLECTION_LINKS_ON = false`); the owner says it will become part of Connect, which needs confirming against Farm Direct when it is built.
+- **New-farm social posts all go on the Provenance page**, researched farms labelled as such. The commercial arm's public name is **Farm Direct by Provenance**.
+- **Deploying**: routine work the owner asks for (producer adds, pin moves, small fixes) still goes live straight away; **the profile and Connect overhaul waits for the owner's OK before it goes live**.
+
 ### Transition status
 
 Nothing in the code has changed yet for this baseline (as of 2026-11-30). The map still shows Verified, Connect tiers, Follow and stock counts as described further down. Live counts that day: 156 producers (70 Discovered, 83 Verified, 3 Highlighted); 29 carry a Connect block (219 items, 86 of them profile_only, 24 sold out, all Lisnahay); only Rathphelan has connect_tier and stock counts. Some older sections below quote earlier counts (153 pins, 27 Connect farms); trust a fresh count over them. The 2026-11-30 audit of public copy, data and routes, with every place that conflicts with this baseline, is summarised in the vault copy of the brief.
