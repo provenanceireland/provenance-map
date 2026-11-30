@@ -25,7 +25,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Provenance" />
   <title>Provenance Map | Real food producers in Ireland</title>
-  <meta name="description" content="Find the farm your food came from. Irish farms and producers, named, with how they farm and how to buy direct." />
+  <meta name="description" content="Find the farm your food came from. Irish farms and producers, named, with how they farm, what they produce and how to contact them." />
 
   <!-- Link preview. The home page carried none of this until 2026-11-08, so
        every share of provenancemap.ie rendered as a bare domain, a title and
@@ -40,7 +40,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Provenance Map" />
   <meta property="og:title" content="Find the farm your food came from" />
-  <meta property="og:description" content="Irish farms and producers, named. Real food, named source, verified producer." />
+  <meta property="og:description" content="Irish farms and producers, named. Real food, named source, the farm itself." />
   <meta property="og:url" content="https://provenancemap.ie/" />
   <meta property="og:image" content="https://provenancemap.ie/assets/og/home.jpg" />
   <meta property="og:image:secure_url" content="https://provenancemap.ie/assets/og/home.jpg" />
@@ -51,7 +51,7 @@
   <meta property="og:locale" content="en_IE" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Find the farm your food came from" />
-  <meta name="twitter:description" content="Irish farms and producers, named. Real food, named source, verified producer." />
+  <meta name="twitter:description" content="Irish farms and producers, named. Real food, named source, the farm itself." />
   <meta name="twitter:image" content="https://provenancemap.ie/assets/og/home.jpg" />
   <link rel="canonical" href="https://provenancemap.ie/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1686,6 +1686,9 @@
     .card-cx { margin: 20px 0 24px; padding-top: 16px; border-top: 0.5px solid rgba(232,222,200,0.14); }
     .card-cx-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
     .card-cx-label { font: 600 0.6rem/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #8FBF94; }
+    /* What we produce (2026-11-30): one line of the farm's typical produce */
+    .card-cx-produce { font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.5; color: #E8DEC8; margin: 2px 0 0; }
+    .card-cx-produce .card-cx-sep { color: #6E8F74; }
     .card-cx-label.is-stale { color: #9A968B; }
     .card-cx-date { font: 500 0.66rem/1 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #9A968B; white-space: nowrap; }
     .card-cx-list { list-style: none; margin: 0; padding: 0; }
@@ -1874,12 +1877,20 @@
     /* Colours lifted on 2026-11-27, at the user's request, for a brighter map:
        organic #6BCB5E -> #76E463, regenerative #3F8A4C -> #45A355 (slightly),
        farm confirmed sage #A9CB9A -> #BAD6AE (slightly lighter). */
+    /* The ring stays on every submitted pin: it is what gives a dot its
+       definition against the painted map. The glow is no longer on every
+       farm that sent its details (that was the retired Verified signal):
+       since 2026-11-30, at the owner's decision, the glow means a farm
+       Provenance has visited, and only those carry it. See .is-visited. */
     .pin .pin-dot {
       width: 8.78px !important;
       height: 8.78px !important;
       background: #BAD6AE !important;
       border: 1px solid rgba(248,248,243,0.6) !important;
-      box-shadow: 0 0 6px 2px rgba(248,248,243,0.32) !important;
+      box-shadow: none !important;
+    }
+    .pin.is-visited .pin-dot {
+      box-shadow: 0 0 7px 3px rgba(248,248,243,0.42) !important;
     }
     .pin .pin-pulse { display: none; }
 
@@ -3156,9 +3167,9 @@
       <p class="menu-logo">Provenance</p>
       <!-- Provenance Seal section hidden for now — restore by uncommenting this line -->
       <!-- <a href="provenance-seal.html" class="menu-link">The Provenance Seal</a> -->
-      <a href="connect/" class="menu-link">
+      <a href="?connect=1" class="menu-link" id="menu-connect">
         <svg class="ml-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5 5.5 4.5h13l2 5"/><path d="M3.5 9.5c0 1.4 1.2 2.5 2.8 2.5s2.8-1.1 2.8-2.5c0 1.4 1.2 2.5 2.9 2.5s2.8-1.1 2.8-2.5c0 1.4 1.2 2.5 2.8 2.5s2.9-1.1 2.9-2.5"/><path d="M5.5 12v7.5h13V12"/><path d="M10 19.5v-4h4v4"/></svg>
-        <span class="ml-text"><span class="ml-title">Provenance Connect</span><span class="ml-desc">Message the farm and order from them</span></span>
+        <span class="ml-text"><span class="ml-title">Provenance Connect</span><span class="ml-desc">Show the farms you can contact directly</span></span>
         <svg class="ml-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </a>
       <a href="https://connectinterest.zite.so" target="_blank" rel="noopener" class="menu-link">
@@ -3237,25 +3248,25 @@
          rows filter, like the legend always did; the two contact rows
          describe and do not. -->
     <button type="button" class="legend-item" data-legend-method="organic" aria-pressed="false">
-      <span class="legend-dot-wrap"><span class="legend-dot" style="width:8.78px;height:8.78px;background:#76E463;border:1px solid rgba(248,248,243,0.6);box-shadow:0 0 6px 2px rgba(248,248,243,0.32);"></span></span>
+      <span class="legend-dot-wrap"><span class="legend-dot" style="width:8.78px;height:8.78px;background:#76E463;border:1px solid rgba(248,248,243,0.6);"></span></span>
       <span class="legend-text"><span>Organic</span></span>
     </button>
     <button type="button" class="legend-item" data-legend-method="regenerative" aria-pressed="false">
-      <span class="legend-dot-wrap"><span class="legend-dot" style="width:8.78px;height:8.78px;background:#45A355;border:1px solid rgba(248,248,243,0.6);box-shadow:0 0 6px 2px rgba(248,248,243,0.32);"></span></span>
+      <span class="legend-dot-wrap"><span class="legend-dot" style="width:8.78px;height:8.78px;background:#45A355;border:1px solid rgba(248,248,243,0.6);"></span></span>
       <span class="legend-text"><span>Regenerative</span></span>
     </button>
     <button type="button" class="legend-item" data-legend-method="both" aria-pressed="false">
-      <span class="legend-dot-wrap"><span class="legend-dot" style="width:8.78px;height:8.78px;background:linear-gradient(90deg,#76E463 0 50%,#45A355 50% 100%);border:1px solid rgba(248,248,243,0.6);box-shadow:0 0 6px 2px rgba(248,248,243,0.32);"></span></span>
+      <span class="legend-dot-wrap"><span class="legend-dot" style="width:8.78px;height:8.78px;background:linear-gradient(90deg,#76E463 0 50%,#45A355 50% 100%);border:1px solid rgba(248,248,243,0.6);"></span></span>
       <span class="legend-text"><span>Organic and regenerative</span></span>
     </button>
     <!-- Korean Natural Farming (2026-11-27): a practice row like the three
          above, so it filters the same way through filterState.methods. -->
     <button type="button" class="legend-item" data-legend-method="knf" aria-pressed="false">
-      <span class="legend-dot-wrap"><span class="legend-dot" style="width:8.78px;height:8.78px;background:#4DB5AD;border:1px solid rgba(248,248,243,0.6);box-shadow:0 0 6px 2px rgba(248,248,243,0.32);"></span></span>
+      <span class="legend-dot-wrap"><span class="legend-dot" style="width:8.78px;height:8.78px;background:#4DB5AD;border:1px solid rgba(248,248,243,0.6);"></span></span>
       <span class="legend-text"><span>Korean Natural Farming</span></span>
     </button>
     <div class="legend-item legend-static">
-      <span class="legend-dot-wrap"><span class="legend-dot" style="width:8.78px;height:8.78px;background:#BAD6AE;border:1px solid rgba(248,248,243,0.6);box-shadow:0 0 6px 2px rgba(248,248,243,0.32);"></span></span>
+      <span class="legend-dot-wrap"><span class="legend-dot" style="width:8.78px;height:8.78px;background:#BAD6AE;border:1px solid rgba(248,248,243,0.6);"></span></span>
       <!-- The one row that says what it covers (2026-11-27, at the user's
            request): the sage is everything confirmed without an organic,
            regenerative or KNF claim, land farms and not. -->
@@ -3269,7 +3280,15 @@
       <span class="legend-dot-wrap"><span class="legend-dot" style="width:5.85px;height:5.85px;background:#285C36;border:1px solid rgba(248,248,243,0.6);"></span></span>
       <span class="legend-text"><span>Discovered</span></span>
     </button>
-    <!-- The Visited by Provenance row came off the key on 2026-11-27, at the
+    <!-- Visited by Provenance (2026-11-30): the glow is the visit, at the
+         owner's decision, so the key says so. A sage dot wearing the same glow
+         as a visited pin; the row filters to visited farms through the same
+         data-legend-visited hook the filter panel's Visited chip uses. -->
+    <button type="button" class="legend-item" data-legend-visited="1" aria-pressed="false">
+      <span class="legend-dot-wrap"><span class="legend-dot" style="width:8.78px;height:8.78px;background:#BAD6AE;border:1px solid rgba(248,248,243,0.6);box-shadow:0 0 7px 3px rgba(248,248,243,0.42);"></span></span>
+      <span class="legend-text"><span>Visited by Provenance</span></span>
+    </button>
+    <!-- History: the Visited by Provenance row came off the key on 2026-11-27, at the
          user's request, hours after it went on. The gold on the visited
          farms' pins stays, and the Visited chip in the filter panel still
          filters. To bring the row back, a button with
@@ -3353,7 +3372,7 @@
     <span class="sp-label">Search farms</span>
     <span class="sp-count" id="search-pill-count"></span>
   </button>
-  <a id="connect-fab" href="connect/" aria-label="Provenance Connect, buy direct from the farm">Connect</a>
+  <a id="connect-fab" href="?connect=1" aria-label="Show the farms you can contact directly">Connect</a>
 
   <!-- The Provenance Collection, top left under the menu, and a slim strip
        above everything for the launch. The strip stays hidden until the script
@@ -3664,7 +3683,7 @@
     <div class="lightbox-counter" id="lightbox-counter">1 / 1</div>
   </div>
 
-  <script src="connect.js?v=18"></script>
+  <script src="connect.js?v=19"></script>
   <script>
     const mapImg = document.getElementById('map-img');
 
@@ -3932,7 +3951,14 @@
        the key or match the Connect filter for a farm whose card has no
        Connect on it. */
     function confirmedConnect(p) {
-      return (p && (p.tier === 'verified' || p.tier === 'featured')) ? connectState(p) : null;
+      // 2026-11-30: Connect is the farm's approved contact, WhatsApp or, for
+      // a farm without it, email, on a Verified or Highlighted record that
+      // has Connect switched on. It no longer depends on a list of items.
+      if (!p || !(p.tier === 'verified' || p.tier === 'featured')) return null;
+      const c = p.connect;
+      if (!c || c.active === false) return null;
+      const ch = connectChannel(p, c);
+      return (ch && (ch.kind === 'whatsapp' || ch.kind === 'email')) ? ch : null;
     }
 
     function renderPin(p) {
@@ -4138,7 +4164,7 @@
     // does not open the card; the tap that follows still does.
     const pinLabel = document.createElement('div');
     pinLabel.id = 'pin-label';
-    pinLabel.innerHTML = '<div class="pl-name"></div><div class="pl-product"></div><div class="pl-county"></div><div class="pl-connect">Buy direct from this farm</div><div class="pl-new">New this week</div>';
+    pinLabel.innerHTML = '<div class="pl-name"></div><div class="pl-product"></div><div class="pl-county"></div><div class="pl-connect">You can contact this farm directly</div><div class="pl-new">New this week</div>';
     document.body.appendChild(pinLabel);
     let labelPin = null;
 
@@ -4478,7 +4504,8 @@
 
     const TIER_PILL_MAP = {
       'discovered':    { label: 'Discovered Producer',    cls: 'tier-mark tier-mark-discovered' },
-      'verified':      { label: 'Provenance Verified',    cls: 'tier-mark tier-mark-verified' },
+      // Verified retired as a public tier on 2026-11-30: no mark of its own.
+      'verified':      { label: '',                       cls: 'tier-mark tier-mark-verified' },
       'featured':      { label: 'Provenance Highlighted', cls: 'tier-mark tier-mark-featured' },
       'seal-lite':     { label: 'Seal Lite',              cls: 'tier-mark tier-mark-seal-lite' },
       'seal-complete': { label: 'Provenance Seal',        cls: 'tier-mark tier-mark-seal-complete' },
@@ -4514,72 +4541,31 @@
       });
     }
 
-    /* The card's Connect block (2026-11-27, revised 2026-11-29).
-
-       A free farm's list is fixed, so it reads "What they sell" and carries
-       no date and no stock marks: a list nobody updates cannot honestly say
-       what is sold out or how many are left. A farm keeping its list current
-       (connect_tier 1 or more, the paid Tier 1) reads "What they have now",
-       or "Last listed" past CONNECT_FRESH_DAYS, always with the date, and its
-       counts show only while the list is fresh, because a stale count is
-       wrong rather than vague.
-
-       At most CARD_CX_MAX lines: the headline items (not profile_only) that
-       can be had. Sold-out lines stay off the card while anything else is
-       left, since five lines that are four boxes you cannot buy say less
-       than one; if everything is sold out they show, marked, under a dated
-       "Last listed". Every block carries a link to the farm's page, where the
-       full list, the full terms, Follow and Share are: "Full list on their
-       page" when the card held anything back, "See their page" when not.
-       A list that did not come from the farm says so, as everywhere else. */
-    const CARD_CX_MAX = 5;
-    // A count of nothing is sold out, whatever the flag says.
-    function cxIsOut(a) {
-      return !!a.sold_out || (a.qty != null && a.qty !== '' && Number(a.qty) <= 0);
+    /* The card's Connect section (2026-11-30 baseline; the 2026-11-27 block
+       with its stock marks, dates, Follow and page links is retired). Connect
+       is a free part of the farm's one profile, which is this card: what the
+       farm typically produces through the year, a line that availability
+       changes and to contact them directly, and the one contact method they
+       approved. Nothing to keep updated, nothing to buy here. */
+    /* The produce a Connect farm typically offers through the year. The
+       owner's reviewed list (connect.produce) when there is one, otherwise
+       the farm's own produce categories, which is what the card's tag line
+       shows; the tag line steps aside on a Connect card so it is not said
+       twice. */
+    function cardProduce(rec) {
+      const c = rec.connect || {};
+      if (Array.isArray(c.produce) && c.produce.length) return c.produce;
+      return (rec.product_type || []).map(t => PRODUCT_TAG_LABELS[t] || (t.charAt(0).toUpperCase() + t.slice(1)));
     }
-    const FOLLOW_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
-    function cardConnectHTML(rec, cs) {
+    function cardConnectHTML(rec, ch) {
       const esc = escHtml;
-      const paid = (Number(rec.connect_tier) || 0) >= 1;
-      const headline = cs.items.filter(a => !a.profile_only);
-      const pool = headline.length ? headline : cs.items;
-      const inStock = pool.filter(a => !cxIsOut(a));
-      const allOut = !inStock.length;
-      const shown = (allOut ? pool : inStock).slice(0, CARD_CX_MAX);
-      // A stock mark needs its date beside it, so marks and the date go together.
-      const marks = paid || allOut;
-      const label = (!paid && !allOut) ? 'What they sell'
-        : (cs.fresh && !allOut) ? 'What they have now' : 'Last listed';
-      const date = (marks && cs.when) ? `<span class="card-cx-date">${esc(cs.when)}</span>` : '';
-      const items = shown.map(a => {
-        const out = marks && cxIsOut(a);
-        const mark = out ? '<span class="card-cx-out">Sold out</span>'
-          : (paid && cs.fresh && a.qty) ? `<span class="card-cx-qty">${esc(a.qty)} available</span>` : '';
-        return `<li class="card-cx-item${out ? ' is-out' : ''}"><span class="card-cx-name">${esc(a.name)}</span>${mark}</li>`;
-      }).join('');
-      const page = 'producer/?id=' + encodeURIComponent(rec.id);
-      const link = `<a class="card-cx-more" href="${page}">${cs.items.length > shown.length ? 'Full list on their page' : 'See their page'}</a>`;
-      const terms = cs.terms ? `<p class="card-cx-terms">${esc(cs.terms)}</p>` : '';
-      const source = cs.source ? `<p class="card-cx-source">${esc(cs.source)}</p>` : '';
-      // The button is a conversation. A website channel gets none: a website
-      // is the Highlighted tier's link and is often a shop, so the page link
-      // above is that farm's way through.
-      const ch = cs.channel;
-      let msg = '';
-      if (ch && ch.kind !== 'website') {
-        const verb = ch.kind === 'phone' ? 'Call the farm' : ch.kind === 'email' ? 'Email the farm' : 'Message the farm';
-        msg = `<a class="card-cx-msg" href="${esc(ch.url)}"${ch.kind === 'whatsapp' ? ' target="_blank" rel="noopener"' : ''}>${CONNECT_ICON}${verb}</a>`;
-      }
-      // Follow, for a farm whose list is kept current (Tier 1 and up). The
-      // address, the tier rule and the line under it all live in connect.js,
-      // shared with the profile.
-      const followUrl = typeof pvFollowUrl === 'function' ? pvFollowUrl(rec) : '';
-      const follow = followUrl
-        ? `<a class="card-cx-follow" href="${esc(followUrl)}" target="_blank" rel="noopener">${FOLLOW_ICON}Follow</a>` : '';
-      const btns = (msg || follow) ? `<div class="card-cx-btns">${msg}${follow}</div>` : '';
-      const note = followUrl ? `<p class="card-cx-note">${esc(pvFollowNote(rec))}</p>` : '';
-      return `<div class="card-cx-head"><span class="card-cx-label${label === 'Last listed' ? ' is-stale' : ''}">${label}</span>${date}</div>` +
-        `<ul class="card-cx-list">${items}</ul>${link}${terms}${source}${btns}${note}`;
+      const produce = cardProduce(rec);
+      const list = produce.length
+        ? `<p class="card-cx-produce">${produce.map(esc).join('<span class="card-cx-sep" aria-hidden="true"> · </span>')}</p>` : '';
+      const verb = ch.kind === 'email' ? 'Email the producer' : 'Contact the producer';
+      const btn = `<div class="card-cx-btns"><a class="card-cx-msg" href="${esc(ch.url)}"${ch.kind === 'whatsapp' ? ' target="_blank" rel="noopener"' : ''}>${CONNECT_ICON}${verb}</a></div>`;
+      return `<div class="card-cx-head"><span class="card-cx-label">What we produce</span></div>${list}` +
+        `<p class="card-cx-note">What's available changes through the year, so contact the farm directly to ask what they have.</p>${btn}`;
     }
 
     function openCard(pin) {
@@ -4600,7 +4586,7 @@
       } else {
         // The tier states itself, in its own colour.
         const pill = TIER_PILL_MAP[tierName] || TIER_PILL_MAP['discovered'];
-        badgeHTML = `<span class="${pill.cls}">${pill.label}</span>`;
+        badgeHTML = pill.label ? `<span class="${pill.cls}">${pill.label}</span>` : '';
         /* A Founder carries a second mark beside the tier, divided by a
            vertical hairline rather than boxed off on its own. It was a gold
            button at the foot of the card until 2026-11-14; the user asked for
@@ -4613,8 +4599,10 @@
         // no-collection-links, but still built, so the flag can restore it.
         if (pin.dataset.collection === 'true') badgeHTML += `<span class="tier-mark tier-mark-collection">Provenance Collection</span>`;
       }
-      // The hairline runs from the last mark to the edge of the card.
-      badgeHTML += '<span class="tier-rule"></span>';
+      // The hairline runs from the last mark to the edge of the card, and
+      // there is no line at all when nothing is marked (a Verified farm with
+      // no Founder mark, since Verified stopped being a public tier).
+      if (badgeHTML) badgeHTML += '<span class="tier-rule"></span>';
       document.getElementById('card-badge').innerHTML = badgeHTML;
 
       // ── Featured profile pill ──
@@ -4633,15 +4621,11 @@
         if (r) pvTrack('profile_click', pvProducer(r, { surface: 'map_card' }));
       };
 
-      // ── Connect ── (2026-11-27) Connect is part of being on the map: a
-      // confirmed farm on Connect carries what it sells, a link to its page
-      // and a message button right here on the card, from connectState(), the
-      // same source the profile reads (the live sheet first, the record
-      // behind it). It used to be one Connect button that went to the farm's
-      // page; that button stays in the markup, hidden. confirmedConnect() is
-      // the test, shared with the pin, so a pin never ripples or filters as
-      // Connect for a farm whose card carries none. Discovered farms and
-      // markets never get it: Connect is for farms that have spoken to us.
+      // ── Connect ── (2026-11-30) The farm's Connect section: what they
+      // typically produce and their approved contact, from confirmedConnect(),
+      // the same test the pin uses, so a pin never filters as contactable for
+      // a farm whose card has no Connect. Discovered farms and markets never
+      // get it. The old Connect button stays in the markup, hidden.
       const connectEl = document.getElementById('card-connect');
       connectEl.classList.add('hidden');
       const cxEl = document.getElementById('card-cx');
@@ -4651,18 +4635,8 @@
         cxEl.classList.remove('hidden');
         const msg = cxEl.querySelector('.card-cx-msg');
         if (msg) msg.addEventListener('click', () =>
-          pvTrack('connect_click', pvProducer(rec, { surface: 'map_card', channel: cs.channel.kind })));
-        cxEl.querySelectorAll('.card-cx-more').forEach(a => a.addEventListener('click', () =>
-          // Named for where it lands, as the old button's press was.
-          pvTrack('see_farm_click', pvProducer(rec, { surface: 'map_card' }))));
-        const follow = cxEl.querySelector('.card-cx-follow');
-        if (follow) follow.addEventListener('click', () =>
-          pvTrack('follow', pvProducer(rec, { surface: 'map_card' })));
-        // The card is now somewhere a list is seen, so it counts as a view
-        // beside the profile's, and connect_click over this stays a true rate.
-        pvTrack('availability_shown', pvProducer(rec, {
-          surface: 'map_card', items: cs.items.length, fresh: cs.fresh
-        }));
+          pvTrack('connect_click', pvProducer(rec, { surface: 'map_card', channel: cs.kind })));
+        pvTrack('connect_shown', pvProducer(rec, { surface: 'map_card', channel: cs.kind }));
       } else {
         cxEl.classList.add('hidden');
         cxEl.innerHTML = '';
@@ -4702,6 +4676,9 @@
 
       // ── Product type tags ──
       const tagsEl = document.getElementById('card-product-tags');
+      // On a Connect card the produce is the Connect section's "What we
+      // produce", so the tag line steps aside rather than say it twice.
+      tagsEl.classList.toggle('hidden', !!cs);
       const types  = (pin.dataset.productTypes || '').split(',').filter(Boolean);
       tagsEl.innerHTML = types.map(t =>
         `<span class="product-tag">${PRODUCT_TAG_LABELS[t] || (t.charAt(0).toUpperCase() + t.slice(1))}</span>`
@@ -5045,6 +5022,9 @@
         // before it lands falls back to the record's own connect block.
         connectLoadLive();
 
+        // Deep link: /?connect=1 (where /connect/ now lands) shows the farms
+        // you can contact directly.
+        if (new URLSearchParams(location.search).get('connect')) setConnectFilter(true);
         // Deep link: /?producer=slug opens that producer's card
         const targetSlug = new URLSearchParams(location.search).get('producer');
         if (targetSlug) {
@@ -5479,7 +5459,7 @@
       pill.setAttribute('aria-expanded', open ? 'true' : 'false');
       const q = (filterState.search || '').trim();
       // A county lit from the menu names itself here too (2026-11-26).
-      pill.querySelector('.sp-label').textContent = open ? 'Close search' : (q || filterState.county || 'Search farms');
+      pill.querySelector('.sp-label').textContent = open ? 'Close search' : (q || filterState.county || (filterState.connect ? 'Farms you can contact' : 'Search farms'));
     }
     document.getElementById('search-pill')?.addEventListener('click', () => {
       const opening = !document.getElementById('filter-panel').classList.contains('open');
@@ -5582,8 +5562,21 @@
 
     // The corner Connect button. Counted separately from the card's, so the
     // map's own doorway into Connect can be told from a producer's.
-    document.getElementById('connect-fab').addEventListener('click', () =>
-      pvTrack('connect_layer_click', { surface: 'map_home' }));
+    // Since 2026-11-30 Connect is not a place to go: the corner button and
+    // the menu item light up the farms you can contact directly, and press
+    // again (or Clear all) to show every farm. /connect/ and ?connect=1 land
+    // here too.
+    function setConnectFilter(on) {
+      filterState.connect = on;
+      syncFilterUI();
+      applyFilters();
+      if (typeof syncSearchPill === 'function') syncSearchPill();
+    }
+    document.getElementById('connect-fab').addEventListener('click', e => {
+      e.preventDefault();
+      setConnectFilter(!filterState.connect);
+      pvTrack('connect_layer_click', { surface: 'map_home' });
+    });
 
     // The Provenance Collection doorways. One event, with the doorway in a
     // parameter (menu, fab, banner, card), so the event names stay few.
@@ -5717,13 +5710,13 @@
     const PRODUCER_BY_ID = {};
     const escHtml = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-    // Where a producer's profile lives. A Featured farm with a live page of
-    // its own, or a Founder with a built page, goes there; everyone else gets
-    // the shared profile page, which renders their record at their tier.
+    // Where a producer's profile lives (2026-11-30): the map card is every
+    // farm's profile. Only a Highlighted farm with a live page of its own has
+    // a page to go to; everyone else opens their card. The shared /producer/
+    // page and the Founder pages now redirect to the card.
     function profileUrl(p) {
       if (p.profile_slug && p.profile_live) return p.profile_slug + '/';
-      if (p.map_link) return p.map_link;
-      return 'producer/?id=' + encodeURIComponent(p.id);
+      return '?producer=' + encodeURIComponent(p.id);
     }
 
     /* On the phone sheet a move between panels slides, forward to the right
@@ -5778,7 +5771,7 @@
       btn.classList.add('working');
       /* The pathname only, never the query. A page like /producer/?id=moo-cow
          still ends its path in a slash, and connect.js is cached under
-         connect.js?v=18; testing the whole URL missed the first and would have
+         connect.js?v=19; testing the whole URL missed the first and would have
          left a stale profile page behind. */
       const stale = /\.(json|js|html)$|\/$/i;
       try {
@@ -5882,6 +5875,12 @@
          </div>`).join('') : '<p class="mp-none">No farm matches that.</p>';
       rowsEl.querySelectorAll('.mf-map').forEach(b =>
         b.addEventListener('click', () => showProducerOnMap(b.dataset.id)));
+      // A farm's name opens its card (the card is the profile); only a
+      // Highlighted farm's name leaves for its own page.
+      rowsEl.querySelectorAll('.menu-row').forEach(a => a.addEventListener('click', e => {
+        const href = a.getAttribute('href') || '';
+        if (href.indexOf('?producer=') === 0) { e.preventDefault(); showProducerOnMap(decodeURIComponent(href.slice(10))); }
+      }));
     }
     document.getElementById('mp-search').addEventListener('input', renderProducersMenu);
     document.getElementById('mp-search').addEventListener('keydown', e => {

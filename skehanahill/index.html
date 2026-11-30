@@ -515,7 +515,7 @@
   <header class="site">
     <a class="logo" href="../">Provenance</a>
     <nav class="site-nav">
-      <a class="back back-connect" href="../connect/#skehana-hill"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to Connect</a>
+      <a class="back back-connect hidden" href="../connect/#skehana-hill"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to Connect</a>
       <a class="back" href="../?producer=skehana-hill"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to the map</a>
     </nav>
   </header>
@@ -536,7 +536,7 @@
       </div>
       <p class="where" id="where">Freshford, Co. Kilkenny</p>
       <p class="produce" id="produce">Beef, Pork, Lamb and Seasonal Vegetables</p>
-      <a class="connect-hero" id="connect-hero" href="../producer/?id=skehana-hill"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L4 21l1.6-4.4A8.5 8.5 0 1 1 21 12z"></path></svg>Connect with the farm</a>
+      <a class="connect-hero hidden" id="connect-hero"></a>
       <!-- Written in as render() builds it, so the quote does not move when the data lands; render() rebuilds it and wires Share. -->
       <div class="links" id="links"><a href="https://www.instagram.com/skehanahill/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"></circle></svg>Instagram</a><a href="https://skehanahill.ie" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Website</a><button type="button" id="share-btn" class="share" aria-label="Share this producer"><svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>Share</button><div id="share-toast">Link copied</div></div>
     </div>
@@ -651,12 +651,19 @@
     <div id="lb-count" class="label"></div>
   </div>
 
-  <script src="../connect.js?v=18"></script>
+  <script src="../connect.js?v=19"></script>
   <script>
     // One producer per folder. The second Featured farm is a copy of this
     // folder with these two lines changed and its own profile.json.
     const PRODUCER_ID = 'skehana-hill';
     const PAGE_URL    = 'https://provenancemap.ie/skehanahill/';
+
+    /* A Highlighted page carries no Connect (2026-11-30, the owner's
+       decision): the farm's Connect lives on its map card, which is its
+       profile. False takes off the hero Connect button, Back to Connect and
+       the Connect button and "Direct from the farm" line in Where to buy.
+       True puts them back. */
+    const SHOW_CONNECT = false;
 
     // The QR sticker prints this URL with ?src=qr, so a scan in a shop stays
     // separable from a visit that came through the map or a shared link.
@@ -732,7 +739,7 @@
       // this page to Available now; that block moved to the farm's Connect
       // profile on 2026-10-29, so the button goes there instead, where the
       // list, the terms, Connect, Order, Follow and Share all now live.
-      if (connectState(producer)) {
+      if (SHOW_CONNECT && connectState(producer)) {
         const hc = $('connect-hero');
         hc.innerHTML = `${CONNECT_ICON}Connect with the farm`;
         hc.href = '../producer/?id=' + encodeURIComponent(PRODUCER_ID);
@@ -829,7 +836,7 @@
       // (or the first place, if there is no farm shop); a farm with nowhere
       // on file but Connect gets that line on its own.
       const buy = (pr.where_to_buy && pr.where_to_buy.length) ? pr.where_to_buy : (producer.where_to_buy || []);
-      const bcs = connectState(producer);
+      const bcs = SHOW_CONNECT ? connectState(producer) : null;
       const connectBtn = (bcs && bcs.channel)
         ? `<a class="contact" id="buy-connect" href="${esc(bcs.channel.url)}" target="_blank" rel="noopener">${CONNECT_ICON}Connect</a>` : '';
       let shop = buy.findIndex(item => typeof item !== 'string' && /farm shop/i.test(item.name || ''));

@@ -171,6 +171,7 @@
       "date_added": "2026-11-08",
       "connect": {
         "active": true,
+        "produce": ["Dexter beef", "Beef tallow", "Honey"],
         "channel": { "type": "whatsapp", "value": "+44 7712 444868" },
         "updated": "2026-11-11",
         "intro": "Ballyboley Dexters is a family-run, multi-award-winning pedigree Dexter cattle farm at Orlock Farm on the east coast of County Down, Northern Ireland, overlooking the Irish Sea, Belfast Lough and the Copeland Islands.\n\nFounded by the Alexander family, the farm is built around a passion for traditional livestock farming, exceptional-quality beef and a belief that good food should be produced in a way that benefits both people and nature.\n\nWe breed Pedigree Dexter cattle and produce Pasture for Life certified, 100% pasture-fed beef, with our animals born, reared and finished entirely on the farm\u0027s grasslands. We take a slow, natural approach to beef production, allowing our cattle to mature over approximately 36 months, resulting in beef with exceptional flavour, quality and provenance.\n\nOur farming approach is rooted in regenerative agriculture, working with nature rather than against it. Through diverse pastures, herbal leys, rotational grazing and long grassland recovery periods, we aim to improve soil health, support biodiversity and create a thriving environment for wildlife. Our commitment to conservation extends beyond the grasslands, with Orlock Farm recognised as Ireland\u0027s first Beacon Farm, Northern Ireland\u0027s first Accredited Pollinator Friendly Farm and a designated conservation area for the native Irish honey bee (Apis mellifera mellifera). We also produce our own farm honey, reflecting the importance we place on protecting pollinators and the natural environment that sustains our farm.\n\nWe bring our produce directly to people through bespoke beef selections, specialist food markets, award-winning products and premium catering experiences. We also produce and sell our own farm honey, sharing another taste of Orlock Farm with our customers.\n\nWe host on-farm experiences that celebrate local food, farming, family heritage and the rich history of our surroundings, giving visitors the opportunity to discover where their food comes from and the landscape that produces it.\n\nAt Ballyboley Dexters, we believe in knowing your farmer, understanding your food and valuing the ground it comes from.\n\nPremium. Pedigree. Provenance.",
@@ -214,6 +215,7 @@
       "date_added": "2026-11-08",
       "connect": {
         "active": true,
+        "produce": ["Gourmet mushrooms"],
         "channel": { "type": "whatsapp", "value": "+44 7426 789162" },
         "order_url": "https://slemishfungi.co.uk/#order",
         "updated": "2026-11-08",
@@ -258,6 +260,7 @@
       "date_added": "2026-11-08",
       "connect": {
         "active": true,
+        "produce": ["Seasonal vegetables", "Salad leaves"],
         "channel": { "type": "whatsapp", "value": "086 340 5770" },
         "order_url": "https://forms.gle/zogQ2ui2E7zawycP7",
         "updated": "2026-11-09",
@@ -416,6 +419,7 @@
       "date_added": null,
       "connect": {
         "active": true,
+        "produce": ["Milk", "Butter", "Yoghurt", "Kefir", "Buttermilk"],
         "channel": { "type": "whatsapp", "value": "087 655 7806" },
         "order_url": "https://saltrockdairy.ie/",
         "updated": "2026-11-05",
@@ -656,6 +660,7 @@
       "where_to_buy": [],
       "connect": {
         "active": true,
+        "produce": ["Beef", "Pork", "Lamb", "Seasonal vegetables"],
         "channel": { "type": "whatsapp", "value": "087 947 8954" },
         "updated": "2026-09-24",
         "intro": "Organic beef, pork and lamb from the farm at Freshford, and fresh produce from the polytunnel and the orchard. Boxes made up to order.",
@@ -720,6 +725,7 @@
       "date_added": null,
       "connect": {
         "active": true,
+        "produce": ["Eggs", "Vegetables", "Chicken", "Pork", "Beef"],
         "channel": { "type": "whatsapp", "value": "085 180 3212" },
         "updated": "2026-10-30",
         "intro": "Family run regenerative farm outside Bailieborough in Co. Cavan. We focus on soil health & a healthy ecosystem, we use zero pesticides or chemicals throughout our gardens & our chickens and pigs enjoy the best GMO free grains.",
@@ -791,6 +797,7 @@
       "date_added": null,
       "connect": {
         "active": true,
+        "produce": ["Free range pork", "Bacon"],
         "channel": { "type": "whatsapp", "value": "087 3644247" },
         "order_url": "",
         "updated": "2026-10-11",
@@ -978,6 +985,7 @@
       "date_added": null,
       "connect": {
         "active": true,
+        "produce": ["Salad leaves", "Seasonal vegetables"],
         "channel": { "type": "whatsapp", "value": "086 878 6047" },
         "order_url": "",
         "updated": "2026-10-28",
@@ -1453,6 +1461,7 @@
       "date_added": null,
       "connect": {
         "active": true,
+        "produce": ["Pork", "Bacon", "Sausages"],
         "channel": { "type": "whatsapp", "value": "085 1893774" },
         "order_url": "",
         "updated": "2026-10-10",
@@ -1553,6 +1562,7 @@
       "date_added": null,
       "connect": {
         "active": true,
+        "produce": ["Beef"],
         "channel": { "type": "whatsapp", "value": "087 783 5775" },
         "updated": "2026-10-30",
         "intro": "We sell pedigree Belted Galloway beef direct from our family farm in 10kg boxes, quarter, half or whole animal. Our Belties are 100% pasture raised with a little seaweed provided for supplements.",
@@ -1759,6 +1769,7 @@
       "where_to_buy": [],
       "connect": {
         "active": true,
+        "produce": ["Irish Moiled beef"],
         "channel": { "type": "whatsapp", "value": "+44 7775 810253" },
         "updated": "2026-09-30",
         "intro": "Pedigree Irish Moiled beef from David and Sandra Scott's farm at Garvagh, slow grown on pasture. Boxes, a monthly subscription and the full range of cuts, all off their own certified Irish Moiled cattle.",
@@ -1940,6 +1951,7 @@
       "date_added": null,
       "connect": {
         "active": true,
+        "produce": ["Beef"],
         "channel": { "type": "whatsapp", "value": "087 922 3651" },
         "order_url": "https://white-grass-farm.myshopify.com/",
         "updated": "2026-10-27",
@@ -2097,6 +2109,7 @@
       "date_added": null,
       "connect": {
         "active": true,
+        "produce": ["Dexter beef", "Seasonal vegetables", "Eggs"],
         "channel": { "type": "whatsapp", "value": "085 123 1401" },
         "order_url": "",
         "updated": "2026-10-28",
@@ -3392,6 +3405,7 @@
       "where_to_buy": [],
       "connect": {
         "active": true,
+        "produce": ["Beef"],
         "channel": { "type": "whatsapp", "value": "083 434 8763" },
         "updated": "2026-11-17",
         "intro": "Beef off 160 acres at Castletown in Laois, bought by Liam\u0027s great grandmother in the early 1900s and farmed by every generation since. A third of it is tillage, a third silage, a third grazing, so nearly everything the cattle eat is grown on the same ground. The one thing bought in is a nut from the mill down the road, for vitamins, and the farm sells its grain back to that same mill.",
@@ -3688,6 +3702,7 @@
       "date_added": "2026-09-21",
       "connect": {
         "active": true,
+        "produce": ["Christmas turkeys", "Lamb"],
         "channel": { "type": "whatsapp", "value": "086 414 2879" },
         "updated": "2026-11-11",
         "intro": "Creag Ard Farm are now taking orders on our Certified Organic, Free Range, Oven Ready Christmas Turkeys.\n\nWe have both Bronze & White options available with a full range of sizes (10-24lbs) & a variety of cuts to suit every Christmas Table; Whole Turkey, Boned & Rolled, Turkey Crowns.\n\nGet Christmas sorted early this year and enjoy a delicious, Farm to Table Turkey from Creag Ard Farm.",
@@ -3790,6 +3805,7 @@
       "where_to_buy": [],
       "connect": {
         "active": true,
+        "produce": ["Beef", "Lamb"],
         "channel": { "type": "whatsapp", "value": "+44 7564 327429" },
         "order_url": "https://lisnahayfarmmeats.com/collections/all",
         "updated": "2026-10-02",
@@ -4149,6 +4165,7 @@
       "date_added": "2026-10-17",
       "connect": {
         "active": true,
+        "produce": ["Seasonal vegetables", "Salad leaves", "Herbs"],
         "channel": { "type": "whatsapp", "value": "+44 7469 809275" },
         "order_url": "",
         "updated": "2026-10-17",
@@ -4289,6 +4306,7 @@
       "date_added": "2026-10-17",
       "connect": {
         "active": true,
+        "produce": ["Milk", "Yoghurt", "Kefir"],
         "channel": { "type": "whatsapp", "value": "+44 7447 159664" },
         "updated": "2026-11-20",
         "intro": "We are a fourth-generation dairy farming family based in Banbridge, with a passion for producing quality, local dairy products.\n\nIn 2021, we took the next step in our farming journey and began producing our own fresh milk, giving people the choice to enjoy real, locally produced milk.\n\nDriven by our passion for dairy and a desire to create something special, we taught ourselves how to make strained yoghurt in 2022, developing a range of delicious natural flavours along the way.\n\nIn 2025, we expanded our range once again by introducing our very own kefir range.\n\nFrom our family farm to your table, we are proud of where we come from, what we produce and the journey we are on. And this is only the beginning, with plenty more exciting products in the pipeline!",
@@ -4334,6 +4352,7 @@
       "date_added": null,
       "connect": {
         "active": true,
+        "produce": ["Honey", "Beeswax candles"],
         "channel": { "type": "whatsapp", "value": "086 260 6742" },
         "order_url": "https://bentleyandsons.ie",
         "updated": "2026-11-09",
@@ -4494,6 +4513,7 @@
       "date_added": "2026-10-27",
       "connect": {
         "active": true,
+        "produce": ["Vegetables", "Salad", "Herbs", "Hemp and CBD oil"],
         "channel": { "type": "whatsapp", "value": "083 839 8465" },
         "updated": "2026-11-19",
         "intro": "We are a certified organic market garden rooted in local, sustainable and regenerative growing practices. Everything we produce is chemical-free, with a strong focus on building healthy soil and resilient ecosystems from the ground up.\n\nOur farm is a living system, from worms and compost that feed the soil, to seedlings and plants grown with care, to our hemp and CBD cultivated in harmony with nature. By working with natural cycles rather than against them, we grow nutritious produce and plants that reflect the health of the land they come from.\n\nCommunity is at the heart of what we do. We believe in local food, transparency, and sharing knowledge that supports a more sustainable future. Whether through fresh produce, plants, or soil-building solutions, our aim is to nourish both people and place.",
@@ -4649,6 +4669,7 @@
       "date_added": "2026-11-05",
       "connect": {
         "active": true,
+        "produce": ["Milk", "Flavoured milk"],
         "channel": { "type": "whatsapp", "value": "086 376 1122" },
         "updated": "2026-11-05",
         "intro": "I’ve spent my career working in retail, in Food service and safety. Here I gained first-hand insight into customer expectations and the growing demand for high-quality, locally sourced food. I noticed a clear gap in the market in Kerry and Limerick for truly fresh, minimally processed milk the kind that tastes the way milk used to taste. That’s what inspired me to establish my business.",
@@ -4722,6 +4743,7 @@
       "date_added": "2026-11-07",
       "connect": {
         "active": true,
+        "produce": ["Dexter beef", "Lamb", "Pork", "Turkeys", "Eggs"],
         "channel": { "type": "whatsapp", "value": "+44 7719 807853" },
         "order_url": "https://www.castlescreenfarm.co.uk",
         "updated": "2026-11-04",
@@ -4767,6 +4789,7 @@
       "date_added": "2026-11-07",
       "connect": {
         "active": true,
+        "produce": ["Beef"],
         "channel": { "type": "whatsapp", "value": "083 452 9467" },
         "updated": "2026-11-04",
         "intro": "We release our beef just once or twice a year in 20kg shares. If you're looking for exceptional beef, raised with care and without shortcuts, join our waitlist and we'll let you know when the next animal is ready.",
@@ -4810,6 +4833,7 @@
       "date_added": "2026-11-07",
       "connect": {
         "active": true,
+        "produce": ["Wagyu beef"],
         "channel": { "type": "whatsapp", "value": "087 655 7413" },
         "order_url": "https://summervillewagyu.ie",
         "updated": "2026-11-04",
@@ -4877,6 +4901,7 @@
       "date_added": "2026-11-11",
       "connect": {
         "active": true,
+        "produce": ["Potatoes", "Seasonal vegetables"],
         "channel": { "type": "whatsapp", "value": "085 841 6664" },
         "updated": "2026-11-11",
         "intro": "At Avoca Organics we're proudly sharing our love for organic food and lifestyle.\nWe've always have been growing our own potatoes and veg and our family farm has been fully organic, cemical free for many years, but have now decided to share our love with others by offering them at our honesty box at the farm gate too! This is our first year of doing this on a bigger scale and it's been a great learning curve!\nWe hope you love it too!",
@@ -4921,6 +4946,7 @@
       "date_added": "2026-11-19",
       "connect": {
         "active": true,
+        "produce": ["Milk", "Beef", "Eggs", "Preserves"],
         "channel": { "type": "whatsapp", "value": "+44 7548 327445" },
         "updated": "2026-11-15",
         "intro": "Our self service honesty farm shop stocks our own farm fresh milk from our vending machine, eggs and preserves made without additives or preservatives. We also proudly support 20 local producers, with a focus on whole, minimally processed foods. Our aim is simple, reconnecting people with their food and the farmers who produce it.",
@@ -4965,6 +4991,7 @@
       "date_added": "2026-11-19",
       "connect": {
         "active": true,
+        "produce": ["Honey", "Bee pollen", "Apple juice", "Dexter beef", "Eggs"],
         "channel": { "type": "whatsapp", "value": "087 774 7169" },
         "order_url": "https://www.ollysfarm.ie/shop",
         "updated": "2026-11-16",
@@ -5071,6 +5098,7 @@
       "date_added": "2026-11-29",
       "connect": {
         "active": true,
+        "produce": ["Christmas turkeys"],
         "channel": { "type": "whatsapp", "value": "087 742 9042" },
         "updated": "2026-11-23",
         "intro": "We farm a flock of 26 week old Traditional Hand Plucked Bronze Turkeys on a small 15 acre farm in Termonfeckin Co Louth.\n\nWe grow our Termonfeckindelicious Bronze Turkeys at a slow pace, being Hatched in the first week of June. We Hand Pluck and game hang our birds for 12 days to mature and develop full flavour. Our turkeys have highly marbled meat that cooks quickly and is very moist.",
@@ -5112,6 +5140,7 @@
       "date_added": "2026-11-29",
       "connect": {
         "active": true,
+        "produce": ["Lamb", "Beef"],
         "channel": { "type": "whatsapp", "value": "085 105 1692" },
         "updated": "2026-11-22",
         "intro": "As an agronomist and agri advisor linking environmental aspects with sustainable agriculture is the fore front of our mind. Lamb is reared on grass rich in species and improving soil health along side producing sustainable energy.\n\nLamb and beef boxes are available.",

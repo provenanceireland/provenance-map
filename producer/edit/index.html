@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Redirect (2026-11-30): the map card is every farm's profile now, so this page sends visitors on. The rest of the file is kept as it was; delete these lines to restore it. -->
+  <meta name="robots" content="noindex" />
+  <script>location.replace('../../');</script>
+  <noscript><meta http-equiv="refresh" content="0; url=../../" /></noscript>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Update availability - Provenance</title>
@@ -182,7 +186,7 @@
 
   <footer><p class="f-logo">Provenance</p></footer>
 
-  <script src="../../connect.js?v=18"></script>
+  <script src="../../connect.js?v=19"></script>
   <script>
     const $ = id => document.getElementById(id);
     const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
