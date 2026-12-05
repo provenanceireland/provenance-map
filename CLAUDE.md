@@ -593,7 +593,7 @@ stands in for the record's description on that page only (the farm's own
 words with "and selling Beef Boxes directly to the public" cut), and the story
 lost its two beef box passages. The map card, the Connect profile and the
 Skehana Hill and Tara Hill Honey pages are unchanged. **Do not put Connect,
-the website or where to buy back on it unasked.**
+the website or where to buy back on it unasked.** **One exception, at the owner's request (2026-12-05): an "Order from Farm Direct" button in the hero** (`#farm-direct-hero`, forest green, opens `https://firstbeefrelease.zite.so/` in a new tab, tracked as `farm_direct_click`, surface `featured_hero`). It is the first beef release form, not Connect and not the farm's shop, so it stands regardless of `SHOW_BUY_DIRECT`.
 
 **Follow and Share live on the Connect profile, not the Highlighted page.**
 Share is on every shared profile whatever the tier. The events are `follow`
