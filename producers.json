@@ -5155,7 +5155,51 @@
         ],
         "plus": {}
       }
+    },
+    {
+      "id": "johnsfort-organic-farm",
+      "practice": "regenerative,organic",
+      "name": "Johnsfort Organic Farm",
+      "tier": "verified",
+      "pin_classes": "",
+      "badge": null,
+      "badge2": null,
+      "lat": 53.523264,
+      "lng": -6.876475,
+      "lat_desktop": 53.668265,
+      "lng_desktop": -6.725944,
+      "county": "Westmeath",
+      "location": "Clonmellon, Co. Westmeath",
+      "product": "Organic Beef",
+      "product_type": ["beef"],
+      "description": "A family farm in Clonmellon and Killallon on the Meath Westmeath border. We raise organic Dexter, Belted Galloway and Shorthorn cattle.",
+      "photo_url": "johnsfort.jpg",
+      "photo_bg": "white",
+      "map_link": null,
+      "social_instagram": null,
+      "website": null,
+      "attributes": ["Grass Fed", "Pasture raised", "Chemical Free", "Native / rare breed", "Heritage breed"],
+      "seal_active": false,
+      "seal_url": null,
+      "where_to_buy": [],
+      "farmers_market": false,
+      "farm_shop": false,
+      "date_added": "2026-12-07",
+      "connect": {
+        "active": true,
+        "produce": ["Beef"],
+        "channel": { "type": "whatsapp", "value": "086 878 6194" },
+        "updated": "2026-11-30",
+        "intro": "We're Bairbre and Richard Ball and Johnsfort is our family farm in Clonmellon & Killallon, on the Westmeath and Meath border. We believe this is how we should all be eating: real food raised slowly on grass, the way it was years ago, with no chemical sprays, no artificial fertilisers and no artificial hormones.\n\nOur farm is certified organic with the Irish Organic Association. Our cattle live outdoors most of the year, on old Irish pasture full of natural grasses, clovers and herbs. We keep traditional breeds: Dexters (Ireland's own native cattle), Belted Galloways and Shorthorns. They grow slowly and that's exactly what gives the beef its rich flavour and tenderness.\n\nEvery animal is processed locally. The beef is hung for 28 days, then frozen and packed by hand. Our herd is small, so supply is limited.\n\nCollect from us directly at our farm  You'll be buying straight from the people who raised the cattle and we're always happy to chat about how to cook it.\n\n\"I haven't tasted meat like that since I was a child.\"\nChristopher Nugent, born in the 1940s.",
+        "terms": "Collection by prior arrangement with Richard or Bairbre.",
+        "available": [
+          { "name": "Dexter 10kg Beef Box" },
+          { "name": "Belted Galloway 11kg Beef Box" }
+        ],
+        "plus": {}
+      }
     }
+
 
   ]
 }
