@@ -14,6 +14,8 @@
 
   "hero": { "src": "herd-close.jpg", "alt": "The herd, come up to see who it is" },
 
+  "facts": ["160 acres", "Four generations", "Grows nearly all its own feed", "21 day grazing rotation", "Limousin and Charolais"],
+
   "film_intro": "Filmed by Provenance on the farm.",
   "film": {},
 
@@ -32,6 +34,7 @@
   ],
 
   "story_title": "The farm",
+  "story_heads": ["Four generations", "What they grow", "The grazing", "Not organic, and why", "The herd", "The old machines"],
   "story": [
     "Rathphelan Farm is 160 acres outside Castletown in Laois. It was originally bought by Liam's great grandmother in the early 1900s and has been farmed by every generation since. Liam now runs the farm with help from his father, who taught him everything.",
     "It is a mixed farm, about a third tillage, a third silage and a third grazing, and nearly everything the cattle eat is grown on it. Barley is harvested at the end of August and the grain is rolled on the farm as feed for the cattle. Silage is cut three times a year: grass first, then grass with whole crop peas and barley, then a last cut of grass. The only feed bought in is a nut from the mill down the road, for vitamins, and the farm sells grain back to that same mill.",

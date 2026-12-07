@@ -511,6 +511,26 @@
     @media (min-width: 900px) {
       .products { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
     }
+
+    /* For the Farm Direct visitor (2026-12-07): key facts under the name,
+       headings inside the story, and the Order button again at the end. */
+    /* each fact carries its own small dot, so a wrapped line never starts
+       on a stray separator */
+    .facts { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px 18px; }
+    .facts li { color: var(--cream); font-size: 0.92rem; line-height: 1.4; display: inline-flex; align-items: center; gap: 8px; }
+    .facts li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--lift-green); flex: none; }
+    #story h3.story-h {
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 1.32rem;
+      color: var(--cream); margin: 2.2em 0 0.55em;
+    }
+    #story h3.story-h:first-child { margin-top: 0; }
+    #story h3.story-h + p { margin-top: 0; }
+    .fd-close { text-align: center; padding: 56px 0 60px; }
+    .fd-line {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.36rem; line-height: 1.4;
+      color: var(--lift-name); max-width: 22em; margin: 0 auto 24px; text-wrap: balance;
+    }
+    .fd-close .connect-hero { margin-top: 0; }
   </style>
 </head>
 <body class="has-hero">
@@ -541,6 +561,9 @@
       </div>
       <p class="where" id="where">Castletown, Co. Laois</p>
       <p class="produce" id="produce">Grass-Fed Beef</p>
+      <!-- Key facts (2026-12-07): written in for the first paint, rebuilt
+           from profile.json `facts`; taken down if that list is empty. -->
+      <ul class="facts" id="facts"><li>160 acres</li><li>Four generations</li><li>Grows nearly all its own feed</li><li>21 day grazing rotation</li><li>Limousin and Charolais</li></ul>
       <div class="hero-actions" id="hero-actions">
         <!-- Order from Farm Direct (2026-12-05, at the owner's request): the
              one way to buy on this page, the first beef release form. It is
@@ -587,14 +610,17 @@
   <div id="pv-chat" data-producer="rathphelan-farm" class="col hidden"></div>
 
   <div class="col">
-    <section id="story-section" style="padding-top: 0">
-      <div class="sec-head hidden" id="story-head"><h2 id="story-title"></h2><span class="rule"></span></div>
-      <div id="story"></div>
-    </section>
-
-    <section id="products-section" class="hidden">
+    <!-- What the cattle eat comes straight after the films, ahead of the
+         story (2026-12-07): for someone arriving from the beef release it
+         is the most direct answer to what they are buying. -->
+    <section id="products-section" class="hidden" style="padding-top: 0">
       <div class="sec-head"><h2 id="products-title">What they grow</h2><span class="rule"></span></div>
       <div class="products" id="products"></div>
+    </section>
+
+    <section id="story-section">
+      <div class="sec-head hidden" id="story-head"><h2 id="story-title"></h2><span class="rule"></span></div>
+      <div id="story"></div>
     </section>
 
     <section id="gallery-section" class="hidden">
@@ -604,6 +630,16 @@
 
   <div class="wide">
     <div class="gal hidden" id="gallery"></div>
+  </div>
+
+  <!-- The second Order button (2026-12-07): someone who has read down
+       through the story and the photographs gets the button again here,
+       rather than having to scroll back to the hero for it. -->
+  <div class="col">
+    <section class="fd-close" id="fd-close">
+      <p class="fd-line">The first beef release from Rathphelan Farm, through Farm Direct by Provenance.</p>
+      <a class="connect-hero" id="farm-direct-end" href="https://firstbeefrelease.zite.so/" target="_blank" rel="noopener">Order from Farm Direct</a>
+    </section>
   </div>
 
   <div class="col">
@@ -795,6 +831,8 @@
       }
       $('farm-direct-hero').addEventListener('click', () =>
         pvTrack('farm_direct_click', pvProducer(producer, { surface: 'featured_hero' })));
+      $('farm-direct-end').addEventListener('click', () =>
+        pvTrack('farm_direct_click', pvProducer(producer, { surface: 'featured_end' })));
 
       // Follow moved to the Connect profile on 2026-10-29 and became an
       // email sign-up rather than a flag in localStorage, so the old
@@ -830,9 +868,20 @@
         storyPhotos.push(ph);
         return `<figure class="story-fig" data-i="${storyPhotos.length - 1}"><img src="${esc(ph.src)}" alt="${esc(ph.caption || producer.name)}" loading="lazy"${pos} />${ph.caption ? `<figcaption>${esc(ph.caption)}</figcaption>` : ''}</figure>`;
       };
+      // `story_heads` (2026-12-07) puts a short heading over paragraph n,
+      // lined up by index; a missing or empty entry gives that paragraph none.
+      const heads = Array.isArray(pr.story_heads) ? pr.story_heads : [];
       $('story').innerHTML = (pr.story || []).filter(p => typeof p === 'string').map((p, i) =>
-        `<p${i === 0 && p.length <= 320 ? ' class="lede"' : ''}>${esc(p)}</p>` + allPhotos.filter(ph => ph.story_after === i).map(storyFig).join('')
+        (heads[i] ? `<h3 class="story-h">${esc(heads[i])}</h3>` : '') +
+        `<p${i === 0 && !heads[0] && p.length <= 320 ? ' class="lede"' : ''}>${esc(p)}</p>` + allPhotos.filter(ph => ph.story_after === i).map(storyFig).join('')
       ).join('');
+
+      // ── key facts under the name ──
+      if (Array.isArray(pr.facts)) {
+        const facts = pr.facts.filter(f => typeof f === 'string' && f.trim());
+        $('facts').innerHTML = facts.map(f => `<li>${esc(f)}</li>`).join('');
+        show('facts', facts.length > 0);
+      }
 
       pvTrack('profile_view', pvProducer(producer, { surface: 'featured_profile' }));
 
