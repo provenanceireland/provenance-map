@@ -1331,6 +1331,7 @@
        checked, so the sentence saying so cannot be something you have to
        go looking for. */
     .legend-static { cursor: default; }
+    .legend-item[hidden] { display: none; }
     .legend-note {
       margin: 7px 2px 0;
       padding-top: 7px;
@@ -1934,12 +1935,11 @@
     }
 
     /* Not-yet-in-touch farms are hidden when the map loads (2026-11-26) and
-       come back from the legend row. A filter that matches one reveals it,
+       come back in Exploration Mode (the compass control). A filter that matches one reveals it,
        so a search for a farm by name never comes back invisible. display:
        none and not opacity, so a hidden pin has no size and the tap and
        cluster hit-tests skip it by themselves. */
-    body.hide-unexplored .pin.t-discovered:not(.revealed) { display: none; }
-    body.hide-unexplored [data-legend-unexplored] .legend-dot { opacity: 0.4; }
+    body.hide-unexplored:not(.explore-leaving) .pin.t-discovered:not(.revealed) { display: none; }
 
     /* Seal Lite — gold with gentle desynchronised pulse */
     .pin.t-seal-lite .pin-dot,
@@ -2800,6 +2800,227 @@
       #near-me-btn.loading svg { animation: none; }
     }
 
+    /* ── EXPLORATION MODE (2026-12-15) ──
+       The map opens on the producers who sent their own details. This is the
+       control that brings in the Discovered ones, and it replaced the
+       Discovered row in the key. Body class hide-unexplored is still the one
+       switch: present means hidden, so every hit-test and filter that read it
+       before reads it now.
+
+       On a desktop it sits under Connect, top right. On a phone it takes the
+       gap between Menu and refresh. Neither place is over Ireland. */
+    #explore-btn {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 20px) + 129px);
+      right: 16px;
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 40px;
+      padding: 0 15px 0 11px;
+      border-radius: 7px;
+      background: rgba(28,32,27,0.74);
+      border: 0.5px solid rgba(232,222,200,0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.035em;
+      color: #E8DEC8;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, color 0.3s ease, opacity 0.2s ease;
+    }
+    /* If the Collection doorway ever comes back it takes this spot. */
+    body:not(.no-collection-links) #explore-btn { top: calc(env(safe-area-inset-top, 20px) + 173px); }
+    /* The inner hairline of a map cartouche. */
+    #explore-btn::before {
+      content: ''; position: absolute; inset: 3px;
+      border: 0.5px solid rgba(232,222,200,0.1);
+      border-radius: 4px; pointer-events: none;
+      transition: border-color 0.5s ease;
+    }
+    /* The light along the foot of the plate, on only while exploring. */
+    #explore-btn::after {
+      content: ''; position: absolute; left: 16%; right: 16%; bottom: -0.5px; height: 1px;
+      background: linear-gradient(90deg, transparent, #B4D2BA 50%, transparent);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    #explore-btn svg {
+      width: 21px; height: 21px; flex: none; overflow: visible;
+      fill: none; stroke: currentColor; stroke-width: 1.1;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    #explore-btn .ex-ticks { opacity: 0.55; }
+    #explore-btn .ex-needle {
+      transform-origin: 12px 12px;
+      transition: transform 0.9s cubic-bezier(0.34, 1.4, 0.5, 1);
+    }
+    #explore-btn .ex-north { fill: rgba(232,222,200,0.85); stroke: none; transition: fill 0.5s ease; }
+    #explore-btn .ex-south { fill: none; stroke-width: 0.9; }
+    #explore-btn:focus-visible { outline: 1.5px solid #86B38E; outline-offset: 3px; }
+    @media (hover: hover) {
+      #explore-btn:hover { border-color: rgba(232,222,200,0.42); }
+      #explore-btn:hover .ex-needle { transform: rotate(14deg); }
+    }
+    #explore-btn[aria-pressed="true"] {
+      background: rgba(36,58,42,0.84);
+      border-color: rgba(147,188,152,0.55);
+      box-shadow: 0 0 16px rgba(134,179,142,0.16);
+      color: #F1E9D6;
+    }
+    #explore-btn[aria-pressed="true"]::before { border-color: rgba(147,188,152,0.2); }
+    #explore-btn[aria-pressed="true"]::after { opacity: 0.85; }
+    #explore-btn[aria-pressed="true"] .ex-needle { transform: rotate(45deg); }
+    #explore-btn[aria-pressed="true"] .ex-north { fill: #B4D2BA; }
+
+    /* What the control does, said when it is useful: on hover or keyboard
+       focus, and for a few seconds after it is switched on. It never takes a
+       tap, so a pin underneath it still answers. */
+    #explore-note {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 20px) + 177px);
+      right: 16px;
+      z-index: 25;
+      width: 232px;
+      box-sizing: border-box;
+      padding: 11px 14px 12px;
+      border-radius: 7px;
+      background: rgba(28,32,27,0.92);
+      border: 0.5px solid rgba(232,222,200,0.16);
+      color: #CFC6B2;
+      font-size: 0.72rem;
+      line-height: 1.45;
+      pointer-events: none;
+      opacity: 0; visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+    }
+    body:not(.no-collection-links) #explore-note { top: calc(env(safe-area-inset-top, 20px) + 221px); }
+    #explore-note.show {
+      opacity: 1; visibility: visible; transform: none;
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s;
+    }
+    #explore-note .en-title {
+      display: block; margin-bottom: 3px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.08rem; font-weight: 600; line-height: 1.2; color: #F1E9D6;
+    }
+    #explore-note .en-key {
+      display: flex; align-items: baseline; gap: 8px;
+      margin-top: 8px; padding-top: 8px;
+      border-top: 0.5px solid rgba(232,222,200,0.13);
+      color: #B4B1A7;
+    }
+    /* The Discovered pin itself, at its own size. */
+    #explore-note .en-key i {
+      flex: none; width: 5.85px; height: 5.85px; border-radius: 50%; box-sizing: border-box;
+      background: #285C36; border: 1px solid rgba(248,248,243,0.6);
+      transform: translateY(-1px);
+    }
+    body.pv-card-open #explore-note { opacity: 0; visibility: hidden; }
+
+    @media (pointer: coarse) {
+      #explore-btn { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(28,32,27,0.88); }
+      #explore-btn[aria-pressed="true"] { background: rgba(36,58,42,0.92); }
+      #explore-note { background: rgba(28,32,27,0.96); }
+    }
+
+    @media (max-width: 768px) {
+      /* Centred in the gap between the Menu chip and refresh, which is 34px
+         right of the middle of the screen. */
+      #explore-btn, body:not(.no-collection-links) #explore-btn {
+        top: auto; right: auto;
+        left: calc(50% + 34px);
+        transform: translateX(-50%);
+        bottom: calc(env(safe-area-inset-bottom, 16px) + 57px);
+        z-index: 26;
+        padding: 0 13px 0 10px; gap: 8px;
+        font-size: 1rem;
+      }
+      /* The key opens into this corner, so step aside as refresh does. */
+      body.legend-open #explore-btn { opacity: 0; pointer-events: none; }
+      body.legend-open #explore-note { opacity: 0; visibility: hidden; }
+      body.pv-install-bar #explore-btn { bottom: calc(env(safe-area-inset-bottom, 16px) + 129px); }
+      /* The note goes under the wordmark, in the dark band and the sky above
+         Donegal, because beside the button it covered Cork and Kerry on a
+         short phone. It sits over the producer counter's spot. */
+      #explore-note, body:not(.no-collection-links) #explore-note {
+        top: calc(env(safe-area-inset-top, 20px) + 64px);
+        right: auto; left: 50%;
+        z-index: 26;
+        width: min(334px, calc(100vw - 24px));
+        padding: 7px 12px 8px;
+        font-size: 0.66rem; line-height: 1.3;
+        transform: translate(-50%, -4px);
+      }
+      #explore-note.show { transform: translate(-50%, 0); }
+      #explore-note .en-title { font-size: 1rem; line-height: 1.1; margin-bottom: 1px; }
+      #explore-note .en-key { margin-top: 4px; padding-top: 4px; }
+    }
+    /* A small phone on its side: the foot of the screen is over Munster, so
+       both go to the empty top right, clear of the map. */
+    @media (max-width: 768px) and (max-height: 480px) and (orientation: landscape) {
+      #explore-btn, body.pv-install-bar #explore-btn, body:not(.no-collection-links) #explore-btn {
+        left: auto; right: 12px; bottom: auto; transform: none;
+        top: calc(env(safe-area-inset-top, 12px) + 12px);
+      }
+      #explore-note, #explore-note.show, body:not(.no-collection-links) #explore-note {
+        left: auto; right: 12px; transform: none; width: 190px;
+        top: calc(env(safe-area-inset-top, 12px) + 60px);
+      }
+    }
+    /* With the install bar up the row lifts 72px, which on a short phone put
+       this over the Cork coast. Smaller and tucked in beside refresh it
+       clears every pin; on the very shortest it waits for the bar to close. */
+    @media (max-width: 768px) and (max-height: 690px) and (orientation: portrait) {
+      body.pv-install-bar #explore-btn {
+        left: auto; right: 52px; transform: none;
+        bottom: calc(env(safe-area-inset-bottom, 16px) + 129px);
+        height: 34px; padding: 0 10px 0 8px; gap: 6px; font-size: 0.88rem; letter-spacing: 0.01em;
+      }
+      body.pv-install-bar #explore-btn svg { width: 18px; height: 18px; }
+    }
+    @media (max-width: 768px) and (max-height: 620px) and (orientation: portrait) {
+      body.pv-install-bar #explore-btn { opacity: 0; pointer-events: none; }
+    }
+    /* A narrow, squarish window: the painting fills the width, so top right
+       is over Antrim. The bottom right corner is open sea. */
+    @media (min-width: 769px) and (max-width: 900px) and (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) {
+      #explore-btn, body:not(.no-collection-links) #explore-btn { top: auto; bottom: 18px; }
+      #explore-note, body:not(.no-collection-links) #explore-note { top: auto; bottom: 66px; }
+      body.pv-install-bar #explore-btn { bottom: 84px; }
+      body.pv-install-bar #explore-note { bottom: 132px; }
+    }
+    @media (max-width: 350px) {
+      #explore-btn { font-size: 0.88rem; letter-spacing: 0.01em; gap: 6px; padding: 0 9px 0 8px; }
+      #explore-btn svg { width: 18px; height: 18px; }
+    }
+
+    /* The Discovered pins arrive and leave as a soft sweep. Opacity only, and
+       no "to" on the way in or "from" on the way out, so a pin a filter has
+       dimmed fades to and from its dimmed value rather than flashing full. A
+       pin a filter has already brought back (revealed) does not move. */
+    body.explore-arriving .pin.t-discovered:not(.revealed) {
+      animation: explore-in 0.6s ease-out var(--explore, 0ms) backwards;
+    }
+    body.explore-leaving .pin.t-discovered:not(.revealed) {
+      animation: explore-out 0.45s ease-in forwards;
+    }
+    @keyframes explore-in  { from { opacity: 0; } }
+    @keyframes explore-out { to   { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      #explore-btn, #explore-btn::before, #explore-btn::after, #explore-btn .ex-needle,
+      #explore-btn .ex-north, #explore-note, #explore-note.show { transition: none; }
+      body.explore-arriving .pin.t-discovered:not(.revealed),
+      body.explore-leaving .pin.t-discovered:not(.revealed) { animation: none; }
+    }
+
     /* ── FILTER PANEL ── */
     #filter-panel {
       position: fixed;
@@ -3272,14 +3493,13 @@
            regenerative or KNF claim, land farms and not. -->
       <span class="legend-text"><span>Farm confirmed</span><span class="legend-desc">Conventional farms, honey, salt, seafood and more</span></span>
     </div>
-    <!-- The show and hide switch for the unexplored farms, which are hidden
-         on load. Pressed means shown. The key states pin types only
-         (2026-11-27, at the user's request), so the "70 hidden. Tap to show"
-         line under it is gone; syncUnexploredUI skips it when it is absent. -->
-    <button type="button" class="legend-item" data-legend-unexplored="1" aria-pressed="false">
+    <!-- The Discovered switch left the key on 2026-12-15 for the Exploration
+         Mode control. This line only names the pin, and only while one is
+         on the map (syncDiscoveredRow). It is not a button. -->
+    <div class="legend-item legend-static" id="legend-discovered" hidden>
       <span class="legend-dot-wrap"><span class="legend-dot" style="width:5.85px;height:5.85px;background:#285C36;border:1px solid rgba(248,248,243,0.6);"></span></span>
-      <span class="legend-text"><span>Discovered</span></span>
-    </button>
+      <span class="legend-text"><span>Discovered</span><span class="legend-desc">Found by Provenance, details not yet submitted</span></span>
+    </div>
     <!-- Visited by Provenance (2026-11-30): the glow is the visit, at the
          owner's decision, so the key says so. A sage dot wearing the same glow
          as a visited pin; the row filters to visited farms through the same
@@ -3529,6 +3749,25 @@
        no way back out but a reload, since this zoom is a transform and not the
        browser's own. -->
   <button id="zoom-out" type="button" aria-label="Zoom back out">Zoom out</button>
+
+  <!-- EXPLORATION MODE: brings in the producers Provenance found itself. Sits
+       after the Zoom out chip so its note can clear it. -->
+  <button type="button" id="explore-btn" aria-pressed="false" aria-describedby="explore-note">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.2"/>
+      <path class="ex-ticks" d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7"/>
+      <g class="ex-needle">
+        <path class="ex-north" d="M12 5.8 14 12h-4z"/>
+        <path class="ex-south" d="M10 12l2 6.2 2-6.2z"/>
+      </g>
+    </svg>
+    <span>Exploration Mode</span>
+  </button>
+  <div id="explore-note">
+    <span class="en-title">Explore Producers</span>
+    <span>Discover additional Irish food producers discovered by Provenance.</span>
+    <span class="en-key"><i></i><span>These producers have not yet submitted their own information.</span></span>
+  </div>
 
   <!-- Producers near me. The whole feature was already written — geolocation,
        the 30km radius, the circle, the dimming, the chip and the list panel —
@@ -4053,7 +4292,7 @@
       fresh.sort((a, b) => b.t - a.t);
       fresh.slice(0, NEW_GLOW_MAX).forEach(f => f.pin.classList.add('is-new'));
       positionPins();
-      syncUnexploredUI();   // the hidden count needs the pins to exist
+      syncUnexploredUI();
       arrivePins();
     }
 
@@ -4062,7 +4301,8 @@
     // on first load. The class comes off afterwards so it never fights the tap
     // animation on the dot.
     function arrivePins() {
-      const pins = Array.from(document.querySelectorAll('.pin'));
+      const pins = Array.from(document.querySelectorAll('.pin'))
+        .filter(p => !(p.classList.contains('t-discovered') && document.body.classList.contains('explore-arriving')));
       if (!pins.length) return;
       const ordered = pins.map(pin => {
         const lat = parseFloat(pin.dataset.lat), lng = parseFloat(pin.dataset.lng);
@@ -5317,6 +5557,7 @@
         });
       }
       lastAnswerKey = hasFilters ? key : '';
+      syncDiscoveredRow();
 
       renderFilterResults(hasFilters, matched);
       updateFilterBadge();
@@ -5433,7 +5674,7 @@
       document.getElementById('filter-county').value = '';
       document.querySelectorAll('.filter-chip, .method-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.legend-item').forEach(b => b.setAttribute('aria-pressed', 'false'));
-      syncUnexploredUI();   // a display switch, not a filter: Clear all leaves it alone
+      updateKeyChip();   // Exploration Mode is a display switch, not a filter: Clear all leaves it on
       applyFilters();
     }
 
@@ -5512,9 +5753,6 @@
       btn.addEventListener('click', () => {
         if (btn.dataset.legendConnect) {
           filterState.connect = !filterState.connect;
-        } else if (btn.dataset.legendUnexplored) {
-          document.body.classList.toggle('hide-unexplored');
-          syncUnexploredUI();
         } else if (btn.dataset.legendVisited) {
           filterState.visited = !filterState.visited;
         } else if (btn.dataset.legendMethod) {
@@ -5609,8 +5847,8 @@
 
     /* Not-yet-in-touch (Discovered) farms start hidden, so the map opens on
        the producers who have told us themselves (2026-11-26). They stay in
-       producers.json, the menu and their profile pages, and the legend row
-       brings them back. Set to false to show them on load again. */
+       producers.json, the menu and their profile pages, and Exploration
+       Mode brings them back. Set to false to show them on load again. */
     const HIDE_UNEXPLORED_ON_LOAD = true;
     if (HIDE_UNEXPLORED_ON_LOAD) document.body.classList.add('hide-unexplored');
 
@@ -5621,16 +5859,74 @@
     const BUY_DIRECT_ON = false;
     if (!BUY_DIRECT_ON) document.body.classList.add('no-buy-direct');
 
+    /* Exploration Mode (2026-12-15). Off, the map shows the producers who
+       sent their own details; on, the Discovered ones join them. It only ever
+       flips hide-unexplored, so zoom, position and filters are never touched.
+       Every visit starts with it off. */
+    const exploring = () => !document.body.classList.contains('hide-unexplored');
     function syncUnexploredUI() {
-      const b = document.querySelector('[data-legend-unexplored]');
-      if (!b) return;
-      const hidden = document.body.classList.contains('hide-unexplored');
-      b.setAttribute('aria-pressed', hidden ? 'false' : 'true');
-      const n = document.querySelectorAll('.pin.t-discovered').length;
-      const d = document.getElementById('legend-unexplored-desc');
-      if (d) d.textContent = hidden ? (n ? n + ' hidden. Tap to show' : 'Hidden. Tap to show') : 'Tap to hide';
-      if (typeof updateKeyChip === 'function') updateKeyChip();
+      const on = exploring();
+      document.getElementById('explore-btn')?.setAttribute('aria-pressed', on ? 'true' : 'false');
+      syncDiscoveredRow();
     }
+    // The key names the Discovered pin whenever one is on the map: in
+    // Exploration Mode, or when a search or the menu has brought one back.
+    function syncDiscoveredRow() {
+      const row = document.getElementById('legend-discovered');
+      if (row) row.hidden = !exploring() && !document.querySelector('.pin.t-discovered.revealed');
+    }
+    // Near Me dims and counts the pins on screen, so it looks again when
+    // Exploration Mode changes which ones those are.
+    function refreshNearMe() {
+      if (nearMe.active) updateNearMeChip(applyNearMeOpacity());
+    }
+    let exploreTimer = null, exploreNoteTimer = null;
+    function showExploreNote(ms) {
+      clearTimeout(exploreNoteTimer);
+      document.getElementById('explore-note').classList.add('show');
+      if (ms) exploreNoteTimer = setTimeout(hideExploreNote, ms);
+    }
+    function hideExploreNote() {
+      clearTimeout(exploreNoteTimer);
+      document.getElementById('explore-note').classList.remove('show');
+    }
+    function setExploration(on) {
+      if (on === exploring()) return;
+      const body = document.body;
+      clearTimeout(exploreTimer);
+      body.classList.remove('explore-arriving', 'explore-leaving');
+      if (on) {
+        // West to east across about a third of a second.
+        document.querySelectorAll('.pin.t-discovered').forEach(pin => {
+          const t = Math.max(0, Math.min(1, (parseFloat(pin.dataset.lng) + 10.5) / 5));
+          pin.style.setProperty('--explore', Math.round(t * 350) + 'ms');
+          pin.classList.remove('arrive');   // pressed while the map was still arriving
+        });
+        body.classList.add('explore-arriving');
+      } else {
+        body.classList.add('explore-leaving');
+      }
+      body.classList.toggle('hide-unexplored', !on);
+      exploreTimer = setTimeout(() => {
+        body.classList.remove('explore-arriving', 'explore-leaving');
+        if (!on) refreshNearMe();   // once the fading pins are really gone
+      }, on ? 1000 : 440);
+      if (on) refreshNearMe();
+      syncUnexploredUI();
+      if (on) showExploreNote(7000); else hideExploreNote();
+      pvTrack('exploration_mode', { action: on ? 'on' : 'off' });
+    }
+    (function () {
+      const btn = document.getElementById('explore-btn');
+      btn.addEventListener('click', () => setExploration(!exploring()));
+      // Hover is for a mouse only: a tap also fires mouseenter.
+      if (window.matchMedia('(hover: hover)').matches) {
+        btn.addEventListener('mouseenter', () => showExploreNote());
+        btn.addEventListener('mouseleave', hideExploreNote);
+      }
+      btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) showExploreNote(); });
+      btn.addEventListener('blur', hideExploreNote);
+    })();
     syncUnexploredUI();
 
     /* The Key chip (phone only, 2026-11-26). Opens and closes the legend,
@@ -5638,12 +5934,10 @@
        on, so a filtered map never looks unexplained while it is folded. */
     const legendKey = document.getElementById('legend-key');
     function updateKeyChip() {
-      // Looked up here, not via the const above: the first call comes from
-      // syncUnexploredUI while the script is still parsing.
+      // Looked up here, not via the const above, so it is safe to call early.
       const legendKey = document.getElementById('legend-key');
       if (!legendKey) return;
-      const on = filterState.methods.size > 0 || filterState.visited || filterState.connect ||
-                 !document.body.classList.contains('hide-unexplored');
+      const on = filterState.methods.size > 0 || filterState.visited || filterState.connect;
       legendKey.classList.toggle('key-active', on);
     }
     legendKey?.addEventListener('click', e => {
@@ -5915,6 +6209,7 @@
       pvTrack('menu_browse', { action: 'show_on_map', producer: id });
       closeMenu();
       pin.classList.add('revealed');
+      syncDiscoveredRow();
       pin.style.opacity = '';
       const pt = menuFlies() && mapPointOf(pin);
       if (!pt) { openCard(pin); return; }
@@ -6173,7 +6468,7 @@
       let count = 0;
       document.querySelectorAll('.pin').forEach(pin => {
         if (pin.id === 'user-location-dot') return;
-        if (!pinShown(pin)) return;   // hidden unexplored farms are not "near you"
+        if (!pinShown(pin)) { delete pin.dataset.nearMeDist; return; }   // hidden unexplored farms are not "near you"
         const pinLat = parseFloat(pin.dataset.lat);
         const pinLng = parseFloat(pin.dataset.lng);
         if (isNaN(pinLat) || isNaN(pinLng)) return;
