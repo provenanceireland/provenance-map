@@ -2747,6 +2747,16 @@
       }
       .filter-includes { margin-top: 7px; font-size: 0.62rem; color: rgba(207,198,178,0.62); }
     }
+    /* -- THE KEY IS OFF (2026-12-15) -- MAP_KEY_ON in the script. Its main job
+       had become the Discovered switch, which is Explore Mode now, and every
+       filter it carried is in the search panel, with the same self-declared
+       note. On a phone Connect moves to the right-hand edge and the search bar
+       takes the room. */
+    body.no-map-key #map-legend, body.no-map-key #legend-key { display: none; }
+    @media (max-width: 768px) {
+      body.no-map-key #connect-fab { left: auto !important; right: 12px !important; }
+      body.no-map-key #search-pill { width: calc(100vw - 130px); }
+    }
     #zoom-out.visible { opacity: 1; pointer-events: auto; }
     #zoom-out:hover { border-color: rgba(90,140,100,0.6); color: #5A8C64; }
 
@@ -2839,8 +2849,8 @@
     /* If the Collection doorway ever comes back it takes this spot. */
     body:not(.no-collection-links) #explore-btn { top: calc(env(safe-area-inset-top, 20px) + 173px); }
     /* A toggle switch (2026-12-15, the owner's second pass: modern, and plainly
-       on or off). The knob carries a compass needle that swings round as it
-       slides across. */
+       on or off). Green when on, with the knob in the Provenance gold
+       (#C4A44A). */
     #explore-btn .ex-switch {
       position: relative; flex: none; box-sizing: border-box;
       width: 42px; height: 24px; border-radius: 12px;
@@ -2850,25 +2860,17 @@
     #explore-btn .ex-knob {
       position: absolute; top: 2px; left: 2px;
       width: 20px; height: 20px; border-radius: 50%;
-      background: #E8DEC8;
+      background: #C4A44A;
       box-shadow: 0 1px 2px rgba(0,0,0,0.3);
-      transition: transform 0.32s cubic-bezier(0.3, 0.9, 0.3, 1), background 0.3s ease;
+      transition: transform 0.32s cubic-bezier(0.3, 0.9, 0.3, 1);
     }
-    #explore-btn svg { display: block; width: 20px; height: 20px; }
-    #explore-btn .ex-needle {
-      transform-origin: 10px 10px;
-      transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.5, 1);
-    }
-    #explore-btn .ex-north { fill: #2F5C3A; }
-    #explore-btn .ex-south { fill: rgba(47,92,58,0.32); }
     #explore-btn:focus-visible { outline: 2px solid #86B38E; outline-offset: 3px; }
     @media (hover: hover) {
       #explore-btn:hover { border-color: rgba(232,222,200,0.3); }
     }
     #explore-btn[aria-checked="true"] { border-color: rgba(147,188,152,0.42); color: #F7F2E6; }
     #explore-btn[aria-checked="true"] .ex-switch { background: #45A355; }
-    #explore-btn[aria-checked="true"] .ex-knob { transform: translateX(18px); background: #FBF8EF; }
-    #explore-btn[aria-checked="true"] .ex-needle { transform: rotate(45deg); }
+    #explore-btn[aria-checked="true"] .ex-knob { transform: translateX(18px); }
 
     /* What the control does, said when it is useful: on hover or keyboard
        focus, and for a few seconds after it is switched on. It never takes a
@@ -3000,7 +3002,7 @@
     @keyframes explore-in  { from { opacity: 0; } }
     @keyframes explore-out { to   { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) {
-      #explore-btn, #explore-btn .ex-switch, #explore-btn .ex-knob, #explore-btn .ex-needle,
+      #explore-btn, #explore-btn .ex-switch, #explore-btn .ex-knob,
       #explore-note, #explore-note.show { transition: none; }
       body.explore-arriving .pin.t-discovered:not(.revealed),
       body.explore-leaving .pin.t-discovered:not(.revealed) { animation: none; }
@@ -3739,12 +3741,7 @@
        after the Zoom out chip so its note can clear it. -->
   <button type="button" id="explore-btn" role="switch" aria-checked="false" aria-describedby="explore-note">
     <span>Explore Mode</span>
-    <span class="ex-switch" aria-hidden="true"><span class="ex-knob">
-      <svg viewBox="0 0 20 20"><g class="ex-needle">
-        <path class="ex-north" d="M10 3.8 12.3 10H7.7z"/>
-        <path class="ex-south" d="M7.7 10 10 16.2 12.3 10z"/>
-      </g></svg>
-    </span></span>
+    <span class="ex-switch" aria-hidden="true"><span class="ex-knob"></span></span>
   </button>
   <div id="explore-note">
     <span class="en-title">Explore Producers</span>
@@ -4525,24 +4522,21 @@
        move it. */
     function placeZoomOut() {
       const chip = document.getElementById('zoom-out');
-      let legend = document.getElementById('map-legend');
-      if (!chip || !legend) return;
-      // On a phone the legend may be folded into the Key chip: sit above that.
-      if (!legend.getBoundingClientRect().height) legend = document.getElementById('legend-key') || legend;
-      let r = legend.getBoundingClientRect();
-      if (!r.height) return;
-      /* On a phone the refresh button sits above the Key chip (2026-11-26),
-         so clear that too. Only when it is in the right-hand column and
-         showing: it steps aside while the legend is open, and on a desktop
-         it is bottom left, nowhere near the chip. */
-      const refresh = document.getElementById('refresh-btn');
-      if (refresh && !document.body.classList.contains('legend-open')) {
-        const rr = refresh.getBoundingClientRect();
-        const vw = document.documentElement.clientWidth || window.innerWidth;
-        if (rr.height && rr.left > vw / 2 && rr.top < r.top) r = rr;
-      }
+      if (!chip) return;
+      /* Above whatever is showing in the bottom right: the key or its chip if
+         they are on, refresh on a phone, Explore Mode in a squarish window.
+         With nothing there the stylesheet's own place stands. */
+      const vw = document.documentElement.clientWidth || window.innerWidth;
       const vh = document.documentElement.clientHeight || window.innerHeight;
-      chip.style.bottom = Math.round(vh - r.top + 12) + 'px';
+      const open = document.body.classList.contains('legend-open');
+      let top = vh;
+      ['map-legend', 'legend-key', 'refresh-btn', 'explore-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || (open && (id === 'refresh-btn' || id === 'explore-btn'))) return;
+        const r = el.getBoundingClientRect();
+        if (r.height && r.left > vw / 2 && r.top > vh / 2 && r.top < top) top = r.top;
+      });
+      chip.style.bottom = top < vh ? Math.round(vh - top + 12) + 'px' : '';
     }
     window.addEventListener('resize', placeZoomOut);
 
@@ -5840,6 +5834,13 @@
        deleted; the ripples are still built and the row still counts, both
        just hidden by the class. Set to true to bring them back together. */
     const BUY_DIRECT_ON = false;
+
+    /* The key, off at the owner's request (2026-12-15): the panel on a desktop
+       and the Key chip on a phone. Nothing is deleted, so true brings both
+       back. */
+    const MAP_KEY_ON = false;
+    document.body.classList.toggle('no-map-key', !MAP_KEY_ON);
+
     if (!BUY_DIRECT_ON) document.body.classList.add('no-buy-direct');
 
     /* Explore Mode (2026-12-15). Off, the map shows the producers who
