@@ -1935,7 +1935,7 @@
     }
 
     /* Not-yet-in-touch farms are hidden when the map loads (2026-11-26) and
-       come back in Exploration Mode (the compass control). A filter that matches one reveals it,
+       come back in Explore Mode (the compass control). A filter that matches one reveals it,
        so a search for a farm by name never comes back invisible. display:
        none and not opacity, so a hidden pin has no size and the tap and
        cluster hit-tests skip it by themselves. */
@@ -2800,7 +2800,7 @@
       #near-me-btn.loading svg { animation: none; }
     }
 
-    /* ── EXPLORATION MODE (2026-12-15) ──
+    /* ── EXPLORE MODE (2026-12-15) ──
        The map opens on the producers who sent their own details. This is the
        control that brings in the Discovered ones, and it replaced the
        Discovered row in the key. Body class hide-unexplored is still the one
@@ -2816,68 +2816,59 @@
       z-index: 25;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 11px;
       height: 40px;
-      padding: 0 15px 0 11px;
-      border-radius: 7px;
-      background: rgba(28,32,27,0.74);
-      border: 0.5px solid rgba(232,222,200,0.24);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.02rem;
-      font-weight: 600;
+      box-sizing: border-box;
+      padding: 0 8px 0 16px;
+      border-radius: 20px;
+      background: rgba(28,30,27,0.78);
+      border: 1px solid rgba(232,222,200,0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
       line-height: 1;
-      letter-spacing: 0.035em;
+      letter-spacing: 0.005em;
       color: #E8DEC8;
       white-space: nowrap;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, color 0.3s ease, opacity 0.2s ease;
+      transition: border-color 0.3s ease, color 0.3s ease, opacity 0.2s ease;
     }
     /* If the Collection doorway ever comes back it takes this spot. */
     body:not(.no-collection-links) #explore-btn { top: calc(env(safe-area-inset-top, 20px) + 173px); }
-    /* The inner hairline of a map cartouche. */
-    #explore-btn::before {
-      content: ''; position: absolute; inset: 3px;
-      border: 0.5px solid rgba(232,222,200,0.1);
-      border-radius: 4px; pointer-events: none;
-      transition: border-color 0.5s ease;
+    /* A toggle switch (2026-12-15, the owner's second pass: modern, and plainly
+       on or off). The knob carries a compass needle that swings round as it
+       slides across. */
+    #explore-btn .ex-switch {
+      position: relative; flex: none; box-sizing: border-box;
+      width: 42px; height: 24px; border-radius: 12px;
+      background: rgba(232,222,200,0.16);
+      transition: background 0.3s ease;
     }
-    /* The light along the foot of the plate, on only while exploring. */
-    #explore-btn::after {
-      content: ''; position: absolute; left: 16%; right: 16%; bottom: -0.5px; height: 1px;
-      background: linear-gradient(90deg, transparent, #B4D2BA 50%, transparent);
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.6s ease;
+    #explore-btn .ex-knob {
+      position: absolute; top: 2px; left: 2px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #E8DEC8;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      transition: transform 0.32s cubic-bezier(0.3, 0.9, 0.3, 1), background 0.3s ease;
     }
-    #explore-btn svg {
-      width: 21px; height: 21px; flex: none; overflow: visible;
-      fill: none; stroke: currentColor; stroke-width: 1.1;
-      stroke-linecap: round; stroke-linejoin: round;
-    }
-    #explore-btn .ex-ticks { opacity: 0.55; }
+    #explore-btn svg { display: block; width: 20px; height: 20px; }
     #explore-btn .ex-needle {
-      transform-origin: 12px 12px;
-      transition: transform 0.9s cubic-bezier(0.34, 1.4, 0.5, 1);
+      transform-origin: 10px 10px;
+      transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.5, 1);
     }
-    #explore-btn .ex-north { fill: rgba(232,222,200,0.85); stroke: none; transition: fill 0.5s ease; }
-    #explore-btn .ex-south { fill: none; stroke-width: 0.9; }
-    #explore-btn:focus-visible { outline: 1.5px solid #86B38E; outline-offset: 3px; }
+    #explore-btn .ex-north { fill: #2F5C3A; }
+    #explore-btn .ex-south { fill: rgba(47,92,58,0.32); }
+    #explore-btn:focus-visible { outline: 2px solid #86B38E; outline-offset: 3px; }
     @media (hover: hover) {
-      #explore-btn:hover { border-color: rgba(232,222,200,0.42); }
-      #explore-btn:hover .ex-needle { transform: rotate(14deg); }
+      #explore-btn:hover { border-color: rgba(232,222,200,0.3); }
     }
-    #explore-btn[aria-pressed="true"] {
-      background: rgba(36,58,42,0.84);
-      border-color: rgba(147,188,152,0.55);
-      box-shadow: 0 0 16px rgba(134,179,142,0.16);
-      color: #F1E9D6;
-    }
-    #explore-btn[aria-pressed="true"]::before { border-color: rgba(147,188,152,0.2); }
-    #explore-btn[aria-pressed="true"]::after { opacity: 0.85; }
-    #explore-btn[aria-pressed="true"] .ex-needle { transform: rotate(45deg); }
-    #explore-btn[aria-pressed="true"] .ex-north { fill: #B4D2BA; }
+    #explore-btn[aria-checked="true"] { border-color: rgba(147,188,152,0.42); color: #F7F2E6; }
+    #explore-btn[aria-checked="true"] .ex-switch { background: #45A355; }
+    #explore-btn[aria-checked="true"] .ex-knob { transform: translateX(18px); background: #FBF8EF; }
+    #explore-btn[aria-checked="true"] .ex-needle { transform: rotate(45deg); }
 
     /* What the control does, said when it is useful: on hover or keyboard
        focus, and for a few seconds after it is switched on. It never takes a
@@ -2890,7 +2881,7 @@
       width: 232px;
       box-sizing: border-box;
       padding: 11px 14px 12px;
-      border-radius: 7px;
+      border-radius: 14px;
       background: rgba(28,32,27,0.92);
       border: 0.5px solid rgba(232,222,200,0.16);
       color: #CFC6B2;
@@ -2908,8 +2899,7 @@
     }
     #explore-note .en-title {
       display: block; margin-bottom: 3px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.08rem; font-weight: 600; line-height: 1.2; color: #F1E9D6;
+      font-size: 0.84rem; font-weight: 600; line-height: 1.2; color: #F1E9D6;
     }
     #explore-note .en-key {
       display: flex; align-items: baseline; gap: 8px;
@@ -2926,8 +2916,7 @@
     body.pv-card-open #explore-note { opacity: 0; visibility: hidden; }
 
     @media (pointer: coarse) {
-      #explore-btn { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(28,32,27,0.88); }
-      #explore-btn[aria-pressed="true"] { background: rgba(36,58,42,0.92); }
+      #explore-btn { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(28,30,27,0.94); }
       #explore-note { background: rgba(28,32,27,0.96); }
     }
 
@@ -2940,8 +2929,6 @@
         transform: translateX(-50%);
         bottom: calc(env(safe-area-inset-bottom, 16px) + 57px);
         z-index: 26;
-        padding: 0 13px 0 10px; gap: 8px;
-        font-size: 1rem;
       }
       /* The key opens into this corner, so step aside as refresh does. */
       body.legend-open #explore-btn { opacity: 0; pointer-events: none; }
@@ -2960,7 +2947,7 @@
         transform: translate(-50%, -4px);
       }
       #explore-note.show { transform: translate(-50%, 0); }
-      #explore-note .en-title { font-size: 1rem; line-height: 1.1; margin-bottom: 1px; }
+      #explore-note .en-title { font-size: 0.8rem; line-height: 1.2; margin-bottom: 2px; }
       #explore-note .en-key { margin-top: 4px; padding-top: 4px; }
     }
     /* A small phone on its side: the foot of the screen is over Munster, so
@@ -2982,9 +2969,8 @@
       body.pv-install-bar #explore-btn {
         left: auto; right: 52px; transform: none;
         bottom: calc(env(safe-area-inset-bottom, 16px) + 129px);
-        height: 34px; padding: 0 10px 0 8px; gap: 6px; font-size: 0.88rem; letter-spacing: 0.01em;
+        height: 34px; padding: 0 5px 0 12px; gap: 8px; font-size: 0.78rem;
       }
-      body.pv-install-bar #explore-btn svg { width: 18px; height: 18px; }
     }
     @media (max-width: 768px) and (max-height: 620px) and (orientation: portrait) {
       body.pv-install-bar #explore-btn { opacity: 0; pointer-events: none; }
@@ -2998,8 +2984,7 @@
       body.pv-install-bar #explore-note { bottom: 132px; }
     }
     @media (max-width: 350px) {
-      #explore-btn { font-size: 0.88rem; letter-spacing: 0.01em; gap: 6px; padding: 0 9px 0 8px; }
-      #explore-btn svg { width: 18px; height: 18px; }
+      #explore-btn { font-size: 0.78rem; gap: 8px; padding: 0 7px 0 12px; }
     }
 
     /* The Discovered pins arrive and leave as a soft sweep. Opacity only, and
@@ -3015,8 +3000,8 @@
     @keyframes explore-in  { from { opacity: 0; } }
     @keyframes explore-out { to   { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) {
-      #explore-btn, #explore-btn::before, #explore-btn::after, #explore-btn .ex-needle,
-      #explore-btn .ex-north, #explore-note, #explore-note.show { transition: none; }
+      #explore-btn, #explore-btn .ex-switch, #explore-btn .ex-knob, #explore-btn .ex-needle,
+      #explore-note, #explore-note.show { transition: none; }
       body.explore-arriving .pin.t-discovered:not(.revealed),
       body.explore-leaving .pin.t-discovered:not(.revealed) { animation: none; }
     }
@@ -3750,18 +3735,16 @@
        browser's own. -->
   <button id="zoom-out" type="button" aria-label="Zoom back out">Zoom out</button>
 
-  <!-- EXPLORATION MODE: brings in the producers Provenance found itself. Sits
+  <!-- EXPLORE MODE: brings in the producers Provenance found itself. Sits
        after the Zoom out chip so its note can clear it. -->
-  <button type="button" id="explore-btn" aria-pressed="false" aria-describedby="explore-note">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="9.2"/>
-      <path class="ex-ticks" d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7"/>
-      <g class="ex-needle">
-        <path class="ex-north" d="M12 5.8 14 12h-4z"/>
-        <path class="ex-south" d="M10 12l2 6.2 2-6.2z"/>
-      </g>
-    </svg>
-    <span>Exploration Mode</span>
+  <button type="button" id="explore-btn" role="switch" aria-checked="false" aria-describedby="explore-note">
+    <span>Explore Mode</span>
+    <span class="ex-switch" aria-hidden="true"><span class="ex-knob">
+      <svg viewBox="0 0 20 20"><g class="ex-needle">
+        <path class="ex-north" d="M10 3.8 12.3 10H7.7z"/>
+        <path class="ex-south" d="M7.7 10 10 16.2 12.3 10z"/>
+      </g></svg>
+    </span></span>
   </button>
   <div id="explore-note">
     <span class="en-title">Explore Producers</span>
@@ -5674,7 +5657,7 @@
       document.getElementById('filter-county').value = '';
       document.querySelectorAll('.filter-chip, .method-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.legend-item').forEach(b => b.setAttribute('aria-pressed', 'false'));
-      updateKeyChip();   // Exploration Mode is a display switch, not a filter: Clear all leaves it on
+      updateKeyChip();   // Explore Mode is a display switch, not a filter: Clear all leaves it on
       applyFilters();
     }
 
@@ -5859,24 +5842,24 @@
     const BUY_DIRECT_ON = false;
     if (!BUY_DIRECT_ON) document.body.classList.add('no-buy-direct');
 
-    /* Exploration Mode (2026-12-15). Off, the map shows the producers who
+    /* Explore Mode (2026-12-15). Off, the map shows the producers who
        sent their own details; on, the Discovered ones join them. It only ever
        flips hide-unexplored, so zoom, position and filters are never touched.
        Every visit starts with it off. */
     const exploring = () => !document.body.classList.contains('hide-unexplored');
     function syncUnexploredUI() {
       const on = exploring();
-      document.getElementById('explore-btn')?.setAttribute('aria-pressed', on ? 'true' : 'false');
+      document.getElementById('explore-btn')?.setAttribute('aria-checked', on ? 'true' : 'false');
       syncDiscoveredRow();
     }
     // The key names the Discovered pin whenever one is on the map: in
-    // Exploration Mode, or when a search or the menu has brought one back.
+    // Explore Mode, or when a search or the menu has brought one back.
     function syncDiscoveredRow() {
       const row = document.getElementById('legend-discovered');
       if (row) row.hidden = !exploring() && !document.querySelector('.pin.t-discovered.revealed');
     }
     // Near Me dims and counts the pins on screen, so it looks again when
-    // Exploration Mode changes which ones those are.
+    // Explore Mode changes which ones those are.
     function refreshNearMe() {
       if (nearMe.active) updateNearMeChip(applyNearMeOpacity());
     }
