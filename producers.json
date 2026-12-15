@@ -5198,6 +5198,33 @@
         ],
         "plus": {}
       }
+    },
+    {
+      "id": "brooklyn-farm-market-garden",
+      "name": "Brooklyn Farm Market Garden",
+      "tier": "discovered",
+      "pin_classes": "",
+      "badge": null,
+      "badge2": null,
+      "lat": 52.641,
+      "lng": -6.346,
+      "county": "Wexford",
+      "location": "Tara Hill, Gorey, Co. Wexford",
+      "product": "Salad Leaves, Herbs, Greens & Microgreens",
+      "product_type": ["vegetables"],
+      "practice": "unspecified",
+      "description": "A small no-dig market garden near Tara Hill, outside Gorey, growing salad leaves, herbs, greens and microgreens without artificial fertilisers or chemical pesticides.",
+      "photo_url": null,
+      "map_link": null,
+      "social_instagram": null,
+      "website": null,
+      "attributes": [],
+      "seal_active": false,
+      "seal_url": null,
+      "where_to_buy": [],
+      "farmers_market": false,
+      "farm_shop": false,
+      "date_added": "2026-12-15"
     }
 
 
