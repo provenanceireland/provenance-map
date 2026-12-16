@@ -5227,6 +5227,33 @@
       "farmers_market": false,
       "farm_shop": false,
       "date_added": "2026-12-15"
+    },
+    {
+      "id": "tykillen-farm",
+      "name": "Tykillen Farm",
+      "tier": "discovered",
+      "pin_classes": "",
+      "badge": null,
+      "badge2": null,
+      "lat": 52.24,
+      "lng": -6.5,
+      "county": "Wexford",
+      "location": "Ballyharran, Crossabeg, Co. Wexford",
+      "product": "Raw Honey, Lamb & Beeswax Products",
+      "product_type": ["honey", "lamb"],
+      "practice": "unspecified",
+      "description": "A small family farm on the bank of the River Slaney, run by John and Frances Morris with their daughter Ciara and son-in-law Liam Kinsella. They produce raw honey from their own hives, lamb reared outdoors on clover, grasses and herbs, and handmade beeswax soaps and salves.",
+      "photo_url": null,
+      "map_link": null,
+      "social_instagram": null,
+      "website": null,
+      "attributes": [],
+      "seal_active": false,
+      "seal_url": null,
+      "where_to_buy": [],
+      "farmers_market": false,
+      "farm_shop": false,
+      "date_added": "2026-12-16"
     }
 
 
