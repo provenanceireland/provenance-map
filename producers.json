@@ -5286,7 +5286,37 @@
       "farmers_market": false,
       "farm_shop": false,
       "date_added": "2026-12-18"
+    },
+    {
+      "id": "greenhill-fruit-farm",
+      "name": "Greenhill Fruit Farm",
+      "tier": "discovered",
+      "pin_classes": "",
+      "badge": null,
+      "badge2": null,
+      "lat": 52.315,
+      "lng": -6.8069,
+      "lat_desktop": 52.30,
+      "lng_desktop": -6.7806,
+      "county": "Wexford",
+      "location": "Davidstown, Enniscorthy, Co. Wexford",
+      "product": "Strawberries, Raspberries & Blackberries",
+      "product_type": ["fruit"],
+      "practice": "unspecified",
+      "description": "A family fruit farm at Davidstown, outside Enniscorthy, founded by Eamonn Crean in 2007. His family has grown strawberries for three generations. They grow strawberries, raspberries and blackberries under tunnels and sell much of the crop from their own roadside stands.",
+      "photo_url": null,
+      "map_link": null,
+      "social_instagram": null,
+      "website": null,
+      "attributes": [],
+      "seal_active": false,
+      "seal_url": null,
+      "where_to_buy": [],
+      "farmers_market": false,
+      "farm_shop": false,
+      "date_added": "2026-12-18"
     }
+
 
 
 
