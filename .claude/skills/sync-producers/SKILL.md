@@ -15,6 +15,8 @@ description: >-
 
 # Sync Producers from Obsidian
 
+> **Two rules changed on 2026-12-18 (the owner's call), and they win over anything below.** (1) **Directions follow the producer's own answer**: if they ticked that they want directions on the form, add the `directions` link from their Eircode; if they did not, leave it off. It no longer waits for the owner to ask. (2) **Tidy a producer's spelling, capitals and punctuation** in their description, and change nothing else: no rewording, no added claims. The two cuts still apply (what they do not produce themselves, and where they sell). A contact number is published only if they left one for that purpose.
+
 The user keeps one Markdown note per producer in their Obsidian vault. This skill
 turns those notes into live map changes. It handles two cases:
 

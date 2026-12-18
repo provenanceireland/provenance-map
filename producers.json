@@ -5256,7 +5256,38 @@
       "farmers_market": false,
       "farm_shop": false,
       "date_added": "2026-12-16"
+    },
+    {
+      "id": "tullyhouse-organic-farm-shop",
+      "name": "Tullyhouse Organic Farm Shop",
+      "tier": "verified",
+      "pin_classes": "",
+      "badge": null,
+      "badge2": null,
+      "lat": 54.260078,
+      "lng": -7.963831,
+      "lat_desktop": 54.408430,
+      "lng_desktop": -7.947015,
+      "county": "Donegal",
+      "location": "Ballyshannon, Co. Donegal",
+      "product": "Organic Beef, Lamb, Eggs & Vegetables",
+      "product_type": ["beef", "lamb", "eggs", "vegetables"],
+      "practice": "organic",
+      "description": "A family farm outside Ballyshannon, Co. Donegal, doing veg, beef, lamb and eggs.",
+      "photo_url": "tullyhouse.jpg",
+      "map_link": null,
+      "directions": "https://maps.google.com/?q=F94+P798",
+      "social_instagram": null,
+      "website": null,
+      "attributes": ["Grass Fed", "Free range", "Pasture raised", "Chemical Free", "Plastic Free"],
+      "seal_active": false,
+      "seal_url": null,
+      "where_to_buy": [],
+      "farmers_market": false,
+      "farm_shop": false,
+      "date_added": "2026-12-18"
     }
+
 
 
   ]
