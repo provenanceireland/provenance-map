@@ -2745,7 +2745,6 @@
         font-family: inherit; font-size: 0.6rem; font-weight: 600;
         letter-spacing: 0.16em; text-transform: uppercase; color: #6BCB5E; cursor: pointer;
       }
-      .filter-includes { margin-top: 7px; font-size: 0.62rem; color: rgba(207,198,178,0.62); }
     }
     /* -- THE KEY IS OFF (2026-12-15) -- MAP_KEY_ON in the script. Its main job
        had become the Discovered switch, which is Explore Mode now, and every
@@ -2865,6 +2864,38 @@
       transition: transform 0.32s cubic-bezier(0.3, 0.9, 0.3, 1);
     }
     #explore-btn:focus-visible { outline: 2px solid #86B38E; outline-offset: 3px; }
+    /* The same switch inside the search panel: a full-width row under the box. */
+    #filter-explore {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; box-sizing: border-box; margin-top: 10px;
+      padding: 8px 8px 8px 13px; border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      border: 0.5px solid rgba(255,255,255,0.1);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: #E8DEC8; text-align: left; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.3s ease;
+    }
+    #filter-explore .fe-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    #filter-explore .fe-name { font-size: 0.82rem; font-weight: 500; line-height: 1.1; }
+    #filter-explore .fe-sub { font-size: 0.66rem; line-height: 1.2; color: rgba(207,198,178,0.62); }
+    #filter-explore .ex-switch {
+      position: relative; flex: none; box-sizing: border-box;
+      width: 42px; height: 24px; border-radius: 12px;
+      background: rgba(232,222,200,0.16);
+      transition: background 0.3s ease;
+    }
+    #filter-explore .ex-knob {
+      position: absolute; top: 2px; left: 2px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #FBF8EF;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      transition: transform 0.32s cubic-bezier(0.3, 0.9, 0.3, 1);
+    }
+    #filter-explore:focus-visible { outline: 2px solid #86B38E; outline-offset: 2px; }
+    #filter-explore[aria-checked="true"] { border-color: rgba(147,188,152,0.42); }
+    #filter-explore[aria-checked="true"] .ex-switch { background: #45A355; }
+    #filter-explore[aria-checked="true"] .ex-knob { transform: translateX(18px); }
     @media (hover: hover) {
       #explore-btn:hover { border-color: rgba(232,222,200,0.3); }
     }
@@ -3003,6 +3034,7 @@
     @keyframes explore-out { to   { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) {
       #explore-btn, #explore-btn .ex-switch, #explore-btn .ex-knob,
+      #filter-explore, #filter-explore .ex-switch, #filter-explore .ex-knob,
       #explore-note, #explore-note.show { transition: none; }
       body.explore-arriving .pin.t-discovered:not(.revealed),
       body.explore-leaving .pin.t-discovered:not(.revealed) { animation: none; }
@@ -3618,7 +3650,14 @@
         <input id="filter-search" type="text" placeholder="Farm name, county or produce" autocomplete="off" autocorrect="off" spellcheck="false"/>
         <button id="filter-search-btn">Search</button>
       </div>
-      <p class="filter-includes">Includes Discovered farms not yet in touch.</p>
+      <!-- Explore Mode, the same switch as the one on the map (2026-12-22).
+           Off, a search covers the farms that sent their own details; on, the
+           Discovered ones join it. It replaced a line of text saying they
+           were always included. -->
+      <button type="button" id="filter-explore" role="switch" aria-checked="false">
+        <span class="fe-text"><span class="fe-name">Explore Mode</span><span class="fe-sub">Include farms found by Provenance</span></span>
+        <span class="ex-switch" aria-hidden="true"><span class="ex-knob"></span></span>
+      </button>
     </div>
 
     <!-- What the filter found, as names you can tap. The map dims the misses,
@@ -5513,6 +5552,12 @@
         if (match && connect) {
           match = pin.classList.contains('on-connect');
         }
+        // With Explore Mode off a filter covers only the farms that sent
+        // their own details (2026-12-22). The switch is in the panel.
+        if (match && tierName === 'discovered' &&
+            document.body.classList.contains('hide-unexplored')) {
+          match = false;
+        }
 
         pin.style.opacity = match ? '' : '0.25';
         pin.classList.toggle('revealed', match);   // a hidden farm that matches comes back
@@ -5851,6 +5896,7 @@
     function syncUnexploredUI() {
       const on = exploring();
       document.getElementById('explore-btn')?.setAttribute('aria-checked', on ? 'true' : 'false');
+      document.getElementById('filter-explore')?.setAttribute('aria-checked', on ? 'true' : 'false');
       syncDiscoveredRow();
     }
     // The key names the Discovered pin whenever one is on the map: in
@@ -5897,12 +5943,18 @@
       }, on ? 1000 : 440);
       if (on) refreshNearMe();
       syncUnexploredUI();
-      if (on) showExploreNote(7000); else hideExploreNote();
+      applyFilters();   // a search in progress gains or loses the Discovered farms
+      // The note explains the map button; switched from inside the search panel
+      // it would only show through from behind it.
+      if (on && !document.getElementById('filter-panel').classList.contains('open')) showExploreNote(7000);
+      else hideExploreNote();
       pvTrack('exploration_mode', { action: on ? 'on' : 'off' });
     }
     (function () {
       const btn = document.getElementById('explore-btn');
       btn.addEventListener('click', () => setExploration(!exploring()));
+      document.getElementById('filter-explore')
+        ?.addEventListener('click', () => setExploration(!exploring()));
       // Hover is for a mouse only: a tap also fires mouseenter.
       if (window.matchMedia('(hover: hover)').matches) {
         btn.addEventListener('mouseenter', () => showExploreNote());
@@ -6216,6 +6268,9 @@
     function showCountyOnMap(county) {
       pvTrack('menu_browse', { action: 'county', county });
       closeMenu();
+      // The menu counted the county's Discovered farms, so bring them in.
+      if ([...document.querySelectorAll('.pin.t-discovered')].some(p =>
+            (p.dataset.county || '').toLowerCase() === county.toLowerCase())) setExploration(true);
       filterState.county = county;
       const sel = document.getElementById('filter-county');
       if (sel) sel.value = county;
