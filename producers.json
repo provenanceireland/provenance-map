@@ -5317,6 +5317,35 @@
       "farmers_market": false,
       "farm_shop": false,
       "date_added": "2026-12-18"
+    },
+    {
+      "id": "macamore-buffalo",
+      "name": "Macamore Buffalo",
+      "tier": "discovered",
+      "pin_classes": "",
+      "badge": null,
+      "badge2": null,
+      "lat": 52.666,
+      "lng": -6.405,
+      "lat_desktop": 52.65,
+      "lng_desktop": -6.30,
+      "county": "Wexford",
+      "location": "Ballygarrett, Gorey, Co. Wexford",
+      "product": "Water Buffalo Meat",
+      "product_type": ["meat"],
+      "practice": "unspecified",
+      "description": "A water buffalo farm at Ballygarrett, south of Gorey, run by fourth-generation farmer Liam Byrne and his wife Sinead. They raise their own herd on the family farm and sell the meat as steaks, burgers and sausages.",
+      "photo_url": null,
+      "map_link": null,
+      "social_instagram": null,
+      "website": null,
+      "attributes": [],
+      "seal_active": false,
+      "seal_url": null,
+      "where_to_buy": [],
+      "farmers_market": false,
+      "farm_shop": false,
+      "date_added": "2026-12-23"
     }
 
 
