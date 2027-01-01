@@ -138,6 +138,7 @@
     <p class="sub">This is where it begins.</p>
     <p>A series of limited-edition collaborations with Irish producers, with their story replacing the traditional food label.</p>
     <p>Two Irish products, chosen not just for what they are, but for the stories behind them.</p>
+    <p class="access">Orders for this release are closed.</p>
     <p class="access" id="access" hidden>Priority access is open until <span id="deadline"></span>.</p>
   </section>
 
@@ -157,7 +158,7 @@
     <p class="desc more">From one of Ireland's oldest family-run honey farms, in the Galtee Vee Valley, at the heart of Ireland's first Conservation Area for the Native Irish Honey Bee.</p>
     <p class="story"><a href="/seal/galtee-ling-heather-honey/" data-story="honey">Read the story behind this honey</a></p>
     <p class="price" id="price-honey" hidden></p>
-    <span class="btn soon" id="btn-honey">Opens soon</span>
+    <span class="btn soon" id="btn-honey">Orders closed</span>
   </section>
 
   <section class="product" id="tallow">
@@ -168,7 +169,7 @@
     <p class="desc">Beef tallow for cooking, rendered from Moyletra's own Irish Moiled cattle.</p>
     <p class="desc more">Irish Moiled is a rare native breed, and Moyletra is a fifth-generation family farm on the north coast.</p>
     <p class="price" id="price-tallow" hidden></p>
-    <span class="btn soon" id="btn-tallow">Opens soon</span>
+    <span class="btn soon" id="btn-tallow">Orders closed</span>
   </section>
 
   <section class="both" id="both">
@@ -177,7 +178,7 @@
     <h2>The Collection bundle</h2>
     <p>The beef tallow and the Ling heather honey, in one order.</p>
     <p class="price" id="price-both" hidden></p>
-    <span class="btn soon" id="btn-both">Opens soon</span>
+    <span class="btn soon" id="btn-both">Orders closed</span>
   </section>
 
   <section class="about">
@@ -196,15 +197,15 @@
 
 <script src="../connect.js?v=19"></script>
 <script>
-  /* The only things to edit here. Leave a link empty and its button stays
-     greyed ("Opens soon"), so there is never a live button that goes
-     nowhere. Prices and sizes stay hidden until filled in. */
+  /* Orders closed on 2027-01-01 (the owner's call). With its link empty a
+     button stays greyed ("Orders closed"), so there is never a live button
+     that goes nowhere. Prices and sizes stay hidden until filled in. */
   var COLLECTION = {
     deadline: "",               // e.g. "9am on Sunday 3 November"
     products: {
-      tallow: { link: "https://buy.stripe.com/7sY6oI0eU74V2sVbwj6c006", price: "", size: "" },
-      honey:  { link: "https://buy.stripe.com/28E4gA0eUah73wZgQD6c007", price: "", size: "" },
-      both:   { link: "https://buy.stripe.com/dRm28s6Di0GxebD0RF6c005", price: "", size: "" }
+      tallow: { link: "", price: "", size: "" },
+      honey:  { link: "", price: "", size: "" },
+      both:   { link: "", price: "", size: "" }
     },
     labels: { tallow: "Order the Beef Tallow", honey: "Order the Ling Heather Honey", both: "Order the Collection bundle" }
   };

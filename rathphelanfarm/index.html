@@ -564,12 +564,13 @@
       <!-- Key facts (2026-12-07): written in for the first paint, rebuilt
            from profile.json `facts`; taken down if that list is empty. -->
       <ul class="facts" id="facts"><li>160 acres</li><li>Four generations</li><li>Grows nearly all its own feed</li><li>21 day grazing rotation</li><li>Limousin and Charolais</li></ul>
-      <div class="hero-actions" id="hero-actions">
-        <!-- Order from Farm Direct (2026-12-05, at the owner's request): the
-             one way to buy on this page, the first beef release form. It is
-             not Connect and not the farm's own shop, so it stands whatever
+      <div class="hero-actions hidden" id="hero-actions">
+        <!-- Order from Farm Direct: off since 2027-01-01, because the first
+             release form has closed. FARM_DIRECT_FORM in the script turns it
+             and the one at the foot of the page back on. It is not Connect
+             and not the farm's own shop, so it stands whatever
              SHOW_BUY_DIRECT says. -->
-        <a class="connect-hero" id="farm-direct-hero" href="https://firstbeefrelease.zite.so/" target="_blank" rel="noopener">Order from Farm Direct</a>
+        <a class="connect-hero hidden" id="farm-direct-hero" target="_blank" rel="noopener">Order from Farm Direct</a>
         <!-- Connect goes to this farm's Connect profile. Follow moved there
              with it on 2026-10-29: following is about next week's list, and
              next week's list is not what this page is. Off while
@@ -636,9 +637,9 @@
        through the story and the photographs gets the button again here,
        rather than having to scroll back to the hero for it. -->
   <div class="col">
-    <section class="fd-close" id="fd-close">
+    <section class="fd-close hidden" id="fd-close">
       <p class="fd-line">The first beef release from Rathphelan Farm, through Farm Direct by Provenance.</p>
-      <a class="connect-hero" id="farm-direct-end" href="https://firstbeefrelease.zite.so/" target="_blank" rel="noopener">Order from Farm Direct</a>
+      <a class="connect-hero" id="farm-direct-end" target="_blank" rel="noopener">Order from Farm Direct</a>
     </section>
   </div>
 
@@ -745,6 +746,10 @@
        rather than bringing the clause back. The link preview is the herd,
        not the logo: see the og:image comment in the head. */
     const SHOW_BUY_DIRECT = false;
+    // The Farm Direct order form for the release that is open now. Empty means
+    // no release is open, and both Order buttons stay off the page. The line
+    // in #fd-close names the release, so check it when a new form goes in.
+    const FARM_DIRECT_FORM = '';
 
     // The QR sticker prints this URL with ?src=qr, so a scan in a shop stays
     // separable from a visit that came through the map or a shared link.
@@ -832,10 +837,16 @@
         show('connect-hero', true);
         show('hero-actions', true);
       }
-      $('farm-direct-hero').addEventListener('click', () =>
-        pvTrack('farm_direct_click', pvProducer(producer, { surface: 'featured_hero' })));
-      $('farm-direct-end').addEventListener('click', () =>
-        pvTrack('farm_direct_click', pvProducer(producer, { surface: 'featured_end' })));
+      if (FARM_DIRECT_FORM) {
+        [['farm-direct-hero', 'featured_hero'], ['farm-direct-end', 'featured_end']].forEach(([id, surface]) => {
+          $(id).href = FARM_DIRECT_FORM;
+          $(id).addEventListener('click', () =>
+            pvTrack('farm_direct_click', pvProducer(producer, { surface })));
+          show(id, true);
+        });
+        show('hero-actions', true);
+        show('fd-close', true);
+      }
 
       // Follow moved to the Connect profile on 2026-10-29 and became an
       // email sign-up rather than a flag in localStorage, so the old
