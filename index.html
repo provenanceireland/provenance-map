@@ -773,7 +773,7 @@
           alphas go to 0.96 here to close that sliver. Desktop keeps the blur,
           where there is the headroom for it. */
     @media (pointer: coarse) {
-      #map-legend, #connect-fab, #collection-fab, #filter-toggle,
+      #map-legend, #collection-fab, #filter-toggle,
       #near-me-btn, #zoom-out, #near-me-toast, #install-bar, #filter-panel {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
@@ -781,7 +781,6 @@
       #map-legend, #filter-toggle, #near-me-btn, #zoom-out, #near-me-toast {
         background: rgba(34,35,32,0.96);
       }
-      #connect-fab { background: rgba(47,92,58,0.97); }
     }
     /* A Discovered card is sized to its content, not to the sheet.
        Every other tier still fills from 74px down to the foot of the screen.
@@ -2373,41 +2372,6 @@
 
     .hidden { display: none !important; }
 
-    /* ── CONNECT ── in the top right corner, stacked under the filter button,
-       so it is in front of someone the moment the map opens. Filled green
-       rather than the chrome's dark translucent, because this is the one thing
-       on the map that leads somewhere to buy, and the word carries it without
-       an icon — the same rule as every other Connect that is navigation.
-       z-index sits with the legend and the counter, not with the menu and
-       filter buttons, so the filter panel covers it when it slides down. */
-    #connect-fab {
-      position: fixed;
-      top: calc(env(safe-area-inset-top, 20px) + 83px);
-      right: 16px;
-      z-index: 25;
-      display: inline-flex;
-      align-items: center;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: rgba(47,92,58,0.92);
-      border: 0.5px solid rgba(90,140,100,0.55);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      text-decoration: none;
-      white-space: nowrap;
-      -webkit-tap-highlight-color: transparent;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    #connect-fab:hover {
-      background: rgba(53,102,63,0.96);
-      border-color: #5A8C64;
-    }
-
     /* ── PROVENANCE COLLECTION, the doorways from the map ── The first release
        has a landing page at /collection/. Four ways in, all silver to match
        the Collection pin: a corner button (top left, under the menu, as
@@ -2662,12 +2626,6 @@
       }
       #search-pill.active { border-color: rgba(107,203,94,0.6); }
       #search-pill.active .sp-count { display: block; }
-      #connect-fab {
-        top: auto !important; right: auto !important;
-        left: calc(100vw - 194px);
-        bottom: calc(env(safe-area-inset-bottom, 16px) + 11px);
-        height: 34px; padding: 0 14px;
-      }
       #legend-key { height: 34px; }
       body.legend-open #map-legend { bottom: calc(env(safe-area-inset-bottom, 16px) + 11px + 40px); }
       /* Menu and refresh at the thumb too (2026-11-26): the menu above the
@@ -2736,7 +2694,6 @@
         transform: translateX(-50%);
       }
       body.pv-install-bar #search-pill,
-      body.pv-install-bar #connect-fab,
       body.pv-install-bar #legend-key { bottom: calc(env(safe-area-inset-bottom, 16px) + 83px); }
       body.pv-install-bar.legend-open #map-legend { bottom: calc(env(safe-area-inset-bottom, 16px) + 83px + 40px); }
       #filter-done {
@@ -2749,12 +2706,11 @@
     /* -- THE KEY IS OFF (2026-12-15) -- MAP_KEY_ON in the script. Its main job
        had become the Discovered switch, which is Explore Mode now, and every
        filter it carried is in the search panel, with the same self-declared
-       note. On a phone Connect moves to the right-hand edge and the search bar
-       takes the room. */
+       note. On a phone the search bar takes the whole row
+       (the Connect button beside it came off on 2027-01-01). */
     body.no-map-key #map-legend, body.no-map-key #legend-key { display: none; }
     @media (max-width: 768px) {
-      body.no-map-key #connect-fab { left: auto !important; right: 12px !important; }
-      body.no-map-key #search-pill { width: calc(100vw - 130px); }
+      body.no-map-key #search-pill { width: calc(100vw - 28px); }
     }
     #zoom-out.visible { opacity: 1; pointer-events: auto; }
     #zoom-out:hover { border-color: rgba(90,140,100,0.6); color: #5A8C64; }
@@ -2816,11 +2772,11 @@
        switch: present means hidden, so every hit-test and filter that read it
        before reads it now.
 
-       On a desktop it sits under Connect, top right. On a phone it takes the
+       On a desktop it sits under the search button, top right. On a phone it takes the
        gap between Menu and refresh. Neither place is over Ireland. */
     #explore-btn {
       position: fixed;
-      top: calc(env(safe-area-inset-top, 20px) + 129px);
+      top: calc(env(safe-area-inset-top, 20px) + 83px);
       right: 16px;
       z-index: 25;
       display: inline-flex;
@@ -3407,11 +3363,9 @@
       <p class="menu-logo">Provenance</p>
       <!-- Provenance Seal section hidden for now — restore by uncommenting this line -->
       <!-- <a href="provenance-seal.html" class="menu-link">The Provenance Seal</a> -->
-      <a href="?connect=1" class="menu-link" id="menu-connect">
-        <svg class="ml-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5 5.5 4.5h13l2 5"/><path d="M3.5 9.5c0 1.4 1.2 2.5 2.8 2.5s2.8-1.1 2.8-2.5c0 1.4 1.2 2.5 2.9 2.5s2.8-1.1 2.8-2.5c0 1.4 1.2 2.5 2.8 2.5s2.9-1.1 2.9-2.5"/><path d="M5.5 12v7.5h13V12"/><path d="M10 19.5v-4h4v4"/></svg>
-        <span class="ml-text"><span class="ml-title">Provenance Connect</span><span class="ml-desc">Show the farms you can contact directly</span></span>
-        <svg class="ml-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </a>
+      <!-- Provenance Connect came off on 2027-01-01, at the owner's request: it
+           is no longer a thing of its own on the map. The contact button on a
+           farm's card stays. This slot is for the Farm Direct link. -->
       <!-- Join the Connect Community came off on 2027-01-01: its form is no
            longer published, so the link went to an error page. -->
       <a href="collection/" class="menu-link" data-collection-link="menu">
@@ -3597,16 +3551,12 @@
     </svg>
   </div>
 
-  <!-- Provenance Connect, in the corner and there on load. The word on its
-       own, the same as every other Connect that is navigation rather than a
-       chat. -->
   <!-- Phone only: the search bar at the thumb. Opens and closes the panel. -->
   <button type="button" id="search-pill" aria-label="Search farms" aria-controls="filter-panel" aria-expanded="false">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <span class="sp-label">Search farms</span>
     <span class="sp-count" id="search-pill-count"></span>
   </button>
-  <a id="connect-fab" href="?connect=1" aria-label="Show the farms you can contact directly">Connect</a>
 
   <!-- The Provenance Collection, top left under the menu, and a slim strip
        above everything for the launch. The strip stays hidden until the script
@@ -5273,9 +5223,6 @@
         // before it lands falls back to the record's own connect block.
         connectLoadLive();
 
-        // Deep link: /?connect=1 (where /connect/ now lands) shows the farms
-        // you can contact directly.
-        if (new URLSearchParams(location.search).get('connect')) setConnectFilter(true);
         // Deep link: /?producer=slug opens that producer's card
         const targetSlug = new URLSearchParams(location.search).get('producer');
         if (targetSlug) {
@@ -5814,24 +5761,6 @@
       if (count) count.textContent = n ? '· ' + n : '';
       row.classList.toggle('hidden', n === 0);
     }
-
-    // The corner Connect button. Counted separately from the card's, so the
-    // map's own doorway into Connect can be told from a producer's.
-    // Since 2026-11-30 Connect is not a place to go: the corner button and
-    // the menu item light up the farms you can contact directly, and press
-    // again (or Clear all) to show every farm. /connect/ and ?connect=1 land
-    // here too.
-    function setConnectFilter(on) {
-      filterState.connect = on;
-      syncFilterUI();
-      applyFilters();
-      if (typeof syncSearchPill === 'function') syncSearchPill();
-    }
-    document.getElementById('connect-fab').addEventListener('click', e => {
-      e.preventDefault();
-      setConnectFilter(!filterState.connect);
-      pvTrack('connect_layer_click', { surface: 'map_home' });
-    });
 
     // The Provenance Collection doorways. One event, with the doorway in a
     // parameter (menu, fab, banner, card), so the event names stay few.
