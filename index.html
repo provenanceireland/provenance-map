@@ -2372,6 +2372,39 @@
 
     .hidden { display: none !important; }
 
+    /* -- FARM DIRECT (2027-01-01) -- where the Connect button was: under search
+       on a desktop, at the right of the search bar on a phone. Farm Direct's
+       own wheat with charcoal type, as its buttons are, so it reads as the
+       separate thing it is. */
+    #farm-direct-fab {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 20px) + 83px);
+      right: 16px;
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      box-sizing: border-box;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: #C6B89B;
+      border: 0;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #1A1B18;
+      text-decoration: none;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.2s;
+    }
+    #farm-direct-fab:hover { background: #D3C7AD; }
+    #farm-direct-fab:focus-visible { outline: 2px solid #F0ECE3; outline-offset: 3px; }
+    .menu-farm-direct, .menu-farm-direct .ml-title { color: #C6B89B; }
+    .menu-farm-direct:hover, .menu-farm-direct:hover .ml-title { color: #D3C7AD; }
+
     /* ── PROVENANCE COLLECTION, the doorways from the map ── The first release
        has a landing page at /collection/. Four ways in, all silver to match
        the Collection pin: a corner button (top left, under the menu, as
@@ -2706,11 +2739,18 @@
     /* -- THE KEY IS OFF (2026-12-15) -- MAP_KEY_ON in the script. Its main job
        had become the Discovered switch, which is Explore Mode now, and every
        filter it carried is in the search panel, with the same self-declared
-       note. On a phone the search bar takes the whole row
-       (the Connect button beside it came off on 2027-01-01). */
+       note. On a phone Farm Direct sits at the right-hand
+       edge and the search bar takes the room beside it. */
     body.no-map-key #map-legend, body.no-map-key #legend-key { display: none; }
     @media (max-width: 768px) {
-      body.no-map-key #search-pill { width: calc(100vw - 28px); }
+      body.no-map-key #search-pill { width: calc(100vw - 164px); }
+      #farm-direct-fab {
+        top: auto; right: 12px; width: 126px; padding: 0;
+        bottom: calc(env(safe-area-inset-bottom, 16px) + 11px);
+        z-index: 26;
+      }
+      body.pv-install-bar #farm-direct-fab { bottom: calc(env(safe-area-inset-bottom, 16px) + 83px); }
+      .menu-farm-direct .ml-icon { stroke: #C6B89B; }
     }
     #zoom-out.visible { opacity: 1; pointer-events: auto; }
     #zoom-out:hover { border-color: rgba(90,140,100,0.6); color: #5A8C64; }
@@ -2772,11 +2812,11 @@
        switch: present means hidden, so every hit-test and filter that read it
        before reads it now.
 
-       On a desktop it sits under the search button, top right. On a phone it takes the
+       On a desktop it sits under Farm Direct, top right. On a phone it takes the
        gap between Menu and refresh. Neither place is over Ireland. */
     #explore-btn {
       position: fixed;
-      top: calc(env(safe-area-inset-top, 20px) + 83px);
+      top: calc(env(safe-area-inset-top, 20px) + 129px);
       right: 16px;
       z-index: 25;
       display: inline-flex;
@@ -3363,9 +3403,13 @@
       <p class="menu-logo">Provenance</p>
       <!-- Provenance Seal section hidden for now — restore by uncommenting this line -->
       <!-- <a href="provenance-seal.html" class="menu-link">The Provenance Seal</a> -->
-      <!-- Provenance Connect came off on 2027-01-01, at the owner's request: it
-           is no longer a thing of its own on the map. The contact button on a
-           farm's card stays. This slot is for the Farm Direct link. -->
+      <!-- Farm Direct took Provenance Connect's place on 2027-01-01, at the
+           owner's request. The contact button on a farm's card is separate. -->
+      <a href="https://farmdirectireland.zite.so/" target="_blank" rel="noopener" class="menu-link menu-farm-direct" data-farm-direct="menu">
+        <svg class="ml-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5 5.5 4.5h13l2 5"/><path d="M3.5 9.5c0 1.4 1.2 2.5 2.8 2.5s2.8-1.1 2.8-2.5c0 1.4 1.2 2.5 2.9 2.5s2.8-1.1 2.8-2.5c0 1.4 1.2 2.5 2.8 2.5s2.9-1.1 2.9-2.5"/><path d="M5.5 12v7.5h13V12"/><path d="M10 19.5v-4h4v4"/></svg>
+        <span class="ml-text"><span class="ml-title">Farm Direct</span><span class="ml-desc">Order beef straight from the farm</span></span>
+        <svg class="ml-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M10 8h6v6"/></svg>
+      </a>
       <!-- Join the Connect Community came off on 2027-01-01: its form is no
            longer published, so the link went to an error page. -->
       <a href="collection/" class="menu-link" data-collection-link="menu">
@@ -3557,6 +3601,8 @@
     <span class="sp-label">Search farms</span>
     <span class="sp-count" id="search-pill-count"></span>
   </button>
+
+  <a id="farm-direct-fab" href="https://farmdirectireland.zite.so/" target="_blank" rel="noopener" data-farm-direct="map_home" aria-label="Farm Direct by Provenance, opens in a new tab">Farm Direct</a>
 
   <!-- The Provenance Collection, top left under the menu, and a slim strip
        above everything for the launch. The strip stays hidden until the script
@@ -5761,6 +5807,10 @@
       if (count) count.textContent = n ? '· ' + n : '';
       row.classList.toggle('hidden', n === 0);
     }
+
+    // The Farm Direct doorways (menu, map_home), one event.
+    document.querySelectorAll('[data-farm-direct]').forEach(a =>
+      a.addEventListener('click', () => pvTrack('farm_direct_click', { surface: a.dataset.farmDirect })));
 
     // The Provenance Collection doorways. One event, with the doorway in a
     // parameter (menu, fab, banner, card), so the event names stay few.
