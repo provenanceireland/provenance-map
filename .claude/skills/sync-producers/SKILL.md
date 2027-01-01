@@ -35,10 +35,9 @@ turns those notes into live map changes. It handles two cases:
 Vault: `C:\Users\darra\Documents\Provenance Map Obsidian\Provenance Map`
 (granted to Claude via `.claude/settings.local.json` → `permissions.additionalDirectories`).
 
-Producer notes are under **`1 Map/Provenance Map listings/`**, in a county
-subfolder (`1 Map/Provenance Map listings/Tipperary/Happy Roots.md`). The vault
-was reorganised on 2026-11-05 and the top-level folders are now numbered, so
-that path used to be `Producers/Provenance Map listings/`. **Match on the
+Producer notes are under **`3 Provenance Media/Map/Provenance Map listings/`**, in a county
+subfolder (`3 Provenance Media/Map/Provenance Map listings/Tipperary/Happy Roots.md`). The vault
+was last reorganised on 2027-01-01, and that path used to be under `1 Map`. **Match on the
 `Provenance Map listings` folder name rather than the full path**, so a future
 tidy of its parent cannot break this skill. Read notes with PowerShell
 (`Get-Content -LiteralPath ... -Raw`) so you don't depend on the directory grant
@@ -75,7 +74,7 @@ description fails silently and the producer goes on the map with no line.**
 
 **One note per producer** (set 2026-11-05). A farm's map listing and its Connect
 listing live in the same note. There is no second note in a Connect folder, and
-the intake template is `2 Connect/Templates/_TEMPLATE Producer intake.md`.
+the intake template is `3 Provenance Media/Map/_TEMPLATE Producer intake.md`.
 
 **That one note drives both listings.** Syncing a producer writes their map
 record **and**, when the note carries `connect: true`, their `connect` block, so
