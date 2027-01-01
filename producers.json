@@ -1580,20 +1580,20 @@
     },
     {
       "id": "wexford-organics",
-      "practice": "unspecified",
+      "practice": "regenerative",
       "name": "Wexford Organics",
-      "tier": "discovered",
+      "tier": "verified",
       "pin_classes": "",
       "badge": null,
       "badge2": null,
       "lat": 52.120000,
       "lng": -6.941882,
       "county": "Wexford",
-      "location": "Co. Wexford",
-      "product": "Seasonal Irish Vegetables",
+      "location": "Ramsgrange, New Ross, Co. Wexford",
+      "product": "Seasonal Vegetables",
       "product_type": ["vegetables"],
-      "description": "Wexford Organics produces seasonal Irish vegetables, growing and supplying produce to local customers.",
-      "photo_url": "wexfordorganics.png.png",
+      "description": "Wexford Organics is a small market garden in Ramsgrange, near New Ross, Co. Wexford. We grow seasonal veg for home cooks and local chefs, using no-dig methods, compost and seaweed, and no chemicals. Everything is picked to order, so it reaches you fresh.",
+      "photo_url": "wexfordorganics-garden.jpg",
       "map_link": null,
       "social_instagram": null,
       "website": null,
@@ -1603,7 +1603,15 @@
       "where_to_buy": [],
       "farmers_market": false,
       "farm_shop": false,
-      "date_added": null
+      "date_added": null,
+      "connect": {
+        "active": true,
+        "produce": ["Seasonal vegetables"],
+        "channel": { "type": "whatsapp", "value": "086 041 8260" },
+        "updated": "2026-12-30",
+        "available": [],
+        "plus": {}
+      }
     },
     {
       "id": "garden-county-organics",
